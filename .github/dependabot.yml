@@ -1,0 +1,7 @@
+# Keeps the pinned action SHAs current (playbook 02 §4).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
