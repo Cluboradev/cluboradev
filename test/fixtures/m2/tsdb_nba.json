@@ -1,0 +1,15 @@
+{
+ "events": [
+  {
+   "idEvent": "2633728",
+   "strTimestamp": "2026-12-08T01:00:00",
+   "dateEvent": "2026-12-08",
+   "strHomeTeam": "New Orleans Pelicans",
+   "strAwayTeam": "Golden State Warriors",
+   "intHomeScore": "119",
+   "intAwayScore": "120",
+   "strStatus": "FT",
+   "strPostponed": "no"
+  }
+ ]
+}

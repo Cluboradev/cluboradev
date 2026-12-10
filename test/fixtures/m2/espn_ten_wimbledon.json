@@ -1,0 +1,426 @@
+{
+ "events": [
+  {
+   "id": "188-2026",
+   "name": "Wimbledon",
+   "date": "2026-06-22T04:00Z",
+   "groupings": [
+    {
+     "grouping": {
+      "displayName": "Men's Singles"
+     },
+     "competitions": [
+      {
+       "id": "179877",
+       "date": "2026-06-22T10:05Z",
+       "status": {
+        "type": {
+         "id": "3",
+         "name": "STATUS_FINAL",
+         "state": "post",
+         "completed": true,
+         "description": "Final",
+         "detail": "Final",
+         "shortDetail": "Final"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": false,
+         "athlete": {
+          "displayName": "Ivan Ivanov"
+         },
+         "linescores": [
+          {
+           "value": 2,
+           "winner": false
+          },
+          {
+           "value": 2,
+           "winner": false
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": true,
+         "athlete": {
+          "displayName": "Zsombor Piros"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "winner": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "179880",
+       "date": "2026-06-22T10:05Z",
+       "status": {
+        "type": {
+         "id": "3",
+         "name": "STATUS_FINAL",
+         "state": "post",
+         "completed": true,
+         "description": "Final",
+         "detail": "Final",
+         "shortDetail": "Final"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": true,
+         "athlete": {
+          "displayName": "Billy Harris"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "winner": true
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": false,
+         "athlete": {
+          "displayName": "Stefano Napolitano"
+         },
+         "linescores": [
+          {
+           "value": 2,
+           "winner": false
+          },
+          {
+           "value": 2,
+           "winner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "179951",
+       "date": "2026-06-24T13:10Z",
+       "status": {
+        "type": {
+         "id": "38",
+         "name": "STATUS_RETIRED",
+         "state": "post",
+         "completed": true,
+         "description": "Retired",
+         "detail": "Retired",
+         "shortDetail": "Retired"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": false,
+         "athlete": {
+          "displayName": "Darwin Blanch"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "tiebreak": 7,
+           "winner": false
+          },
+          {
+           "value": 0,
+           "winner": false
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": true,
+         "athlete": {
+          "displayName": "Dane Sweeny"
+         },
+         "linescores": [
+          {
+           "value": 2,
+           "winner": false
+          },
+          {
+           "value": 7,
+           "tiebreak": 9,
+           "winner": true
+          },
+          {
+           "value": 4,
+           "winner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "177320",
+       "date": "2026-06-29T10:05Z",
+       "status": {
+        "type": {
+         "id": "38",
+         "name": "STATUS_RETIRED",
+         "state": "post",
+         "completed": true,
+         "description": "Retired",
+         "detail": "Retired",
+         "shortDetail": "Retired"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": true,
+         "athlete": {
+          "displayName": "Pablo Carreno Busta"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 7,
+           "tiebreak": 9,
+           "winner": false
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": false,
+         "athlete": {
+          "displayName": "Denis Shapovalov"
+         },
+         "linescores": [
+          {
+           "value": 3,
+           "winner": false
+          },
+          {
+           "value": 6,
+           "tiebreak": 7,
+           "winner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "grouping": {
+      "displayName": "Women's Singles"
+     },
+     "competitions": [
+      {
+       "id": "180003",
+       "date": "2026-06-23T10:05Z",
+       "status": {
+        "type": {
+         "id": "3",
+         "name": "STATUS_FINAL",
+         "state": "post",
+         "completed": true,
+         "description": "Final",
+         "detail": "Final",
+         "shortDetail": "Final"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": true,
+         "athlete": {
+          "displayName": "Andrea Lazaro Garcia"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "winner": true
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": false,
+         "athlete": {
+          "displayName": "Nuria Brancaccio"
+         },
+         "linescores": [
+          {
+           "value": 3,
+           "winner": false
+          },
+          {
+           "value": 4,
+           "winner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "180004",
+       "date": "2026-06-23T10:05Z",
+       "status": {
+        "type": {
+         "id": "3",
+         "name": "STATUS_FINAL",
+         "state": "post",
+         "completed": true,
+         "description": "Final",
+         "detail": "Final",
+         "shortDetail": "Final"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": false,
+         "athlete": {
+          "displayName": "Alexandra Shubladze"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "tiebreak": 2,
+           "winner": false
+          },
+          {
+           "value": 3,
+           "winner": false
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": true,
+         "athlete": {
+          "displayName": "Alina Korneeva"
+         },
+         "linescores": [
+          {
+           "value": 2,
+           "winner": false
+          },
+          {
+           "value": 7,
+           "tiebreak": 7,
+           "winner": true
+          },
+          {
+           "value": 6,
+           "winner": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "180098",
+       "date": "2026-06-24T17:25Z",
+       "status": {
+        "type": {
+         "id": "38",
+         "name": "STATUS_RETIRED",
+         "state": "post",
+         "completed": true,
+         "description": "Retired",
+         "detail": "Retired",
+         "shortDetail": "Retired"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "away",
+         "order": 2,
+         "winner": true,
+         "athlete": {
+          "displayName": "Marina Bassols Ribera"
+         },
+         "linescores": [
+          {
+           "value": 3,
+           "winner": false
+          },
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 4,
+           "winner": false
+          }
+         ]
+        },
+        {
+         "homeAway": "home",
+         "order": 1,
+         "winner": false,
+         "athlete": {
+          "displayName": "Wang Xiyu"
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": true
+          },
+          {
+           "value": 1,
+           "winner": false
+          },
+          {
+           "value": 0,
+           "winner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

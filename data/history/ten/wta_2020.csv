@@ -1,0 +1,1056 @@
+date,tournament,surface,round,best_of,winner,loser,wrank,lrank,wsets,lsets,comment
+2020-01-06,ASB Classic,Hard,1st Round,3,Kasatkina D.,Suarez Navarro C.,70,52,2,1,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Pegula J.,Bellis C.,82,855,2,0,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Garcia C.,Townsend T.,46,77,2,1,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Zidansek T.,Peterson R.,64,44,2,0,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Teichmann J.,Ivanov V.,68,1001,2,0,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Gauff C.,Kuzmova V.,67,61,2,0,Completed
+2020-01-06,ASB Classic,Hard,1st Round,3,Bouchard E.,Flipkens K.,262,72,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Martic P.,Arconada U.M.,15,135,2,1,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Cornet A.,Bonaventure Y.,57,116,2,1,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Anisimova A.,Kozlova K.,25,89,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Williams S.,Giorgi C.,10,99,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Siegemund L.,Mcnally C.,73,118,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Mchale C.,Li A.,86,145,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Wozniacki C.,Hourigan P.M.,39,447,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Davis L.,Lepchenko V.,63,170,2,0,Completed
+2020-01-07,ASB Classic,Hard,1st Round,3,Goerges J.,Minnen G.,41,109,2,0,Completed
+2020-01-08,ASB Classic,Hard,2nd Round,3,Cornet A.,Martic P.,57,15,2,1,Completed
+2020-01-08,ASB Classic,Hard,2nd Round,3,Pegula J.,Zidansek T.,82,64,2,0,Completed
+2020-01-08,ASB Classic,Hard,2nd Round,3,Bouchard E.,Garcia C.,262,46,2,0,Completed
+2020-01-08,ASB Classic,Hard,2nd Round,3,Anisimova A.,Kasatkina D.,25,70,2,0,Completed
+2020-01-09,ASB Classic,Hard,2nd Round,3,Siegemund L.,Gauff C.,73,67,2,1,Completed
+2020-01-09,ASB Classic,Hard,2nd Round,3,Williams S.,Mchale C.,10,86,2,1,Completed
+2020-01-09,ASB Classic,Hard,2nd Round,3,Goerges J.,Teichmann J.,41,68,2,0,Completed
+2020-01-09,ASB Classic,Hard,2nd Round,3,Wozniacki C.,Davis L.,39,63,2,1,Completed
+2020-01-10,ASB Classic,Hard,Quarterfinals,3,Pegula J.,Cornet A.,82,57,1,0,Retired
+2020-01-10,ASB Classic,Hard,Quarterfinals,3,Williams S.,Siegemund L.,10,73,2,0,Completed
+2020-01-10,ASB Classic,Hard,Quarterfinals,3,Wozniacki C.,Goerges J.,39,41,2,0,Completed
+2020-01-10,ASB Classic,Hard,Quarterfinals,3,Anisimova A.,Bouchard E.,25,262,2,1,Completed
+2020-01-11,ASB Classic,Hard,Semifinals,3,Pegula J.,Wozniacki C.,82,39,2,1,Completed
+2020-01-11,ASB Classic,Hard,Semifinals,3,Williams S.,Anisimova A.,10,25,2,0,Completed
+2020-01-12,ASB Classic,Hard,The Final,3,Williams S.,Pegula J.,10,82,2,0,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Strycova B.,Konta J.,31,12,2,1,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Kenin S.,Sevastova A.,14,30,2,0,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Riske A.,Muchova K.,19,21,2,0,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Stosur S.,Kerber A.,98,18,2,0,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Tomljanovic A.,Hon P.,54,122,2,1,Completed
+2020-01-06,Brisbane International,Hard,1st Round,3,Collins D.,Svitolina E.,27,5,2,0,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Keys M.,Bouzkova M.,13,60,2,0,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Samsonova L.,Stephens S.,129,24,2,1,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Putintseva Y.,Vekic D.,32,20,2,1,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Osaka N.,Sakkari M.,4,23,2,1,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Kontaveit A.,Hsieh S.W.,26,33,2,0,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Bertens K.,Yastremska D.,9,22,2,1,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Kvitova P.,Pavlyuchenkova A.,7,29,2,1,Completed
+2020-01-07,Brisbane International,Hard,1st Round,3,Brady J.,Sharapova M.,53,147,2,1,Completed
+2020-01-08,Brisbane International,Hard,2nd Round,3,Riske A.,Strycova B.,19,31,2,0,Completed
+2020-01-08,Brisbane International,Hard,2nd Round,3,Collins D.,Putintseva Y.,27,32,2,0,Completed
+2020-01-08,Brisbane International,Hard,2nd Round,3,Keys M.,Stosur S.,13,98,2,0,Completed
+2020-01-09,Brisbane International,Hard,2nd Round,3,Brady J.,Barty A.,53,1,2,0,Completed
+2020-01-09,Brisbane International,Hard,2nd Round,3,Pliskova Ka.,Tomljanovic A.,2,54,2,1,Completed
+2020-01-09,Brisbane International,Hard,2nd Round,3,Kvitova P.,Samsonova L.,7,129,2,0,Completed
+2020-01-09,Brisbane International,Hard,2nd Round,3,Osaka N.,Kenin S.,4,14,2,1,Completed
+2020-01-09,Brisbane International,Hard,2nd Round,3,Bertens K.,Kontaveit A.,9,26,2,1,Completed
+2020-01-10,Brisbane International,Hard,Quarterfinals,3,Keys M.,Collins D.,13,27,2,0,Completed
+2020-01-10,Brisbane International,Hard,Quarterfinals,3,Kvitova P.,Brady J.,7,53,2,0,Completed
+2020-01-10,Brisbane International,Hard,Quarterfinals,3,Osaka N.,Bertens K.,4,9,2,1,Completed
+2020-01-10,Brisbane International,Hard,Quarterfinals,3,Pliskova Ka.,Riske A.,2,19,2,0,Completed
+2020-01-11,Brisbane International,Hard,Semifinals,3,Keys M.,Kvitova P.,13,7,2,1,Completed
+2020-01-11,Brisbane International,Hard,Semifinals,3,Pliskova Ka.,Osaka N.,2,4,2,1,Completed
+2020-01-12,Brisbane International,Hard,The Final,3,Pliskova Ka.,Keys M.,2,13,2,1,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Mertens E.,Tsurenko L.,17,119,2,0,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Wang Xiy.,Cirstea S.,140,74,2,1,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Bondarenko K.,Doi M.,1168,80,2,0,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Alexandrova E.,Siniakova K.,34,55,2,0,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Zhang S.,Linette M.,38,43,2,0,Completed
+2020-01-05,Shenzhen Open,Hard,1st Round,3,Wang Yaf.,Sorribes Tormo S.,50,90,2,1,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Sabalenka A.,Gasparyan M.,11,103,2,0,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Rogers S.,Gibbs N.,174,124,2,1,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Rybakina E.,Zheng S.,36,40,2,1,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Muguruza G.,Wang Xin.,35,153,2,1,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Pliskova Kr.,Begu I.,66,101,2,0,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Sasnovich A.,Friedsam A.L.,69,141,2,0,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Wang Q.,Jabeur O.,28,81,2,0,Completed
+2020-01-06,Shenzhen Open,Hard,1st Round,3,Peng S.,Zhu L.,108,71,2,1,Completed
+2020-01-07,Shenzhen Open,Hard,1st Round,3,Blinkova A.,Bencic B.,58,8,2,1,Completed
+2020-01-07,Shenzhen Open,Hard,1st Round,3,Diyas Z.,Duan Y.Y.,75,397,2,0,Completed
+2020-01-07,Shenzhen Open,Hard,2nd Round,3,Bondarenko K.,Zhang S.,1168,38,2,0,Completed
+2020-01-07,Shenzhen Open,Hard,2nd Round,3,Pliskova Kr.,Sabalenka A.,66,11,2,0,Completed
+2020-01-07,Shenzhen Open,Hard,2nd Round,3,Mertens E.,Wang Xiy.,17,140,2,0,Completed
+2020-01-07,Shenzhen Open,Hard,2nd Round,3,Rybakina E.,Wang Yaf.,36,50,2,0,Completed
+2020-01-08,Shenzhen Open,Hard,2nd Round,3,Diyas Z.,Blinkova A.,75,58,2,1,Completed
+2020-01-08,Shenzhen Open,Hard,2nd Round,3,Muguruza G.,Rogers S.,35,174,2,0,Completed
+2020-01-08,Shenzhen Open,Hard,2nd Round,3,Alexandrova E.,Peng S.,34,108,2,0,Completed
+2020-01-08,Shenzhen Open,Hard,2nd Round,3,Wang Q.,Sasnovich A.,28,69,2,1,Completed
+2020-01-09,Shenzhen Open,Hard,Quarterfinals,3,Muguruza G.,Diyas Z.,35,75,2,1,Completed
+2020-01-09,Shenzhen Open,Hard,Quarterfinals,3,Alexandrova E.,Wang Q.,34,28,2,1,Completed
+2020-01-09,Shenzhen Open,Hard,Quarterfinals,3,Rybakina E.,Mertens E.,36,17,2,1,Completed
+2020-01-09,Shenzhen Open,Hard,Quarterfinals,3,Pliskova Kr.,Bondarenko K.,66,1168,2,0,Completed
+2020-01-10,Shenzhen Open,Hard,Semifinals,3,Alexandrova E.,Muguruza G.,34,35,2,0,Completed
+2020-01-10,Shenzhen Open,Hard,Semifinals,3,Rybakina E.,Pliskova Kr.,36,66,2,0,Completed
+2020-01-11,Shenzhen Open,Hard,The Final,3,Alexandrova E.,Rybakina E.,34,36,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Pavlyuchenkova A.,Kontaveit A.,31,29,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Tomljanovic A.,Putintseva Y.,52,37,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Vekic D.,Sevastova A.,20,32,2,1,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Bencic B.,Kasatkina D.,7,68,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Collins D.,Sasnovich A.,27,99,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Kenin S.,Golubic V.,15,78,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Yastremska D.,Babos T.,24,86,2,0,Completed
+2020-01-13,Adelaide International,Hard,1st Round,3,Kerber A.,Wang Q.,18,28,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Sakkari M.,Diatchenko V.,23,87,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Rodionova Ar.,Stephens S.,201,25,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Vondrousova M.,Maria T.,16,83,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Pera B.,Strycova B.,70,33,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Goerges J.,Hon P.,38,139,2,0,Completed
+2020-01-14,Adelaide International,Hard,1st Round,3,Sabalenka A.,Hsieh S.W.,12,36,2,1,Completed
+2020-01-14,Adelaide International,Hard,2nd Round,3,Barty A.,Pavlyuchenkova A.,1,31,2,1,Completed
+2020-01-14,Adelaide International,Hard,2nd Round,3,Halep S.,Tomljanovic A.,4,52,2,0,Completed
+2020-01-15,Adelaide International,Hard,2nd Round,3,Vekic D.,Sakkari M.,20,23,2,1,Completed
+2020-01-15,Adelaide International,Hard,2nd Round,3,Kerber A.,Yastremska D.,18,24,0,1,Retired
+2020-01-15,Adelaide International,Hard,2nd Round,3,Collins D.,Kenin S.,27,15,2,0,Completed
+2020-01-15,Adelaide International,Hard,2nd Round,3,Sabalenka A.,Pera B.,12,70,2,0,Completed
+2020-01-15,Adelaide International,Hard,2nd Round,3,Vondrousova M.,Rodionova Ar.,16,201,2,0,Completed
+2020-01-15,Adelaide International,Hard,2nd Round,3,Bencic B.,Goerges J.,7,38,2,0,Completed
+2020-01-16,Adelaide International,Hard,Quarterfinals,3,Yastremska D.,Vekic D.,24,20,2,0,Completed
+2020-01-16,Adelaide International,Hard,Quarterfinals,3,Sabalenka A.,Halep S.,12,4,2,0,Completed
+2020-01-16,Adelaide International,Hard,Quarterfinals,3,Collins D.,Bencic B.,27,7,2,0,Completed
+2020-01-16,Adelaide International,Hard,Quarterfinals,3,Barty A.,Vondrousova M.,1,16,2,0,Completed
+2020-01-17,Adelaide International,Hard,Semifinals,3,Yastremska D.,Sabalenka A.,24,12,2,0,Completed
+2020-01-17,Adelaide International,Hard,Semifinals,3,Barty A.,Collins D.,1,27,2,1,Completed
+2020-01-18,Adelaide International,Hard,The Final,3,Barty A.,Yastremska D.,1,24,2,0,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Kozlova K.,Sorribes Tormo S.,91,88,2,0,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Davis L.,Sharma A.,65,110,2,1,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Watson H.,Teichmann J.,101,67,2,1,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Peterson R.,Ferro F.,44,63,0,0,Retired
+2020-01-13,Hobart International,Hard,1st Round,3,Linette M.,Kuznetsova S.,43,53,2,0,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Kuzmova V.,Zhu L.,61,71,2,1,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Kudermetova V.,Stosur S.,42,97,2,0,Completed
+2020-01-13,Hobart International,Hard,1st Round,3,Pliskova Kr.,Stojanovic N.,62,84,2,1,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Bellis C.,Bouzkova M.,838,59,2,1,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Jabeur O.,Blinkova A.,85,58,2,0,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Cabrera L.,Garcia C.,129,46,2,1,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Cornet A.,Van Uytvanck A.,60,47,2,1,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Zhang S.,Flipkens K.,40,79,2,1,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Muguruza G.,Wang Yaf.,34,51,2,0,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Mertens E.,Mchale C.,17,81,2,0,Completed
+2020-01-14,Hobart International,Hard,1st Round,3,Rybakina E.,Zidansek T.,30,69,2,0,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Kudermetova V.,Bellis C.,42,838,2,0,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Cabrera L.,Pliskova Kr.,129,62,2,1,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Davis L.,Linette M.,65,43,2,0,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Muguruza G.,Jabeur O.,34,85,2,1,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Zhang S.,Kozlova K.,40,91,2,1,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Rybakina E.,Cornet A.,30,60,2,0,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Watson H.,Ferro F.,101,63,2,0,Completed
+2020-01-15,Hobart International,Hard,2nd Round,3,Mertens E.,Kuzmova V.,17,61,2,0,Completed
+2020-01-16,Hobart International,Hard,Quarterfinals,3,Zhang S.,Davis L.,40,65,2,0,Completed
+2020-01-16,Hobart International,Hard,Quarterfinals,3,Watson H.,Mertens E.,101,17,2,1,Completed
+2020-01-16,Hobart International,Hard,Quarterfinals,3,Muguruza G.,Kudermetova V.,34,42,,,Walkover
+2020-01-16,Hobart International,Hard,Quarterfinals,3,Rybakina E.,Cabrera L.,30,129,2,1,Completed
+2020-01-17,Hobart International,Hard,Semifinals,3,Zhang S.,Kudermetova V.,40,42,2,0,Completed
+2020-01-17,Hobart International,Hard,Semifinals,3,Rybakina E.,Watson H.,30,101,2,1,Completed
+2020-01-18,Hobart International,Hard,The Final,3,Rybakina E.,Zhang S.,30,40,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Badosa P.,Larsson J.,97,215,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Alexandrova E.,Teichmann J.,28,68,2,1,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Goerges J.,Kuzmova V.,39,60,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Zhu L.,Golubic V.,71,76,2,1,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Martic P.,Mchale C.,14,84,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Zheng S.,Kalinskaya A.,42,109,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Osaka N.,Bouzkova M.,4,59,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Kenin S.,Trevisan M.,15,154,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Cirstea S.,Strycova B.,74,34,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Krejcikova B.,Kanepi K.,128,101,2,1,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Li A.,Cabrera L.,142,121,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Williams S.,Potapova A.,9,90,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Wozniacki C.,Ahn K.,36,92,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Zidansek T.,Han N.L.,70,179,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Kvitova P.,Siniakova K.,8,57,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Gauff C.,Williams V.,67,55,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Mcnally C.,Stosur S.,116,99,2,0,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Barty A.,Tsurenko L.,1,120,2,1,Completed
+2020-01-20,Australian Open,Hard,1st Round,3,Zhang S.,Stephens S.,35,27,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Garcia C.,Brengle M.,46,95,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Ferro F.,Van Uytvanck A.,63,47,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Sakkari M.,Gasparyan M.,23,100,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Hibino N.,Peng S.,103,104,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Yastremska D.,Juvan K.,21,127,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Jabeur O.,Konta J.,78,13,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Bencic B.,Schmiedlova A.K.,7,203,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Hercog P.,Peterson R.,48,44,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Pliskova Ka.,Mladenovic K.,2,41,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Riske A.,Wang Yaf.,19,51,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Keys M.,Kasatkina D.,11,69,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Rus A.,Linette M.,93,43,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Vekic D.,Sharapova M.,20,145,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Rybakina E.,Pera B.,26,65,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Wang Q.,Parmentier P.,29,133,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Minnen G.,Sasnovich A.,119,94,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Ostapenko J.,Samsonova L.,45,118,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Tomljanovic A.,Sevastova A.,52,33,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Diyas Z.,Anisimova A.,73,24,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Davis L.,Fernandez L.A.,62,207,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Giorgi C.,Lottner A.,102,156,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Muguruza G.,Rogers S.,32,155,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Muchova K.,Flipkens K.,22,81,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Putintseva Y.,Hsieh S.W.,38,37,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Siegemund L.,Vandeweghe C.,72,226,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Svitolina E.,Boulter K.,5,315,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Bellis C.,Maria T.,600,87,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Bertens K.,Begu I.,10,105,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Rodionova Ar.,Bondarenko K.,163,535,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Halep S.,Brady J.,3,49,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Collins D.,Diatchenko V.,25,89,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Blinkova A.,Paolini J.,58,96,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Cornet A.,Niculescu M.,61,129,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Dart H.,Doi M.,173,82,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Kuznetsova S.,Vondrousova M.,53,16,2,1,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Kerber A.,Cocciaretto E.,18,175,2,0,Completed
+2020-01-21,Australian Open,Hard,1st Round,3,Hon P.,Kozlova K.,139,83,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Pavlyuchenkova A.,Stojanovic N.,30,85,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Watson H.,Pliskova Kr.,75,64,2,1,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Kontaveit A.,Sharma A.,31,111,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Sorribes Tormo S.,Kudermetova V.,91,40,2,1,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Suarez Navarro C.,Sabalenka A.,54,12,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Swiatek I.,Babos T.,56,88,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Townsend T.,Pegula J.,79,66,2,0,Completed
+2020-01-22,Australian Open,Hard,1st Round,3,Mertens E.,Kovinic D.,17,86,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Kenin S.,Li A.,15,142,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Goerges J.,Martic P.,39,14,2,1,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Osaka N.,Zheng S.,4,42,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Kvitova P.,Badosa P.,8,97,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Zhang S.,Mcnally C.,35,116,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Alexandrova E.,Krejcikova B.,28,128,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Riske A.,Zhu L.,19,71,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Wozniacki C.,Yastremska D.,36,21,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Barty A.,Hercog P.,1,48,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Jabeur O.,Garcia C.,78,46,2,1,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Gauff C.,Cirstea S.,67,74,2,1,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Rybakina E.,Minnen G.,26,119,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Wang Q.,Ferro F.,29,63,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Sakkari M.,Hibino N.,23,103,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Williams S.,Zidansek T.,9,70,2,0,Completed
+2020-01-22,Australian Open,Hard,2nd Round,3,Keys M.,Rus A.,11,93,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Bencic B.,Ostapenko J.,7,45,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Vekic D.,Cornet A.,20,61,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Muguruza G.,Tomljanovic A.,32,52,2,1,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Diyas Z.,Blinkova A.,73,58,2,1,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Pliskova Ka.,Siegemund L.,2,72,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Bellis C.,Muchova K.,600,22,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Kerber A.,Hon P.,18,139,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Mertens E.,Watson H.,17,75,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Bertens K.,Rodionova Ar.,10,163,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Kontaveit A.,Sorribes Tormo S.,31,91,2,1,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Swiatek I.,Suarez Navarro C.,56,54,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Pavlyuchenkova A.,Townsend T.,30,79,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Halep S.,Dart H.,3,173,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Giorgi C.,Kuznetsova S.,102,53,2,0,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Putintseva Y.,Collins D.,38,25,2,1,Completed
+2020-01-23,Australian Open,Hard,2nd Round,3,Svitolina E.,Davis L.,5,62,2,0,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Barty A.,Rybakina E.,1,26,2,0,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Jabeur O.,Wozniacki C.,78,36,2,1,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Wang Q.,Williams S.,29,9,2,1,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Kvitova P.,Alexandrova E.,8,28,2,0,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Sakkari M.,Keys M.,23,11,2,0,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Riske A.,Goerges J.,19,39,2,1,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Gauff C.,Osaka N.,67,4,2,0,Completed
+2020-01-24,Australian Open,Hard,3rd Round,3,Kenin S.,Zhang S.,15,35,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Kerber A.,Giorgi C.,18,102,2,1,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Pavlyuchenkova A.,Pliskova Ka.,30,2,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Swiatek I.,Vekic D.,56,20,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Kontaveit A.,Bencic B.,31,7,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Halep S.,Putintseva Y.,3,38,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Mertens E.,Bellis C.,17,600,2,1,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Muguruza G.,Svitolina E.,32,5,2,0,Completed
+2020-01-25,Australian Open,Hard,3rd Round,3,Bertens K.,Diyas Z.,10,73,2,0,Completed
+2020-01-26,Australian Open,Hard,4th Round,3,Kvitova P.,Sakkari M.,8,23,2,1,Completed
+2020-01-26,Australian Open,Hard,4th Round,3,Kenin S.,Gauff C.,15,67,2,1,Completed
+2020-01-26,Australian Open,Hard,4th Round,3,Jabeur O.,Wang Q.,78,29,2,0,Completed
+2020-01-26,Australian Open,Hard,4th Round,3,Barty A.,Riske A.,1,19,2,1,Completed
+2020-01-27,Australian Open,Hard,4th Round,3,Halep S.,Mertens E.,3,17,2,0,Completed
+2020-01-27,Australian Open,Hard,4th Round,3,Kontaveit A.,Swiatek I.,31,56,2,1,Completed
+2020-01-27,Australian Open,Hard,4th Round,3,Muguruza G.,Bertens K.,32,10,2,0,Completed
+2020-01-27,Australian Open,Hard,4th Round,3,Pavlyuchenkova A.,Kerber A.,30,18,2,1,Completed
+2020-01-28,Australian Open,Hard,Quarterfinals,3,Kenin S.,Jabeur O.,15,78,2,0,Completed
+2020-01-28,Australian Open,Hard,Quarterfinals,3,Barty A.,Kvitova P.,1,8,2,0,Completed
+2020-01-29,Australian Open,Hard,Quarterfinals,3,Halep S.,Kontaveit A.,3,31,2,0,Completed
+2020-01-29,Australian Open,Hard,Quarterfinals,3,Muguruza G.,Pavlyuchenkova A.,32,30,2,0,Completed
+2020-01-30,Australian Open,Hard,Semifinals,3,Kenin S.,Barty A.,15,1,2,0,Completed
+2020-01-30,Australian Open,Hard,Semifinals,3,Muguruza G.,Halep S.,32,3,2,0,Completed
+2020-02-01,Australian Open,Hard,The Final,3,Kenin S.,Muguruza G.,15,32,2,1,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,Kung L.,Cheapchandej P.,283,731,2,0,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,Zheng S.,Kostic N.,36,183,2,0,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,You X.,Perez E.,210,251,2,0,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,Sanders S.,Eikeri U.,319,243,2,0,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,Hibino N.,Rodionova Ar.,84,148,2,0,Completed
+2020-02-10,Thailand Open,Hard,1st Round,3,Plipuech P.,Paquet C.,286,165,2,1,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Haas B.,Muramatsu C.,140,214,2,1,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Kawa K.,Raina A.,128,175,2,1,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Peng S.,Yuan Y.,106,205,2,0,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Wang Q.,Han X.,27,187,2,0,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Zhu L.,Flink V.,70,135,2,0,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Tig P.M.,Wang Yaf.,105,56,2,1,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Liang E.S.,Wang Xin.,238,141,2,0,Completed
+2020-02-11,Thailand Open,Hard,1st Round,3,Wang Xiy.,Martic P.,134,15,2,0,Completed
+2020-02-12,Thailand Open,Hard,1st Round,3,Linette M.,Bondarenko K.,42,495,2,0,Completed
+2020-02-12,Thailand Open,Hard,1st Round,3,Svitolina E.,Schoofs B.,4,195,2,0,Completed
+2020-02-12,Thailand Open,Hard,2nd Round,3,Zheng S.,Liang E.S.,36,238,2,0,Completed
+2020-02-12,Thailand Open,Hard,2nd Round,3,Hibino N.,Plipuech P.,84,286,2,0,Completed
+2020-02-12,Thailand Open,Hard,2nd Round,3,Kung L.,Zhu L.,283,70,2,0,Completed
+2020-02-12,Thailand Open,Hard,2nd Round,3,Wang Q.,Kawa K.,27,128,2,0,Completed
+2020-02-13,Thailand Open,Hard,2nd Round,3,Wang Xiy.,Haas B.,134,140,2,0,Completed
+2020-02-13,Thailand Open,Hard,2nd Round,3,Tig P.M.,You X.,105,210,2,0,Completed
+2020-02-13,Thailand Open,Hard,2nd Round,3,Linette M.,Peng S.,42,106,2,0,Completed
+2020-02-13,Thailand Open,Hard,2nd Round,3,Svitolina E.,Sanders S.,4,319,2,0,Completed
+2020-02-14,Thailand Open,Hard,Quarterfinals,3,Tig P.M.,Zheng S.,105,36,2,0,Completed
+2020-02-14,Thailand Open,Hard,Quarterfinals,3,Linette M.,Wang Xiy.,42,134,2,1,Completed
+2020-02-14,Thailand Open,Hard,Quarterfinals,3,Hibino N.,Svitolina E.,84,4,2,0,Completed
+2020-02-14,Thailand Open,Hard,Quarterfinals,3,Kung L.,Wang Q.,283,27,2,1,Completed
+2020-02-15,Thailand Open,Hard,Semifinals,3,Linette M.,Tig P.M.,42,105,2,0,Completed
+2020-02-15,Thailand Open,Hard,Semifinals,3,Kung L.,Hibino N.,283,84,2,1,Completed
+2020-02-16,Thailand Open,Hard,The Final,3,Linette M.,Kung L.,42,283,2,0,Completed
+2020-02-10,Ladies Trophy,Hard,1st Round,3,Rybakina E.,Siniakova K.,25,59,2,0,Completed
+2020-02-10,Ladies Trophy,Hard,1st Round,3,Potapova A.,Samsonova L.,101,115,2,0,Completed
+2020-02-10,Ladies Trophy,Hard,1st Round,3,Sakkari M.,Diatchenko V.,21,89,2,1,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Dodin O.,Kuzmova V.,159,65,2,0,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Van Uytvanck A.,Mladenovic K.,47,37,2,0,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Tomljanovic A.,Vondrousova M.,57,17,2,1,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Kudermetova V.,Putintseva Y.,38,34,2,1,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Vekic D.,Ahn K.,23,97,2,0,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Ferro F.,Garcia C.,58,46,2,1,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Kuznetsova S.,Brady J.,49,52,2,0,Completed
+2020-02-11,Ladies Trophy,Hard,1st Round,3,Alexandrova E.,Kasatkina D.,28,71,2,1,Completed
+2020-02-12,Ladies Trophy,Hard,1st Round,3,Cornet A.,Ostapenko J.,61,40,2,0,Completed
+2020-02-12,Ladies Trophy,Hard,2nd Round,3,Potapova A.,Tomljanovic A.,101,57,2,0,Completed
+2020-02-12,Ladies Trophy,Hard,2nd Round,3,Dodin O.,Konta J.,159,14,2,0,Completed
+2020-02-12,Ladies Trophy,Hard,2nd Round,3,Bencic B.,Kuznetsova S.,5,49,2,0,Completed
+2020-02-12,Ladies Trophy,Hard,2nd Round,3,Rybakina E.,Ferro F.,25,58,2,0,Completed
+2020-02-13,Ladies Trophy,Hard,2nd Round,3,Sakkari M.,Cornet A.,21,61,2,0,Completed
+2020-02-13,Ladies Trophy,Hard,2nd Round,3,Kvitova P.,Van Uytvanck A.,11,47,2,1,Completed
+2020-02-13,Ladies Trophy,Hard,2nd Round,3,Alexandrova E.,Vekic D.,28,23,2,0,Completed
+2020-02-13,Ladies Trophy,Hard,2nd Round,3,Bertens K.,Kudermetova V.,8,38,2,0,Completed
+2020-02-14,Ladies Trophy,Hard,Quarterfinals,3,Rybakina E.,Dodin O.,25,159,2,1,Completed
+2020-02-14,Ladies Trophy,Hard,Quarterfinals,3,Sakkari M.,Bencic B.,21,5,2,1,Completed
+2020-02-14,Ladies Trophy,Hard,Quarterfinals,3,Bertens K.,Potapova A.,8,101,2,0,Completed
+2020-02-14,Ladies Trophy,Hard,Quarterfinals,3,Alexandrova E.,Kvitova P.,28,11,,,Walkover
+2020-02-15,Ladies Trophy,Hard,Semifinals,3,Rybakina E.,Sakkari M.,25,21,2,1,Completed
+2020-02-15,Ladies Trophy,Hard,Semifinals,3,Bertens K.,Alexandrova E.,8,28,2,1,Completed
+2020-02-16,Ladies Trophy,Hard,The Final,3,Bertens K.,Rybakina E.,8,25,2,0,Completed
+2020-02-17,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Strycova B.,Anisimova A.,35,29,2,1,Completed
+2020-02-17,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Mertens E.,Wang Q.,22,28,2,0,Completed
+2020-02-17,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Jabeur O.,Riske A.,45,18,2,1,Completed
+2020-02-17,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Muguruza G.,Clijsters K.,16,N/A,2,0,Completed
+2020-02-17,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Vondrousova M.,Sevastova A.,17,41,2,0,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Siniakova K.,Muchova K.,58,27,2,1,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Brady J.,Svitolina E.,52,6,2,0,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Mladenovic K.,Sasnovich A.,38,114,2,0,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Pavlyuchenkova A.,Bencic B.,31,4,2,1,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Kudermetova V.,Yastremska D.,39,26,2,1,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Martic P.,Hsieh S.W.,15,40,2,0,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Rybakina E.,Kenin S.,19,7,2,1,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Kontaveit A.,Cirstea S.,24,70,2,0,Completed
+2020-02-18,Dubai Duty Free Tennis Championships,Hard,1st Round,3,Sabalenka A.,Sakkari M.,13,21,2,1,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Brady J.,Vondrousova M.,52,17,2,1,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Pliskova Ka.,Mladenovic K.,3,38,2,0,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Muguruza G.,Kudermetova V.,16,39,2,1,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Martic P.,Strycova B.,15,35,2,0,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Rybakina E.,Siniakova K.,19,58,2,0,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Sabalenka A.,Mertens E.,13,22,2,0,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Halep S.,Jabeur O.,2,45,2,1,Completed
+2020-02-19,Dubai Duty Free Tennis Championships,Hard,2nd Round,3,Kontaveit A.,Pavlyuchenkova A.,24,31,2,0,Completed
+2020-02-20,Dubai Duty Free Tennis Championships,Hard,Quarterfinals,3,Rybakina E.,Pliskova Ka.,19,3,2,0,Completed
+2020-02-20,Dubai Duty Free Tennis Championships,Hard,Quarterfinals,3,Brady J.,Muguruza G.,52,16,2,1,Completed
+2020-02-20,Dubai Duty Free Tennis Championships,Hard,Quarterfinals,3,Martic P.,Kontaveit A.,15,24,2,0,Completed
+2020-02-20,Dubai Duty Free Tennis Championships,Hard,Quarterfinals,3,Halep S.,Sabalenka A.,2,13,2,1,Completed
+2020-02-21,Dubai Duty Free Tennis Championships,Hard,Semifinals,3,Rybakina E.,Martic P.,19,15,2,0,Completed
+2020-02-21,Dubai Duty Free Tennis Championships,Hard,Semifinals,3,Halep S.,Brady J.,2,52,2,0,Completed
+2020-02-22,Dubai Duty Free Tennis Championships,Hard,The Final,3,Halep S.,Rybakina E.,2,19,2,1,Completed
+2020-02-24,Abierto Mexicano,Clay,1st Round,3,Potapova A.,Schmiedlova A.,97,200,2,1,Completed
+2020-02-24,Abierto Mexicano,Clay,1st Round,3,Watson H.,Vandeweghe C.,69,193,2,1,Completed
+2020-02-24,Abierto Mexicano,Clay,1st Round,3,Hibino N.,Rus A.,71,75,2,0,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Bondarenko K.,Kovinic D.,494,87,2,1,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Maria T.,Bouzkova M.,90,57,2,1,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Zidansek T.,Kalinskaya A.,74,111,2,0,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Wang Xiy.,Wang Yaf.,127,56,2,0,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Juvan K.,Williams V.,125,64,2,1,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Zhu L.,Zavatska K.,77,106,2,0,Completed
+2020-02-25,Abierto Mexicano,Clay,1st Round,3,Boulter K.,Di Lorenzo F.,394,120,2,1,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Fernandez L.A.,Stojanovic N.,190,82,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Errani S.,Sorribes Tormo S.,185,80,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Volynets K.,Rogers S.,384,114,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Zarazua R.,Stephens S.,270,35,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Mchale C.,Davis L.,86,60,2,1,Completed
+2020-02-26,Abierto Mexicano,Clay,1st Round,3,Dolehide C.,Arconada U.M.,139,132,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,2nd Round,3,Zhu L.,Boulter K.,77,394,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,2nd Round,3,Watson H.,Bondarenko K.,69,494,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,2nd Round,3,Zidansek T.,Juvan K.,74,125,2,0,Completed
+2020-02-26,Abierto Mexicano,Clay,2nd Round,3,Wang Xiy.,Errani S.,127,185,2,1,Completed
+2020-02-26,Abierto Mexicano,Clay,2nd Round,3,Potapova A.,Maria T.,97,90,2,0,Completed
+2020-02-27,Abierto Mexicano,Clay,2nd Round,3,Fernandez L.A.,Hibino N.,190,71,2,0,Completed
+2020-02-27,Abierto Mexicano,Clay,2nd Round,3,Zarazua R.,Volynets K.,270,384,2,1,Completed
+2020-02-27,Abierto Mexicano,Clay,2nd Round,3,Mchale C.,Dolehide C.,86,139,2,1,Completed
+2020-02-27,Abierto Mexicano,Clay,Quarterfinals,3,Wang Xiy.,Zhu L.,127,77,2,0,Completed
+2020-02-28,Abierto Mexicano,Clay,Quarterfinals,3,Watson H.,Mchale C.,69,86,2,1,Completed
+2020-02-28,Abierto Mexicano,Clay,Quarterfinals,3,Zarazua R.,Zidansek T.,270,74,2,1,Completed
+2020-02-28,Abierto Mexicano,Clay,Quarterfinals,3,Fernandez L.A.,Potapova A.,190,97,2,0,Completed
+2020-02-28,Abierto Mexicano,Clay,Semifinals,3,Watson H.,Wang Xiy.,69,127,2,0,Completed
+2020-02-29,Abierto Mexicano,Clay,Semifinals,3,Fernandez L.A.,Zarazua R.,190,270,2,0,Completed
+2020-03-01,Abierto Mexicano,Clay,The Final,3,Watson H.,Fernandez L.A.,69,190,2,1,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Mertens E.,Wang Q.,23,28,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Kudermetova V.,Mladenovic K.,38,39,2,1,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Siegemund L.,Shvedova Y.,68,N/A,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Kuznetsova S.,Buyukakcay C.,46,172,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Muchova K.,Linette M.,27,33,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Tomljanovic A.,Hon P.,54,130,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Muguruza G.,Kasatkina D.,16,73,2,1,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Pera B.,Garcia C.,63,47,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Van Uytvanck A.,Hercog P.,62,42,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Anisimova A.,Alexandrova E.,29,26,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Jabeur O.,Siniakova K.,44,55,2,0,Completed
+2020-02-23,Qatar Total Open,Hard,1st Round,3,Ostapenko J.,Teichmann J.,41,66,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Suarez Navarro C.,Zhang S.,70,31,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Sakkari M.,Goerges J.,20,36,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Kontaveit A.,Sevastova A.,22,40,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Martincova T.,Doi M.,157,89,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Strycova B.,Martic P.,34,14,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Zheng S.,Vondrousova M.,37,18,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Putintseva Y.,Babos T.,32,98,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Zvonareva V.,Hsieh S.W.,424,53,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Swiatek I.,Vekic D.,50,24,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Yastremska D.,Flipkens K.,25,78,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Brady J.,Riske A.,45,19,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,1st Round,3,Rybakina E.,Cirstea S.,17,72,2,1,Completed
+2020-02-24,Qatar Total Open,Hard,2nd Round,3,Bertens K.,Muchova K.,6,27,2,0,Completed
+2020-02-24,Qatar Total Open,Hard,2nd Round,3,Anisimova A.,Svitolina E.,29,7,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Sabalenka A.,Kontaveit A.,13,22,2,1,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Ostapenko J.,Strycova B.,41,34,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Zheng S.,Zvonareva V.,37,424,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Kuznetsova S.,Swiatek I.,46,50,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Kvitova P.,Suarez Navarro C.,11,70,2,1,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Yastremska D.,Kenin S.,25,5,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Putintseva Y.,Mertens E.,32,23,2,1,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Bencic B.,Kudermetova V.,9,38,2,1,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Barty A.,Siegemund L.,1,68,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Rybakina E.,Van Uytvanck A.,17,62,2,1,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Pliskova Ka.,Pera B.,3,63,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Muguruza G.,Tomljanovic A.,16,54,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Jabeur O.,Brady J.,44,45,2,0,Completed
+2020-02-25,Qatar Total Open,Hard,2nd Round,3,Sakkari M.,Martincova T.,20,157,2,1,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Barty A.,Rybakina E.,1,17,,,Walkover
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Kvitova P.,Ostapenko J.,11,41,2,1,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Kuznetsova S.,Anisimova A.,46,29,,,Walkover
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Zheng S.,Bertens K.,37,6,2,1,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Sabalenka A.,Sakkari M.,13,20,2,0,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Bencic B.,Putintseva Y.,9,32,2,0,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Jabeur O.,Pliskova Ka.,44,3,2,1,Completed
+2020-02-26,Qatar Total Open,Hard,3rd Round,3,Muguruza G.,Yastremska D.,16,25,2,0,Completed
+2020-02-27,Qatar Total Open,Hard,Quarterfinals,3,Sabalenka A.,Zheng S.,13,37,2,1,Completed
+2020-02-27,Qatar Total Open,Hard,Quarterfinals,3,Kuznetsova S.,Bencic B.,46,9,2,0,Completed
+2020-02-27,Qatar Total Open,Hard,Quarterfinals,3,Kvitova P.,Jabeur O.,11,44,2,0,Completed
+2020-02-27,Qatar Total Open,Hard,Quarterfinals,3,Barty A.,Muguruza G.,1,16,2,1,Completed
+2020-02-28,Qatar Total Open,Hard,Semifinals,3,Sabalenka A.,Kuznetsova S.,13,46,2,0,Completed
+2020-02-28,Qatar Total Open,Hard,Semifinals,3,Kvitova P.,Barty A.,11,1,2,1,Completed
+2020-02-29,Qatar Total Open,Hard,The Final,3,Sabalenka A.,Kvitova P.,13,11,2,0,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Van Uytvanck A.,Kawa K.,62,121,2,0,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Bonaventure Y.,Kostyuk M.,122,141,2,0,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Bara I.,Babos T.,168,99,2,1,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Cristian J.,Hon P.,174,129,2,0,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Cornet A.,Lottner A.,58,162,2,0,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Garcia C.,Minnen G.,46,103,2,1,Completed
+2020-03-02,Lyon Open,Hard,1st Round,3,Friedsam A.L.,Komardina A.,136,208,2,0,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Martincova T.,Bogdan A.,132,90,2,1,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Giorgi C.,Lapko V.,94,378,2,0,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Teichmann J.,Burel C.,66,499,2,0,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Tomova V.,Frech M.,143,169,2,1,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Mladenovic K.,Paquet C.,42,166,2,1,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Kasatkina D.,Parmentier P.,73,147,2,1,Completed
+2020-03-03,Lyon Open,Hard,1st Round,3,Kuzmova V.,Pattinama Kerkhove L.,85,164,2,1,Completed
+2020-03-04,Lyon Open,Hard,1st Round,3,Kenin S.,Diatchenko V.,5,107,2,0,Completed
+2020-03-04,Lyon Open,Hard,1st Round,3,Dodin O.,Minella M.,130,144,2,0,Completed
+2020-03-04,Lyon Open,Hard,2nd Round,3,Van Uytvanck A.,Tomova V.,62,143,2,1,Completed
+2020-03-04,Lyon Open,Hard,2nd Round,3,Giorgi C.,Cornet A.,94,58,2,1,Completed
+2020-03-04,Lyon Open,Hard,2nd Round,3,Garcia C.,Bonaventure Y.,46,122,2,0,Completed
+2020-03-05,Lyon Open,Hard,2nd Round,3,Dodin O.,Teichmann J.,130,66,,,Walkover
+2020-03-05,Lyon Open,Hard,2nd Round,3,Kuzmova V.,Martincova T.,85,132,2,1,Completed
+2020-03-05,Lyon Open,Hard,2nd Round,3,Kasatkina D.,Bara I.,73,168,2,0,Completed
+2020-03-05,Lyon Open,Hard,2nd Round,3,Kenin S.,Cristian J.,5,174,2,1,Completed
+2020-03-05,Lyon Open,Hard,2nd Round,3,Friedsam A.L.,Mladenovic K.,136,42,2,0,Completed
+2020-03-06,Lyon Open,Hard,Quarterfinals,3,Kasatkina D.,Giorgi C.,73,94,2,1,Completed
+2020-03-06,Lyon Open,Hard,Quarterfinals,3,Friedsam A.L.,Kuzmova V.,136,85,2,1,Completed
+2020-03-06,Lyon Open,Hard,Quarterfinals,3,Kenin S.,Dodin O.,5,130,2,1,Completed
+2020-03-06,Lyon Open,Hard,Quarterfinals,3,Van Uytvanck A.,Garcia C.,62,46,2,0,Completed
+2020-03-07,Lyon Open,Hard,Semifinals,3,Friedsam A.L.,Kasatkina D.,136,73,2,1,Completed
+2020-03-07,Lyon Open,Hard,Semifinals,3,Kenin S.,Van Uytvanck A.,5,62,2,1,Completed
+2020-03-08,Lyon Open,Hard,The Final,3,Kenin S.,Friedsam A.L.,5,136,2,1,Completed
+2020-03-02,Monterrey Open,Hard,1st Round,3,Bouzkova M.,Kucova K.,57,173,2,0,Completed
+2020-03-02,Monterrey Open,Hard,1st Round,3,Peterson R.,Kozlova K.,45,96,2,1,Completed
+2020-03-02,Monterrey Open,Hard,1st Round,3,Wang Yaf.,Arruabarrena L.,84,159,2,0,Completed
+2020-03-02,Monterrey Open,Hard,1st Round,3,Sharma A.,Stojanovic N.,127,81,2,0,Completed
+2020-03-02,Monterrey Open,Hard,1st Round,3,Govortsova O.,Dolehide C.,142,131,2,1,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Schmiedlova A.,Williams V.,199,65,2,1,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Stephens S.,Navarro E.,37,497,2,1,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Davis L.,Podoroska N.,61,178,2,0,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Rus A.,Flink V.,76,149,0,0,Retired
+2020-03-03,Monterrey Open,Hard,1st Round,3,Maria T.,Watson H.,91,49,2,1,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Bondarenko K.,Sorribes Tormo S.,404,79,2,1,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Svitolina E.,Kovinic D.,7,88,2,0,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Fernandez L.,Voegele S.,126,108,2,0,Completed
+2020-03-03,Monterrey Open,Hard,1st Round,3,Zidansek T.,Azarenka V.,71,56,2,0,Completed
+2020-03-04,Monterrey Open,Hard,1st Round,3,Konta J.,Clijsters K.,16,N/A,2,0,Completed
+2020-03-04,Monterrey Open,Hard,1st Round,3,Potapova A.,Gatto-Monticone G.,89,148,2,1,Completed
+2020-03-04,Monterrey Open,Hard,2nd Round,3,Peterson R.,Bondarenko K.,45,404,2,0,Completed
+2020-03-04,Monterrey Open,Hard,2nd Round,3,Bouzkova M.,Schmiedlova A.,57,199,2,0,Completed
+2020-03-04,Monterrey Open,Hard,2nd Round,3,Wang Yaf.,Sharma A.,84,127,2,1,Completed
+2020-03-05,Monterrey Open,Hard,2nd Round,3,Fernandez L.,Stephens S.,126,37,2,1,Completed
+2020-03-05,Monterrey Open,Hard,2nd Round,3,Potapova A.,Zidansek T.,89,71,2,1,Completed
+2020-03-05,Monterrey Open,Hard,2nd Round,3,Konta J.,Maria T.,16,91,2,0,Completed
+2020-03-06,Monterrey Open,Hard,2nd Round,3,Rus A.,Davis L.,76,61,2,0,Completed
+2020-03-06,Monterrey Open,Hard,2nd Round,3,Svitolina E.,Govortsova O.,7,142,2,0,Completed
+2020-03-06,Monterrey Open,Hard,Quarterfinals,3,Bouzkova M.,Wang Yaf.,57,84,2,0,Completed
+2020-03-06,Monterrey Open,Hard,Quarterfinals,3,Konta J.,Potapova A.,16,89,2,1,Completed
+2020-03-07,Monterrey Open,Hard,Quarterfinals,3,Svitolina E.,Fernandez L.,7,126,2,0,Completed
+2020-03-07,Monterrey Open,Hard,Quarterfinals,3,Rus A.,Peterson R.,76,45,2,0,Completed
+2020-03-07,Monterrey Open,Hard,Semifinals,3,Bouzkova M.,Konta J.,57,16,2,0,Completed
+2020-03-08,Monterrey Open,Hard,Semifinals,3,Svitolina E.,Rus A.,7,76,2,0,Completed
+2020-03-08,Monterrey Open,Hard,The Final,3,Svitolina E.,Bouzkova M.,7,57,2,1,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Vekic D.,Rus A.,24,70,2,0,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Siegemund L.,Begu I.,65,81,2,0,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Errani S.,Cirstea S.,167,75,2,1,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Cocciaretto E.,Hercog P.,156,45,2,0,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Alexandrova E.,Mladenovic K.,27,42,2,1,Completed
+2020-08-03,Internazionali Femminili di Palermo,Clay,1st Round,3,Paolini J.,Kasatkina D.,95,66,2,1,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Yastremska D.,Sorribes Tormo S.,25,83,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Pliskova Kr.,Sakkari M.,69,20,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Juvan K.,Vondrousova M.,121,18,2,1,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Sasnovich A.,Mertens E.,119,23,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Dodin O.,Zidansek T.,116,71,2,1,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Samsonova L.,Flipkens K.,117,77,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Ferro F.,Podoroska N.,53,175,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Martic P.,Van Uytvanck A.,15,57,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Giorgi C.,Peterson R.,89,44,2,0,Completed
+2020-08-04,Internazionali Femminili di Palermo,Clay,1st Round,3,Kontaveit A.,Tig P.M.,22,85,2,0,Completed
+2020-08-05,Internazionali Femminili di Palermo,Clay,2nd Round,3,Ferro F.,Alexandrova E.,53,27,2,0,Completed
+2020-08-05,Internazionali Femminili di Palermo,Clay,2nd Round,3,Sasnovich A.,Paolini J.,119,95,2,0,Completed
+2020-08-05,Internazionali Femminili di Palermo,Clay,2nd Round,3,Errani S.,Pliskova Kr.,167,69,2,1,Completed
+2020-08-05,Internazionali Femminili di Palermo,Clay,2nd Round,3,Cocciaretto E.,Vekic D.,156,24,2,0,Completed
+2020-08-06,Internazionali Femminili di Palermo,Clay,2nd Round,3,Kontaveit A.,Siegemund L.,22,65,2,1,Completed
+2020-08-06,Internazionali Femminili di Palermo,Clay,2nd Round,3,Martic P.,Samsonova L.,15,117,2,1,Completed
+2020-08-06,Internazionali Femminili di Palermo,Clay,2nd Round,3,Giorgi C.,Juvan K.,89,121,2,1,Completed
+2020-08-07,Internazionali Femminili di Palermo,Clay,2nd Round,3,Yastremska D.,Dodin O.,25,116,2,0,Completed
+2020-08-07,Internazionali Femminili di Palermo,Clay,Quarterfinals,3,Martic P.,Sasnovich A.,15,119,2,0,Completed
+2020-08-07,Internazionali Femminili di Palermo,Clay,Quarterfinals,3,Kontaveit A.,Cocciaretto E.,22,156,2,1,Completed
+2020-08-07,Internazionali Femminili di Palermo,Clay,Quarterfinals,3,Ferro F.,Errani S.,53,167,2,0,Completed
+2020-08-07,Internazionali Femminili di Palermo,Clay,Quarterfinals,3,Giorgi C.,Yastremska D.,89,25,2,1,Completed
+2020-08-08,Internazionali Femminili di Palermo,Clay,Semifinals,3,Kontaveit A.,Martic P.,22,15,2,0,Completed
+2020-08-08,Internazionali Femminili di Palermo,Clay,Semifinals,3,Ferro F.,Giorgi C.,53,89,2,1,Completed
+2020-08-09,Internazionali Femminili di Palermo,Clay,The Final,3,Ferro F.,Kontaveit A.,53,22,2,0,Completed
+2020-08-10,Top Seed Open,Hard,1st Round,3,Bouzkova M.,Konta J.,48,15,2,0,Completed
+2020-08-10,Top Seed Open,Hard,1st Round,3,Linette M.,Davis L.,36,62,2,0,Completed
+2020-08-10,Top Seed Open,Hard,1st Round,3,Brady J.,Watson H.,49,51,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Jabeur O.,Mcnally C.,39,124,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Pegula J.,Zvonareva V.,81,267,2,1,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Sabalenka A.,Brengle M.,11,80,2,1,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Blinkova A.,Ahn K.,61,96,1,1,Retired
+2020-08-11,Top Seed Open,Hard,1st Round,3,Bellis C.,Di Lorenzo F.,302,128,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Williams S.,Pera B.,9,60,2,1,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Teichmann J.,Kalinskaya A.,63,114,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Govortsova O.,Mattek-Sands B.,135,358,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Gauff C.,Dolehide C.,53,134,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Putintseva Y.,Tomljanovic A.,33,56,2,0,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Rogers S.,Doi M.,116,77,2,1,Completed
+2020-08-11,Top Seed Open,Hard,1st Round,3,Williams V.,Azarenka V.,67,58,2,0,Completed
+2020-08-12,Top Seed Open,Hard,1st Round,3,Fernandez L.,Stephens S.,120,37,2,0,Completed
+2020-08-12,Top Seed Open,Hard,2nd Round,3,Jabeur O.,Govortsova O.,39,135,2,1,Completed
+2020-08-12,Top Seed Open,Hard,2nd Round,3,Bouzkova M.,Blinkova A.,48,61,2,0,Completed
+2020-08-12,Top Seed Open,Hard,2nd Round,3,Gauff C.,Sabalenka A.,53,11,2,1,Completed
+2020-08-13,Top Seed Open,Hard,2nd Round,3,Brady J.,Linette M.,49,36,2,0,Completed
+2020-08-13,Top Seed Open,Hard,2nd Round,3,Teichmann J.,Putintseva Y.,63,33,2,0,Completed
+2020-08-13,Top Seed Open,Hard,2nd Round,3,Williams S.,Williams V.,9,67,2,1,Completed
+2020-08-13,Top Seed Open,Hard,2nd Round,3,Bellis C.,Pegula J.,302,81,2,0,Completed
+2020-08-14,Top Seed Open,Hard,2nd Round,3,Rogers S.,Fernandez L.,116,120,2,0,Completed
+2020-08-14,Top Seed Open,Hard,Quarterfinals,3,Teichmann J.,Bellis C.,63,302,2,0,Completed
+2020-08-14,Top Seed Open,Hard,Quarterfinals,3,Rogers S.,Williams S.,116,9,2,1,Completed
+2020-08-14,Top Seed Open,Hard,Quarterfinals,3,Brady J.,Bouzkova M.,49,48,2,0,Completed
+2020-08-15,Top Seed Open,Hard,Quarterfinals,3,Gauff C.,Jabeur O.,53,39,2,1,Completed
+2020-08-15,Top Seed Open,Hard,Semifinals,3,Teichmann J.,Rogers S.,63,116,2,0,Completed
+2020-08-15,Top Seed Open,Hard,Semifinals,3,Brady J.,Gauff C.,49,53,2,0,Completed
+2020-08-16,Top Seed Open,Hard,The Final,3,Brady J.,Teichmann J.,49,63,2,0,Completed
+2020-08-10,J&T Banka Prague Open,Clay,1st Round,3,Bouchard E.,Kudermetova V.,330,40,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Martic P.,Gracheva V.,14,101,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Mertens E.,Paolini J.,23,95,2,1,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Begu I.,Sevastova A.,82,43,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Rus A.,Pavlyuchenkova A.,70,30,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Pliskova Kr.,Fruhvirtova L.,69,820,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Krejcikova B.,Tig P.M.,118,86,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Tsurenko L.,Alexandrova E.,139,27,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Halep S.,Hercog P.,2,46,2,1,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Giorgi C.,Kostyuk M.,71,140,2,1,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Frech M.,Ruse E.G.,174,173,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Sorribes Tormo S.,Strycova B.,84,31,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Bogdan A.,Sanders S.,92,275,2,0,Completed
+2020-08-11,J&T Banka Prague Open,Clay,1st Round,3,Kung L.,Bolsova A.,157,102,2,0,Completed
+2020-08-12,J&T Banka Prague Open,Clay,1st Round,3,Siegemund L.,Sherif M.,65,172,2,1,Completed
+2020-08-12,J&T Banka Prague Open,Clay,1st Round,3,Zidansek T.,Siniakova K.,72,54,2,1,Completed
+2020-08-12,J&T Banka Prague Open,Clay,2nd Round,3,Pliskova Kr.,Martic P.,69,14,2,0,Completed
+2020-08-12,J&T Banka Prague Open,Clay,2nd Round,3,Bogdan A.,Tsurenko L.,92,139,,,Walkover
+2020-08-12,J&T Banka Prague Open,Clay,2nd Round,3,Mertens E.,Giorgi C.,23,71,2,0,Completed
+2020-08-13,J&T Banka Prague Open,Clay,2nd Round,3,Bouchard E.,Zidansek T.,330,72,2,1,Completed
+2020-08-13,J&T Banka Prague Open,Clay,2nd Round,3,Sorribes Tormo S.,Siegemund L.,84,65,2,0,Completed
+2020-08-13,J&T Banka Prague Open,Clay,2nd Round,3,Frech M.,Rus A.,174,70,2,1,Completed
+2020-08-13,J&T Banka Prague Open,Clay,2nd Round,3,Halep S.,Krejcikova B.,2,118,2,1,Completed
+2020-08-14,J&T Banka Prague Open,Clay,2nd Round,3,Begu I.,Kung L.,82,157,2,1,Completed
+2020-08-14,J&T Banka Prague Open,Clay,Quarterfinals,3,Pliskova Kr.,Bogdan A.,69,92,0,0,Retired
+2020-08-14,J&T Banka Prague Open,Clay,Quarterfinals,3,Mertens E.,Bouchard E.,23,330,2,1,Completed
+2020-08-14,J&T Banka Prague Open,Clay,Quarterfinals,3,Halep S.,Frech M.,2,174,2,0,Completed
+2020-08-15,J&T Banka Prague Open,Clay,Quarterfinals,3,Begu I.,Sorribes Tormo S.,82,84,2,1,Completed
+2020-08-15,J&T Banka Prague Open,Clay,Semifinals,3,Mertens E.,Pliskova Kr.,23,69,2,0,Completed
+2020-08-15,J&T Banka Prague Open,Clay,Semifinals,3,Halep S.,Begu I.,2,82,2,0,Completed
+2020-08-16,J&T Banka Prague Open,Clay,The Final,3,Halep S.,Mertens E.,2,23,2,0,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Alexandrova E.,Rybakina E.,27,17,2,0,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Mladenovic K.,Sevastova A.,43,44,2,0,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Pera B.,Watson H.,61,52,2,1,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Kudermetova V.,Tomljanovic A.,41,57,2,1,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Sakkari M.,Gauff C.,21,50,2,0,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Cornet A.,Mcnally C.,60,124,2,0,Completed
+2020-08-22,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Azarenka V.,Vekic D.,59,24,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Yastremska D.,Williams V.,25,65,2,1,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Muchova K.,Li A.,26,133,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Anisimova A.,Riske A.,28,19,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Bellis C.,Dodin O.,249,118,2,1,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Mertens E.,Peterson R.,22,46,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Rus A.,Van Uytvanck A.,72,58,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Kontaveit A.,Kasatkina D.,20,68,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Zvonareva V.,Linette M.,270,35,2,1,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Siegemund L.,Vondrousova M.,67,18,2,1,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Flipkens K.,Siniakova K.,79,55,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Pegula J.,Brady J.,83,40,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Mchale C.,Swiatek I.,90,51,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Jabeur O.,Fernandez L.A.,39,111,2,1,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Putintseva Y.,Zhang S.,33,36,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Bouzkova M.,Kalinskaya A.,48,117,2,0,Completed
+2020-08-23,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Garcia C.,Stephens S.,49,37,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,1st Round,3,Teichmann J.,Collins D.,54,53,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Kudermetova V.,Pliskova Ka.,41,3,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Cornet A.,Kenin S.,60,4,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Pegula J.,Anisimova A.,83,28,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Bouzkova M.,Kvitova P.,48,12,2,1,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Konta J.,Flipkens K.,15,79,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Mchale C.,Alexandrova E.,90,27,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Mertens E.,Mladenovic K.,22,43,2,1,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Zvonareva V.,Siegemund L.,270,67,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Williams S.,Rus A.,9,72,2,1,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Sakkari M.,Putintseva Y.,21,33,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Kontaveit A.,Teichmann J.,20,54,2,0,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Osaka N.,Muchova K.,10,26,2,1,Completed
+2020-08-24,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Yastremska D.,Pera B.,25,61,2,1,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Azarenka V.,Garcia C.,59,49,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Sabalenka A.,Bellis C.,11,249,2,1,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,2nd Round,3,Jabeur O.,Keys M.,39,13,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Kontaveit A.,Bouzkova M.,20,48,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Mertens E.,Kudermetova V.,22,41,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Konta J.,Zvonareva V.,15,270,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Pegula J.,Sabalenka A.,83,11,2,1,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Azarenka V.,Cornet A.,59,60,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Osaka N.,Yastremska D.,10,25,2,0,Completed
+2020-08-25,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Jabeur O.,Mchale C.,39,90,2,0,Completed
+2020-08-26,Western & Southern Financial Group Women's Open,Hard,3rd Round,3,Sakkari M.,Williams S.,21,9,2,1,Completed
+2020-08-26,Western & Southern Financial Group Women's Open,Hard,Quarterfinals,3,Mertens E.,Pegula J.,22,83,2,0,Completed
+2020-08-26,Western & Southern Financial Group Women's Open,Hard,Quarterfinals,3,Osaka N.,Kontaveit A.,10,20,2,1,Completed
+2020-08-26,Western & Southern Financial Group Women's Open,Hard,Quarterfinals,3,Azarenka V.,Jabeur O.,59,39,2,0,Completed
+2020-08-27,Western & Southern Financial Group Women's Open,Hard,Quarterfinals,3,Konta J.,Sakkari M.,15,21,2,0,Completed
+2020-08-28,Western & Southern Financial Group Women's Open,Hard,Semifinals,3,Azarenka V.,Konta J.,59,15,2,1,Completed
+2020-08-28,Western & Southern Financial Group Women's Open,Hard,Semifinals,3,Osaka N.,Mertens E.,10,22,2,0,Completed
+2020-08-29,Western & Southern Financial Group Women's Open,Hard,The Final,3,Azarenka V.,Osaka N.,59,10,,,Walkover
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Schmiedlova A.,Juvan K.,182,113,2,1,Completed
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Sorribes Tormo S.,Watson H.,82,54,0,0,Retired
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Badosa P.,Zavatska K.,94,108,2,0,Completed
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Paolini J.,Voegele S.,97,114,2,1,Completed
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Hercog P.,Cengiz B.,49,1143,2,0,Completed
+2020-09-08,Istanbul Cup,Clay,1st Round,3,Sasnovich A.,Diyas Z.,106,69,2,1,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Van Uytvanck A.,Kuzmova V.,60,85,2,0,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Doi M.,Perez E.,81,248,2,1,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Bouchard E.,Tomova V.,272,133,2,0,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Kovinic D.,Bondarenko K.,92,349,2,0,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Martincova T.,Minnen G.,136,107,2,0,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Tig P.M.,Danilovic O.,88,174,2,0,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Garcia C.,Buyukakcay C.,50,186,2,1,Completed
+2020-09-09,Istanbul Cup,Clay,1st Round,3,Gasparyan M.,Ozgen P.,117,214,2,0,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Hercog P.,Paolini J.,49,97,2,0,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Kovinic D.,Van Uytvanck A.,92,60,2,0,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Sasnovich A.,Schmiedlova A.,106,182,2,1,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Bouchard E.,Kuznetsova S.,272,34,2,1,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Badosa P.,Sorribes Tormo S.,94,82,2,0,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Tig P.M.,Doi M.,88,81,2,0,Completed
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Peterson R.,Gasparyan M.,48,117,0,0,Retired
+2020-09-10,Istanbul Cup,Clay,2nd Round,3,Martincova T.,Garcia C.,136,50,2,0,Completed
+2020-09-11,Istanbul Cup,Clay,Quarterfinals,3,Bouchard E.,Kovinic D.,272,92,2,1,Completed
+2020-09-11,Istanbul Cup,Clay,Quarterfinals,3,Badosa P.,Hercog P.,94,49,2,1,Completed
+2020-09-11,Istanbul Cup,Clay,Quarterfinals,3,Martincova T.,Sasnovich A.,136,106,2,0,Completed
+2020-09-11,Istanbul Cup,Clay,Quarterfinals,3,Tig P.M.,Peterson R.,88,48,2,0,Completed
+2020-09-12,Istanbul Cup,Clay,Semifinals,3,Bouchard E.,Badosa P.,272,94,2,0,Completed
+2020-09-12,Istanbul Cup,Clay,Semifinals,3,Tig P.M.,Martincova T.,88,136,2,0,Completed
+2020-09-13,Istanbul Cup,Clay,The Final,3,Tig P.M.,Bouchard E.,88,272,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Vondrousova M.,Minnen G.,19,107,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Sasnovich A.,Di Lorenzo F.,106,129,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Gracheva V.,Badosa P.,102,94,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kerber A.,Tomljanovic A.,23,59,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Mladenovic K.,Baptiste H.,44,236,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Pliskova Ka.,Kalinina A.,3,145,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Garcia C.,Paolini J.,50,97,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kvitova P.,Begu I.,12,73,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kovinic D.,Cabrera L.,92,127,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Friedsam A.L.,Dolehide C.,109,135,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kostyuk M.,Kasatkina D.,137,70,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Sevastova A.,Gauff C.,45,51,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kozlova K.,Osuigwe W.,99,143,2,0,Completed
+2020-08-31,US Open,Hard,1st Round,3,Kontaveit A.,Collins D.,21,55,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Linette M.,Inglis M.,37,119,2,1,Completed
+2020-08-31,US Open,Hard,1st Round,3,Juvan K.,Arconada U.M.,113,140,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Bondarenko K.,Kiick A.,349,162,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Martic P.,Martincova T.,15,136,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Lapko V.,Golubic V.,351,123,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Brengle M.,Rodionova Ar.,84,154,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Yastremska D.,Sharma A.,25,126,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Bellis C.,Korpatsch T.,188,118,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Rogers S.,Khromacheva I.,93,674,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Flipkens K.,Peterson R.,72,48,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Rybakina E.,Zavatska K.,17,108,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Pegula J.,Bouzkova M.,63,46,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Putintseva Y.,Montgomery R.,35,593,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Li A.,Rus A.,128,68,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Brady J.,Blinkova A.,41,62,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Giorgi C.,Van Uytvanck A.,74,60,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Osaka N.,Doi M.,9,81,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Riske A.,Maria T.,20,95,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Muguruza G.,Hibino N.,16,78,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Cirstea S.,Mchale C.,77,75,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Mertens E.,Siegemund L.,18,64,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Anisimova A.,Tomova V.,28,133,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Bonaventure Y.,Zhang S.,121,38,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Gasparyan M.,Puig M.,117,91,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Pironkova T.,Samsonova L.,N/A,120,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Konta J.,Watson H.,13,54,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Scott K.,Vikhlyantseva N.,637,131,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Sorribes Tormo S.,Liu C.,82,238,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Kenin S.,Wickmayer Y.,4,146,2,0,Completed
+2020-09-01,US Open,Hard,1st Round,3,Cornet A.,Davis L.,56,65,2,1,Completed
+2020-09-01,US Open,Hard,1st Round,3,Fernandez L.A.,Zvonareva V.,104,178,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Keys M.,Babos T.,14,101,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Williams S.,Ahn K.,8,96,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Kalinskaya A.,Stojanovic N.,110,86,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Jabeur O.,Kawa K.,31,125,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Kanepi K.,Siniakova K.,100,57,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Azarenka V.,Haas B.,27,139,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Muchova K.,Williams V.,26,67,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Sabalenka A.,Dodin O.,11,115,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Bolsova A.,Teichmann J.,103,52,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Swiatek I.,Kudermetova V.,53,42,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Govortsova O.,Muhammad A.,130,194,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Stephens S.,Buzarnescu M.,39,122,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Tig P.M.,Nara K.,88,142,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Sakkari M.,Voegele S.,22,114,2,1,Completed
+2020-09-02,US Open,Hard,1st Round,3,Pera B.,Diyas Z.,61,69,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Vickery S.,Townsend T.,160,79,2,0,Completed
+2020-09-02,US Open,Hard,1st Round,3,Vekic D.,Pliskova Kr.,24,66,2,1,Completed
+2020-09-02,US Open,Hard,1st Round,3,Alexandrova E.,Clijsters K.,29,N/A,2,1,Completed
+2020-09-02,US Open,Hard,1st Round,3,Mcnally C.,Kuzmova V.,124,85,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Kerber A.,Friedsam A.L.,23,109,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Martic P.,Bondarenko K.,15,349,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Kontaveit A.,Juvan K.,21,113,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Linette M.,Kovinic D.,37,92,2,1,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Gracheva V.,Mladenovic K.,102,44,2,1,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Sasnovich A.,Vondrousova M.,106,19,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Kvitova P.,Kozlova K.,12,99,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Putintseva Y.,Lapko V.,35,351,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Brady J.,Bellis C.,41,188,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Pegula J.,Flipkens K.,63,72,2,1,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Rogers S.,Rybakina E.,93,17,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Li A.,Riske A.,128,20,2,0,Completed
+2020-09-02,US Open,Hard,2nd Round,3,Garcia C.,Pliskova Ka.,50,3,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Kostyuk M.,Sevastova A.,137,45,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Osaka N.,Giorgi C.,9,74,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Brengle M.,Yastremska D.,84,25,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Jabeur O.,Kanepi K.,31,100,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Pironkova T.,Muguruza G.,N/A,16,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Sakkari M.,Pera B.,22,61,2,1,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Anisimova A.,Scott K.,28,637,2,1,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Vekic D.,Tig P.M.,24,88,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Kenin S.,Fernandez L.A.,4,104,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Muchova K.,Kalinskaya A.,26,110,2,0,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Cirstea S.,Konta J.,77,13,2,1,Completed
+2020-09-03,US Open,Hard,2nd Round,3,Cornet A.,Bonaventure Y.,56,121,2,0,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Stephens S.,Govortsova O.,39,130,2,0,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Keys M.,Bolsova A.,14,103,2,0,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Williams S.,Gasparyan M.,8,117,2,0,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Azarenka V.,Sabalenka A.,27,11,2,0,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Swiatek I.,Vickery S.,53,160,2,1,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Mcnally C.,Alexandrova E.,124,29,2,1,Completed
+2020-09-04,US Open,Hard,2nd Round,3,Mertens E.,Sorribes Tormo S.,18,82,2,0,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Martic P.,Gracheva V.,15,102,2,0,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Putintseva Y.,Sasnovich A.,35,106,2,1,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Osaka N.,Kostyuk M.,9,137,2,1,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Kerber A.,Li A.,23,128,2,0,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Brady J.,Garcia C.,41,50,2,0,Completed
+2020-09-04,US Open,Hard,3rd Round,3,Kontaveit A.,Linette M.,21,37,2,0,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Rogers S.,Brengle M.,93,84,2,0,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Kvitova P.,Pegula J.,12,63,2,0,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Sakkari M.,Anisimova A.,22,28,2,0,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Muchova K.,Cirstea S.,26,77,2,1,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Mertens E.,Mcnally C.,18,124,2,0,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Williams S.,Stephens S.,8,39,2,1,Completed
+2020-09-05,US Open,Hard,3rd Round,3,Pironkova T.,Vekic D.,N/A,24,2,0,Completed
+2020-09-06,US Open,Hard,3rd Round,3,Azarenka V.,Swiatek I.,27,53,2,0,Completed
+2020-09-06,US Open,Hard,3rd Round,3,Cornet A.,Keys M.,56,14,1,0,Retired
+2020-09-06,US Open,Hard,3rd Round,3,Kenin S.,Jabeur O.,4,31,2,0,Completed
+2020-09-06,US Open,Hard,4th Round,3,Brady J.,Kerber A.,41,23,2,0,Completed
+2020-09-06,US Open,Hard,4th Round,3,Putintseva Y.,Martic P.,35,15,2,1,Completed
+2020-09-06,US Open,Hard,4th Round,3,Rogers S.,Kvitova P.,93,12,2,1,Completed
+2020-09-07,US Open,Hard,4th Round,3,Osaka N.,Kontaveit A.,9,21,2,0,Completed
+2020-09-07,US Open,Hard,4th Round,3,Williams S.,Sakkari M.,8,22,2,1,Completed
+2020-09-07,US Open,Hard,4th Round,3,Pironkova T.,Cornet A.,N/A,56,2,1,Completed
+2020-09-08,US Open,Hard,4th Round,3,Azarenka V.,Muchova K.,27,26,2,1,Completed
+2020-09-08,US Open,Hard,4th Round,3,Mertens E.,Kenin S.,18,4,2,0,Completed
+2020-09-08,US Open,Hard,Quarterfinals,3,Brady J.,Putintseva Y.,41,35,2,0,Completed
+2020-09-09,US Open,Hard,Quarterfinals,3,Osaka N.,Rogers S.,9,93,2,0,Completed
+2020-09-09,US Open,Hard,Quarterfinals,3,Williams S.,Pironkova T.,8,N/A,2,1,Completed
+2020-09-10,US Open,Hard,Quarterfinals,3,Azarenka V.,Mertens E.,27,18,2,0,Completed
+2020-09-11,US Open,Hard,Semifinals,3,Osaka N.,Brady J.,9,41,2,1,Completed
+2020-09-11,US Open,Hard,Semifinals,3,Azarenka V.,Williams S.,27,8,2,1,Completed
+2020-09-12,US Open,Hard,The Final,3,Osaka N.,Azarenka V.,9,27,2,1,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Pavlyuchenkova A.,Zhang S.,36,40,2,1,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Rybakina E.,Alexandrova E.,18,31,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Anisimova A.,Vekic D.,27,28,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Strycova B.,Kudermetova V.,37,42,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Bouzkova M.,Tomljanovic A.,47,63,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Paolini J.,Sevastova A.,99,46,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Linette M.,Ostapenko J.,35,43,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Blinkova A.,Teichmann J.,65,54,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Mertens E.,Hsieh S.W.,20,62,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Bolsova A.,Riske A.,107,23,2,1,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Kovinic D.,Goerges J.,86,41,2,0,Completed
+2020-09-14,Internazionali BNL d'Italia,Clay,1st Round,3,Yastremska D.,Giorgi C.,29,69,2,1,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Vondrousova M.,Doi M.,19,80,2,1,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Siniakova K.,Kerber A.,61,22,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Rus A.,Swiatek I.,71,52,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Begu I.,Cocciaretto E.,77,128,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Hercog P.,Juvan K.,50,102,2,1,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Kontaveit A.,Garcia C.,21,45,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Putintseva Y.,Peterson R.,30,49,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Kuznetsova S.,Pera B.,38,60,2,1,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Gauff C.,Jabeur O.,53,34,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Kasatkina D.,Zvonareva V.,74,181,2,0,Completed
+2020-09-15,Internazionali BNL d'Italia,Clay,1st Round,3,Muguruza G.,Stephens S.,17,33,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,1st Round,3,Azarenka V.,Williams V.,14,70,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Kovinic D.,Bencic B.,86,10,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Mertens E.,Linette M.,20,35,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Halep S.,Paolini J.,2,99,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Blinkova A.,Bolsova A.,65,107,2,1,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Yastremska D.,Anisimova A.,29,27,2,1,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Rybakina E.,Bouzkova M.,18,47,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Pliskova Ka.,Strycova B.,4,37,2,0,Completed
+2020-09-16,Internazionali BNL d'Italia,Clay,2nd Round,3,Svitolina E.,Pavlyuchenkova A.,6,36,2,0,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Kasatkina D.,Siniakova K.,74,61,2,0,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Kuznetsova S.,Kontaveit A.,38,21,2,1,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Vondrousova M.,Rus A.,19,71,2,0,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Muguruza G.,Gauff C.,17,53,2,1,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Putintseva Y.,Martic P.,30,16,2,1,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Konta J.,Begu I.,13,77,2,0,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Hercog P.,Bertens K.,50,8,2,0,Completed
+2020-09-17,Internazionali BNL d'Italia,Clay,2nd Round,3,Azarenka V.,Kenin S.,14,5,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Pliskova Ka.,Blinkova A.,4,65,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Mertens E.,Kovinic D.,20,86,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Putintseva Y.,Rybakina E.,30,18,2,1,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Halep S.,Yastremska D.,2,29,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Muguruza G.,Konta J.,17,13,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Azarenka V.,Kasatkina D.,14,74,0,0,Retired
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Svitolina E.,Kuznetsova S.,6,38,2,0,Completed
+2020-09-18,Internazionali BNL d'Italia,Clay,3rd Round,3,Vondrousova M.,Hercog P.,19,50,2,1,Completed
+2020-09-19,Internazionali BNL d'Italia,Clay,Quarterfinals,3,Halep S.,Putintseva Y.,2,30,1,0,Retired
+2020-09-19,Internazionali BNL d'Italia,Clay,Quarterfinals,3,Muguruza G.,Azarenka V.,17,14,2,1,Completed
+2020-09-19,Internazionali BNL d'Italia,Clay,Quarterfinals,3,Vondrousova M.,Svitolina E.,19,6,2,0,Completed
+2020-09-19,Internazionali BNL d'Italia,Clay,Quarterfinals,3,Pliskova Ka.,Mertens E.,4,20,2,1,Completed
+2020-09-20,Internazionali BNL d'Italia,Clay,Semifinals,3,Halep S.,Muguruza G.,2,17,2,1,Completed
+2020-09-20,Internazionali BNL d'Italia,Clay,Semifinals,3,Pliskova Ka.,Vondrousova M.,4,19,2,0,Completed
+2020-09-21,Internazionali BNL d'Italia,Clay,The Final,3,Halep S.,Pliskova Ka.,2,4,1,0,Retired
+2020-09-20,Internationaux de Strasbourg,Clay,1st Round,3,Teichmann J.,Anisimova A.,54,29,2,0,Completed
+2020-09-20,Internationaux de Strasbourg,Clay,1st Round,3,Pavlyuchenkova A.,Van Uytvanck A.,38,65,2,0,Completed
+2020-09-20,Internationaux de Strasbourg,Clay,1st Round,3,Burel C.,Bondarenko K.,415,287,2,1,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Diyas Z.,Mchale C.,76,81,2,1,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Linette M.,Parmentier P.,36,164,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Rybakina E.,Minnen G.,18,111,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Cornet A.,Hercog P.,52,47,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Alexandrova E.,Sanders S.,31,277,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Hibino N.,Stephens S.,84,34,2,1,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Zhang S.,Tomljanovic A.,40,64,2,1,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Sabalenka A.,Perez E.,12,240,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Blinkova A.,Georges M.,59,294,2,0,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Siniakova K.,Pera B.,62,61,2,1,Completed
+2020-09-21,Internationaux de Strasbourg,Clay,1st Round,3,Ostapenko J.,Davis L.,43,68,2,0,Completed
+2020-09-22,Internationaux de Strasbourg,Clay,2nd Round,3,Teichmann J.,Pavlyuchenkova A.,54,38,2,0,Completed
+2020-09-22,Internationaux de Strasbourg,Clay,2nd Round,3,Svitolina E.,Linette M.,5,36,2,0,Completed
+2020-09-22,Internationaux de Strasbourg,Clay,2nd Round,3,Rybakina E.,Cornet A.,18,52,2,0,Completed
+2020-09-22,Internationaux de Strasbourg,Clay,2nd Round,3,Zhang S.,Burel C.,40,415,2,0,Completed
+2020-09-23,Internationaux de Strasbourg,Clay,2nd Round,3,Hibino N.,Diyas Z.,84,76,2,0,Completed
+2020-09-23,Internationaux de Strasbourg,Clay,2nd Round,3,Ostapenko J.,Bertens K.,43,8,1,1,Retired
+2020-09-23,Internationaux de Strasbourg,Clay,2nd Round,3,Siniakova K.,Alexandrova E.,62,31,2,0,Completed
+2020-09-23,Internationaux de Strasbourg,Clay,2nd Round,3,Sabalenka A.,Blinkova A.,12,59,2,1,Completed
+2020-09-24,Internationaux de Strasbourg,Clay,Quarterfinals,3,Hibino N.,Ostapenko J.,84,43,2,0,Completed
+2020-09-24,Internationaux de Strasbourg,Clay,Quarterfinals,3,Rybakina E.,Zhang S.,18,40,2,0,Completed
+2020-09-24,Internationaux de Strasbourg,Clay,Quarterfinals,3,Svitolina E.,Teichmann J.,5,54,2,0,Completed
+2020-09-25,Internationaux de Strasbourg,Clay,Quarterfinals,3,Sabalenka A.,Siniakova K.,12,62,2,1,Completed
+2020-09-25,Internationaux de Strasbourg,Clay,Semifinals,3,Rybakina E.,Hibino N.,18,84,2,0,Completed
+2020-09-25,Internationaux de Strasbourg,Clay,Semifinals,3,Svitolina E.,Sabalenka A.,5,12,2,1,Completed
+2020-09-26,Internationaux de Strasbourg,Clay,The Final,3,Svitolina E.,Rybakina E.,5,18,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Azarenka V.,Kovinic D.,14,73,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Sharma A.,Blinkova A.,134,59,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Kanepi K.,Bouzkova M.,106,46,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Alexandrova E.,Inglis M.,31,124,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Rakhimova K.,Rogers S.,189,55,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Sakkari M.,Tomljanovic A.,24,64,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Mertens E.,Gasparyan M.,20,122,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Halep S.,Sorribes Tormo S.,2,70,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Sasnovich A.,Friedsam A.L.,96,104,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Schmiedlova A.,Williams V.,161,75,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Garcia C.,Kontaveit A.,45,21,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Begu I.,Teichmann J.,72,54,2,1,Completed
+2020-09-27,French Open,Clay,1st Round,3,Strycova B.,Lepchenko V.,37,183,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Trevisan M.,Giorgi C.,159,74,1,0,Retired
+2020-09-27,French Open,Clay,1st Round,3,Gauff C.,Konta J.,51,13,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Putintseva Y.,Flipkens K.,27,79,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Podoroska N.,Minnen G.,131,111,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Gavrilova D.,Yastremska D.,785,28,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Bouchard E.,Kalinskaya A.,168,108,2,0,Completed
+2020-09-27,French Open,Clay,1st Round,3,Krejcikova B.,Stojanovic N.,117,91,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Kvitova P.,Dodin O.,11,118,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Pera B.,Bellis C.,61,171,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Paolini J.,Bolsova A.,94,97,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Errani S.,Puig M.,150,98,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Bertens K.,Zavatska K.,8,112,2,1,Completed
+2020-09-28,French Open,Clay,1st Round,3,Siniakova K.,Davis L.,62,68,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Pironkova T.,Petkovic A.,157,95,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Mchale C.,Muchova K.,81,26,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Pavlyuchenkova A.,Kuznetsova S.,38,33,2,1,Completed
+2020-09-28,French Open,Clay,1st Round,3,Anisimova A.,Korpatsch T.,29,123,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Williams S.,Ahn K.,9,102,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Svitolina E.,Gracheva V.,5,89,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Hsieh S.W.,Haas B.,63,143,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Swiatek I.,Vondrousova M.,53,19,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Zarazua R.,Jacquemot E.,178,522,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Muguruza G.,Zidansek T.,15,82,2,1,Completed
+2020-09-28,French Open,Clay,1st Round,3,Zhang S.,Keys M.,40,16,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Tig P.M.,Voegele S.,58,116,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Juvan K.,Kerber A.,103,22,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Cornet A.,Paquet C.,52,184,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Fernandez L.A.,Linette M.,100,36,2,1,Completed
+2020-09-28,French Open,Clay,1st Round,3,Hercog P.,Parry D.,47,304,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Pliskova Kr.,Kuzmova V.,69,90,2,0,Completed
+2020-09-28,French Open,Clay,1st Round,3,Burel C.,Rus A.,415,67,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Hibino N.,Kostyuk M.,84,119,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Ostapenko J.,Brengle M.,43,77,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Pliskova Ka.,Sherif M.,4,172,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Van Uytvanck A.,Peterson R.,65,50,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Bogdan A.,Babos T.,93,107,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Tauson C.,Brady J.,187,25,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Collins D.,Niculescu M.,57,141,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Rybakina E.,Cirstea S.,18,83,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Kenin S.,Samsonova L.,6,125,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Bara I.,Vekic D.,142,30,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Siegemund L.,Mladenovic K.,66,44,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Jabeur O.,Diyas Z.,35,76,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Ferro F.,Watson H.,49,56,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Badosa P.,Kozlova K.,87,99,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Goerges J.,Riske A.,41,23,2,1,Completed
+2020-09-29,French Open,Clay,1st Round,3,Stephens S.,Diatchenko V.,34,115,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Martic P.,Doi M.,17,80,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Kasatkina D.,Tan H.,71,235,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Sabalenka A.,Pegula J.,12,60,2,0,Completed
+2020-09-29,French Open,Clay,1st Round,3,Kudermetova V.,Parmentier P.,42,164,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Svitolina E.,Zarazua R.,5,178,2,1,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Podoroska N.,Putintseva Y.,131,27,2,1,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Alexandrova E.,Sharma A.,31,134,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Schmiedlova A.,Azarenka V.,161,14,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Bertens K.,Errani S.,8,150,2,1,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Krejcikova B.,Strycova B.,117,37,2,1,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Pironkova T.,Williams S.,157,9,,,Walkover
+2020-09-30,French Open,Clay,2nd Round,3,Anisimova A.,Pera B.,29,61,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Bouchard E.,Gavrilova D.,168,785,2,1,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Siniakova K.,Pavlyuchenkova A.,62,38,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Swiatek I.,Hsieh S.W.,53,63,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Sakkari M.,Rakhimova K.,24,189,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Mertens E.,Kanepi K.,20,106,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Halep S.,Begu I.,2,72,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Garcia C.,Sasnovich A.,45,96,2,0,Completed
+2020-09-30,French Open,Clay,2nd Round,3,Trevisan M.,Gauff C.,159,51,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Ostapenko J.,Pliskova Ka.,43,4,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Kvitova P.,Paolini J.,11,94,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Collins D.,Tauson C.,57,187,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Kenin S.,Bogdan A.,6,93,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Sabalenka A.,Kasatkina D.,12,71,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Fernandez L.A.,Hercog P.,100,47,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Badosa P.,Stephens S.,87,34,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Tig P.M.,Mchale C.,58,81,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Jabeur O.,Hibino N.,35,84,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Burel C.,Juvan K.,415,103,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Siegemund L.,Goerges J.,66,41,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Zhang S.,Cornet A.,40,52,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Bara I.,Van Uytvanck A.,142,65,1,0,Retired
+2020-10-01,French Open,Clay,2nd Round,3,Martic P.,Kudermetova V.,17,42,2,1,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Muguruza G.,Pliskova Kr.,15,69,2,0,Completed
+2020-10-01,French Open,Clay,2nd Round,3,Ferro F.,Rybakina E.,49,18,2,1,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Svitolina E.,Alexandrova E.,5,31,2,0,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Swiatek I.,Bouchard E.,53,168,2,0,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Podoroska N.,Schmiedlova A.,131,161,2,0,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Halep S.,Anisimova A.,2,29,2,0,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Garcia C.,Mertens E.,45,20,2,1,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Krejcikova B.,Pironkova T.,117,157,2,1,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Trevisan M.,Sakkari M.,159,24,2,1,Completed
+2020-10-02,French Open,Clay,3rd Round,3,Bertens K.,Siniakova K.,8,62,2,0,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Zhang S.,Burel C.,40,415,2,0,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Jabeur O.,Sabalenka A.,35,12,2,1,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Kenin S.,Bara I.,6,142,2,0,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Ferro F.,Tig P.M.,49,58,2,1,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Siegemund L.,Martic P.,66,17,2,1,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Kvitova P.,Fernandez L.A.,11,100,2,0,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Badosa P.,Ostapenko J.,87,43,2,0,Completed
+2020-10-03,French Open,Clay,3rd Round,3,Collins D.,Muguruza G.,57,15,2,1,Completed
+2020-10-04,French Open,Clay,4th Round,3,Swiatek I.,Halep S.,53,2,2,0,Completed
+2020-10-04,French Open,Clay,4th Round,3,Trevisan M.,Bertens K.,159,8,2,0,Completed
+2020-10-04,French Open,Clay,4th Round,3,Podoroska N.,Krejcikova B.,131,117,2,1,Completed
+2020-10-04,French Open,Clay,4th Round,3,Svitolina E.,Garcia C.,5,45,2,0,Completed
+2020-10-05,French Open,Clay,4th Round,3,Kvitova P.,Zhang S.,11,40,2,0,Completed
+2020-10-05,French Open,Clay,4th Round,3,Siegemund L.,Badosa P.,66,87,2,0,Completed
+2020-10-05,French Open,Clay,4th Round,3,Kenin S.,Ferro F.,6,49,2,1,Completed
+2020-10-06,French Open,Clay,4th Round,3,Collins D.,Jabeur O.,57,35,2,1,Completed
+2020-10-06,French Open,Clay,Quarterfinals,3,Podoroska N.,Svitolina E.,131,5,2,0,Completed
+2020-10-06,French Open,Clay,Quarterfinals,3,Swiatek I.,Trevisan M.,53,159,2,0,Completed
+2020-10-07,French Open,Clay,Quarterfinals,3,Kvitova P.,Siegemund L.,11,66,2,0,Completed
+2020-10-07,French Open,Clay,Quarterfinals,3,Kenin S.,Collins D.,6,57,2,1,Completed
+2020-10-08,French Open,Clay,Semifinals,3,Swiatek I.,Podoroska N.,53,131,2,0,Completed
+2020-10-08,French Open,Clay,Semifinals,3,Kenin S.,Kvitova P.,6,11,2,0,Completed
+2020-10-10,French Open,Clay,The Final,3,Swiatek I.,Kenin S.,53,6,2,0,Completed
+2020-10-19,Ostrava Open,Clay,1st Round,3,Kontaveit A.,Alexandrova E.,22,33,2,1,Completed
+2020-10-19,Ostrava Open,Clay,1st Round,3,Sorribes Tormo S.,Linette M.,73,40,2,0,Completed
+2020-10-19,Ostrava Open,Clay,1st Round,3,Sakkari M.,Pliskova Kr.,23,68,2,0,Completed
+2020-10-19,Ostrava Open,Clay,1st Round,3,Krejcikova B.,Martincova T.,85,121,2,0,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Kudermetova V.,Vekic D.,47,31,2,0,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Kasatkina D.,Rybakina E.,75,19,2,1,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Brady J.,Yastremska D.,26,29,2,1,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Muchova K.,Zhang S.,28,35,2,0,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Gauff C.,Siniakova K.,55,65,2,0,Completed
+2020-10-20,Ostrava Open,Clay,1st Round,3,Jabeur O.,Strycova B.,32,37,2,0,Completed
+2020-10-21,Ostrava Open,Clay,1st Round,3,Mertens E.,Anisimova A.,21,30,2,0,Completed
+2020-10-21,Ostrava Open,Clay,1st Round,3,Ostapenko J.,Martic P.,44,18,2,0,Completed
+2020-10-21,Ostrava Open,Clay,2nd Round,3,Azarenka V.,Krejcikova B.,14,85,2,1,Completed
+2020-10-21,Ostrava Open,Clay,2nd Round,3,Sakkari M.,Svitolina E.,23,5,2,0,Completed
+2020-10-21,Ostrava Open,Clay,2nd Round,3,Sorribes Tormo S.,Kontaveit A.,73,22,2,0,Completed
+2020-10-22,Ostrava Open,Clay,2nd Round,3,Jabeur O.,Ostapenko J.,32,44,2,0,Completed
+2020-10-22,Ostrava Open,Clay,2nd Round,3,Sabalenka A.,Gauff C.,12,55,2,1,Completed
+2020-10-22,Ostrava Open,Clay,2nd Round,3,Mertens E.,Muchova K.,21,28,2,0,Completed
+2020-10-22,Ostrava Open,Clay,2nd Round,3,Kudermetova V.,Pliskova Ka.,47,6,2,1,Completed
+2020-10-22,Ostrava Open,Clay,2nd Round,3,Brady J.,Kasatkina D.,26,75,2,0,Completed
+2020-10-23,Ostrava Open,Clay,Quarterfinals,3,Sakkari M.,Jabeur O.,23,32,2,1,Completed
+2020-10-23,Ostrava Open,Clay,Quarterfinals,3,Azarenka V.,Mertens E.,14,21,2,0,Completed
+2020-10-23,Ostrava Open,Clay,Quarterfinals,3,Brady J.,Kudermetova V.,26,47,2,1,Completed
+2020-10-23,Ostrava Open,Clay,Quarterfinals,3,Sabalenka A.,Sorribes Tormo S.,12,73,2,1,Completed
+2020-10-24,Ostrava Open,Clay,Semifinals,3,Azarenka V.,Sakkari M.,14,23,2,0,Completed
+2020-10-24,Ostrava Open,Clay,Semifinals,3,Sabalenka A.,Brady J.,12,26,2,0,Completed
+2020-10-25,Ostrava Open,Clay,The Final,3,Sabalenka A.,Azarenka V.,12,14,2,0,Completed

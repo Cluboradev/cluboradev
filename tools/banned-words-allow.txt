@@ -1,0 +1,55 @@
+tools/banned-words-allow.txt | * | this file names the words it allows, by definition
+# Uses of a listed word that the repo genuinely needs, each with its reason (playbook 11 §2: named, never
+# silently skipped). Format: <path, a trailing * matches a prefix> | <word, or * for every word> | <reason>
+# The publish script ignores this file for writing-tool names: an export never contains one.
+
+# the boss's spec documents: kept verbatim, never published (publish-exclude.txt)
+docs/spec/* | * | the boss's spec documents, quoted verbatim; they list the banned words themselves; never published
+
+# programming sense of "returns": a function returns a value; Solidity's `returns (...)` clause
+contracts/* | returns | Solidity `returns (...)` clauses and NatSpec @return text
+src/* | returns | code comments: what a function returns
+scripts/* | returns | code: viem ABI `returns (...)` clauses
+test/* | returns | test names and comments: what a function returns
+docs/SPEC_NOTES.md | returns | private notes: what an endpoint returns; never published
+docs/PROGRESS.md | returns | private notes: what an endpoint returns; never published
+
+# "official": the spec's word for a governing body's final result (B§3 results pipeline); never a claim about Clubora
+src/* | official | a governing body's final result, as the spec names it
+test/* | official | a governing body's final result, as the spec names it
+docs/SOAK.md | official | a governing body's award or forfeit
+docs/SPEC_NOTES.md | official | private notes using the spec's term; never published
+docs/SPEC_INVENTORY.md | official | private spec inventory using the spec's term; never published
+
+# "funding": the perp funding rate named in the spec (B§7 Tier 2 engine, B§2 HIP-3); "fund" as a test or gas step
+contracts/src/PerpEngine.sol | fund | the perp funding rate (spec B§7)
+contracts/test/* | fund | test helpers that mint test USDC to an account
+src/hip3/config.ts | fund | the HIP-3 funding settings (spec B§2)
+scripts/hip3-deploy.ts | fund | the HIP-3 funding settings (spec B§2)
+test/m5.test.ts | fund | the HIP-3 funding settings (spec B§2)
+test/spec-check.test.ts | fund | checks the spec's funding rule
+test/tier2-anvil.test.ts | fund | a test comment: the trader's test USDC
+scripts/fund-split.ts | fund | operator script name: sends testnet gas to the service wallets
+test/fund-split.test.ts | fund | the test of that operator script
+docs/DEPLOY.md | fund | names Hyperliquid's fund() step of the HIP-3 Launch stake
+docs/TESTNET.md | fund | operator checklist: sending testnet gas to wallets; never published
+docs/SPEC_NOTES.md | fund | private notes: funding rate and testnet gas; never published
+docs/PROGRESS.md | fund | private notes: testnet gas; never published
+docs/SPEC_INVENTORY.md | fund | private spec inventory: the funding rate; never published
+
+# "profit": position PnL accounting in contract comments (a trader's gain or loss), not a promise
+contracts/src/PerpEngine.sol | profit | PnL accounting comments
+contracts/src/LiquidityPool.sol | profit | PnL accounting comments
+docs/SPEC_NOTES.md | profit | private notes on PnL accounting; never published
+
+# private notes discussing a key-safe error path and safety checks; never published
+docs/SPEC_NOTES.md | safe | private notes: key-safe errors; never published
+docs/PROGRESS.md | safe | private notes: key-safe errors; never published
+
+# the words check's own tests and the month name in a date parser
+test/wording.test.ts | * | the wording test's own samples of banned words
+src/history/openfootball-cl.ts | APR | the month abbreviation "Apr" in a date parser
+docs/PROGRESS.md | official | private notes using the spec's term; never published
+
+# the exclude list must name the session rules file to keep it out of the public repo; it is never published itself
+publish-exclude.txt | * | names the session rules file and folder so they are never published; private only

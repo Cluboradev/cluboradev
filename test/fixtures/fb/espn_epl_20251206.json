@@ -1,0 +1,2334 @@
+{
+ "events": [
+  {
+   "id": "740745",
+   "date": "2025-12-06T12:30Z",
+   "name": "Arsenal at Aston Villa",
+   "shortName": "ARS @ AVL",
+   "competitions": [
+    {
+     "id": "740745",
+     "date": "2025-12-06T12:30Z",
+     "startDate": "2025-12-06T12:30Z",
+     "attendance": 42888,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+6'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "362",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "form": "DDWDL",
+       "score": "2",
+       "team": {
+        "id": "362",
+        "abbreviation": "AVL",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa",
+        "name": "Aston Villa",
+        "location": "Aston Villa",
+        "color": "660e36",
+        "alternateColor": "000000",
+        "isActive": true
+       }
+      },
+      {
+       "id": "359",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "DDDDD",
+       "score": "1",
+       "team": {
+        "id": "359",
+        "abbreviation": "ARS",
+        "displayName": "Arsenal",
+        "shortDisplayName": "Arsenal",
+        "name": "Arsenal",
+        "location": "Arsenal",
+        "color": "e20520",
+        "alternateColor": "003399",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2150,
+        "displayValue": "36'"
+       },
+       "team": {
+        "id": "362"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "234698",
+         "displayName": "Matty Cash",
+         "shortName": "M. Cash",
+         "fullName": "Matty Cash",
+         "jersey": "2",
+         "team": {
+          "id": "362"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 3118,
+        "displayValue": "52'"
+       },
+       "team": {
+        "id": "359"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "174980",
+         "displayName": "Leandro Trossard",
+         "shortName": "L. Trossard",
+         "fullName": "Leandro Trossard",
+         "jersey": "19",
+         "team": {
+          "id": "359"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4263,
+        "displayValue": "72'"
+       },
+       "team": {
+        "id": "359"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "298329",
+         "displayName": "Riccardo Calafiori",
+         "shortName": "R. Calafiori",
+         "fullName": "Riccardo Calafiori",
+         "jersey": "33",
+         "team": {
+          "id": "359"
+         },
+         "position": "LB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4428,
+        "displayValue": "74'"
+       },
+       "team": {
+        "id": "359"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "280555",
+         "displayName": "Bukayo Saka",
+         "shortName": "B. Saka",
+         "fullName": "Bukayo Saka",
+         "jersey": "7",
+         "team": {
+          "id": "359"
+         },
+         "position": "RF"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+5'"
+       },
+       "team": {
+        "id": "362"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "214375",
+         "displayName": "Emiliano Buendía",
+         "shortName": "E. Buendía",
+         "fullName": "Emiliano Buendía",
+         "jersey": "10",
+         "team": {
+          "id": "362"
+         },
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+6'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740743",
+   "date": "2025-12-06T15:00Z",
+   "name": "Chelsea at AFC Bournemouth",
+   "shortName": "CHE @ BOU",
+   "competitions": [
+    {
+     "id": "740743",
+     "date": "2025-12-06T15:00Z",
+     "startDate": "2025-12-06T15:00Z",
+     "attendance": 11240,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+6'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "349",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "form": "LDWWW",
+       "score": "0",
+       "team": {
+        "id": "349",
+        "abbreviation": "BOU",
+        "displayName": "AFC Bournemouth",
+        "shortDisplayName": "Bournemouth",
+        "name": "AFC Bournemouth",
+        "location": "AFC Bournemouth",
+        "color": "f42727",
+        "alternateColor": "B57EDC",
+        "isActive": true
+       }
+      },
+      {
+       "id": "363",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "WWLLL",
+       "score": "0",
+       "team": {
+        "id": "363",
+        "abbreviation": "CHE",
+        "displayName": "Chelsea",
+        "shortDisplayName": "Chelsea",
+        "name": "Chelsea",
+        "location": "Chelsea",
+        "color": "144992",
+        "alternateColor": "FFFFFF",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5098,
+        "displayValue": "85'"
+       },
+       "team": {
+        "id": "363"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "363038",
+         "displayName": "Marc Guiu",
+         "shortName": "M. Guiu",
+         "fullName": "Marc Guiu",
+         "jersey": "38",
+         "team": {
+          "id": "363"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+1'"
+       },
+       "team": {
+        "id": "363"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "256115",
+         "displayName": "Pedro Neto",
+         "shortName": "P. Neto",
+         "fullName": "Pedro Neto",
+         "jersey": "7",
+         "team": {
+          "id": "363"
+         },
+         "position": "AM-R"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+6'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740739",
+   "date": "2025-12-06T15:00Z",
+   "name": "Nottingham Forest at Everton",
+   "shortName": "NFO @ EVE",
+   "competitions": [
+    {
+     "id": "740739",
+     "date": "2025-12-06T15:00Z",
+     "startDate": "2025-12-06T15:00Z",
+     "attendance": 52501,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+4'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "368",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "form": "DLDLW",
+       "score": "3",
+       "team": {
+        "id": "368",
+        "abbreviation": "EVE",
+        "displayName": "Everton",
+        "shortDisplayName": "Everton",
+        "name": "Everton",
+        "location": "Everton",
+        "color": "0606fa",
+        "alternateColor": "ffffff",
+        "isActive": true
+       }
+      },
+      {
+       "id": "393",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "DDWLW",
+       "score": "0",
+       "team": {
+        "id": "393",
+        "abbreviation": "NFO",
+        "displayName": "Nottingham Forest",
+        "shortDisplayName": "Nottm Forest",
+        "name": "Nottingham Forest",
+        "location": "Nottingham Forest",
+        "color": "c8102e",
+        "alternateColor": "1B3624",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 22,
+        "displayValue": "1'"
+       },
+       "team": {
+        "id": "393"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "388024",
+         "displayName": "Nicolò Savona",
+         "shortName": "N. Savona",
+         "fullName": "Nicolò Savona",
+         "jersey": "37",
+         "team": {
+          "id": "393"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "97",
+        "text": "Own Goal"
+       },
+       "clock": {
+        "value": 83,
+        "displayValue": "2'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": true,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "238990",
+         "displayName": "Nikola Milenkovic",
+         "shortName": "N. Milenkovic",
+         "fullName": "Nikola Milenkovic",
+         "jersey": "31",
+         "team": {
+          "id": "393"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2700,
+        "displayValue": "45'+3'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "301166",
+         "displayName": "Thierno Barry",
+         "shortName": "T. Barry",
+         "fullName": "Thierno Barry",
+         "jersey": "11",
+         "team": {
+          "id": "368"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2700,
+        "displayValue": "45'+3'"
+       },
+       "team": {
+        "id": "393"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "201304",
+         "displayName": "Morato",
+         "shortName": "Morato",
+         "fullName": "Morato",
+         "jersey": "4",
+         "team": {
+          "id": "393"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3238,
+        "displayValue": "54'"
+       },
+       "team": {
+        "id": "393"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "238990",
+         "displayName": "Nikola Milenkovic",
+         "shortName": "N. Milenkovic",
+         "fullName": "Nikola Milenkovic",
+         "jersey": "31",
+         "team": {
+          "id": "393"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3415,
+        "displayValue": "57'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "301166",
+         "displayName": "Thierno Barry",
+         "shortName": "T. Barry",
+         "fullName": "Thierno Barry",
+         "jersey": "11",
+         "team": {
+          "id": "368"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4321,
+        "displayValue": "73'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "155226",
+         "displayName": "James Tarkowski",
+         "shortName": "J. Tarkowski",
+         "fullName": "James Tarkowski",
+         "jersey": "6",
+         "team": {
+          "id": "368"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 4800,
+        "displayValue": "80'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "252389",
+         "displayName": "Kiernan Dewsbury-Hall",
+         "shortName": "K. Dewsbury-Hall",
+         "fullName": "Kiernan Dewsbury-Hall",
+         "jersey": "22",
+         "team": {
+          "id": "368"
+         },
+         "position": "LM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4985,
+        "displayValue": "84'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "262594",
+         "displayName": "Vitaliy Mykolenko",
+         "shortName": "V. Mykolenko",
+         "fullName": "Vitaliy Mykolenko",
+         "jersey": "16",
+         "team": {
+          "id": "368"
+         },
+         "position": "LB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+3'"
+       },
+       "team": {
+        "id": "368"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "283586",
+         "displayName": "Jake O'Brien",
+         "shortName": "J. O'Brien",
+         "fullName": "Jake O'Brien",
+         "jersey": "15",
+         "team": {
+          "id": "368"
+         },
+         "position": "RB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+4'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740736",
+   "date": "2025-12-06T15:00Z",
+   "name": "Sunderland at Manchester City",
+   "shortName": "SUN @ MNC",
+   "competitions": [
+    {
+     "id": "740736",
+     "date": "2025-12-06T15:00Z",
+     "startDate": "2025-12-06T15:00Z",
+     "attendance": 52436,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+6'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "382",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "form": "LDWDD",
+       "score": "3",
+       "team": {
+        "id": "382",
+        "abbreviation": "MNC",
+        "displayName": "Manchester City",
+        "shortDisplayName": "Man City",
+        "name": "Manchester City",
+        "location": "Manchester City",
+        "color": "99c5ea",
+        "alternateColor": "000000",
+        "isActive": true
+       }
+      },
+      {
+       "id": "366",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "WLLDD",
+       "score": "0",
+       "team": {
+        "id": "366",
+        "abbreviation": "SUN",
+        "displayName": "Sunderland",
+        "shortDisplayName": "Sunderland",
+        "name": "Sunderland",
+        "location": "Sunderland",
+        "color": "EB172B",
+        "alternateColor": "FFB6C1",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 1852,
+        "displayValue": "31'"
+       },
+       "team": {
+        "id": "382"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "234878",
+         "displayName": "Rúben Dias",
+         "shortName": "R. Dias",
+         "fullName": "Rúben Dias",
+         "jersey": "3",
+         "team": {
+          "id": "382"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "137",
+        "text": "Goal - Header"
+       },
+       "clock": {
+        "value": 2057,
+        "displayValue": "35'"
+       },
+       "team": {
+        "id": "382"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "299910",
+         "displayName": "Josko Gvardiol",
+         "shortName": "J. Gvardiol",
+         "fullName": "Josko Gvardiol",
+         "jersey": "24",
+         "team": {
+          "id": "382"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2185,
+        "displayValue": "37'"
+       },
+       "team": {
+        "id": "382"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "299910",
+         "displayName": "Josko Gvardiol",
+         "shortName": "J. Gvardiol",
+         "fullName": "Josko Gvardiol",
+         "jersey": "24",
+         "team": {
+          "id": "382"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "137",
+        "text": "Goal - Header"
+       },
+       "clock": {
+        "value": 3899,
+        "displayValue": "65'"
+       },
+       "team": {
+        "id": "382"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "250787",
+         "displayName": "Phil Foden",
+         "shortName": "P. Foden",
+         "fullName": "Phil Foden",
+         "jersey": "47",
+         "team": {
+          "id": "382"
+         },
+         "position": "CM-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "93",
+        "text": "Red Card"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+5'"
+       },
+       "team": {
+        "id": "366"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": true,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "191574",
+         "displayName": "Luke O'Nien",
+         "shortName": "L. O'Nien",
+         "fullName": "Luke O'Nien",
+         "jersey": "13",
+         "team": {
+          "id": "366"
+         },
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+6'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740741",
+   "date": "2025-12-06T15:00Z",
+   "name": "Burnley at Newcastle United",
+   "shortName": "BUR @ NEW",
+   "competitions": [
+    {
+     "id": "740741",
+     "date": "2025-12-06T15:00Z",
+     "startDate": "2025-12-06T15:00Z",
+     "attendance": 52041,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+8'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "361",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "form": "LWWDD",
+       "score": "2",
+       "team": {
+        "id": "361",
+        "abbreviation": "NEW",
+        "displayName": "Newcastle United",
+        "shortDisplayName": "Newcastle",
+        "name": "Newcastle United",
+        "location": "Newcastle United",
+        "color": "000000",
+        "alternateColor": "0B1B3D",
+        "isActive": true
+       }
+      },
+      {
+       "id": "379",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "DWLDL",
+       "score": "1",
+       "team": {
+        "id": "379",
+        "abbreviation": "BUR",
+        "displayName": "Burnley",
+        "shortDisplayName": "Burnley",
+        "name": "Burnley",
+        "location": "Burnley",
+        "color": "6C1D45",
+        "alternateColor": "00FFFF",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 1827,
+        "displayValue": "31'"
+       },
+       "team": {
+        "id": "361"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "218522",
+         "displayName": "Bruno Guimarães",
+         "shortName": "B. Guimarães",
+         "fullName": "Bruno Guimarães",
+         "jersey": "39",
+         "team": {
+          "id": "361"
+         },
+         "position": "CM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2097,
+        "displayValue": "35'"
+       },
+       "team": {
+        "id": "379"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "129358",
+         "displayName": "Kyle Walker",
+         "shortName": "K. Walker",
+         "fullName": "Kyle Walker",
+         "jersey": "2",
+         "team": {
+          "id": "379"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "93",
+        "text": "Red Card"
+       },
+       "clock": {
+        "value": 2530,
+        "displayValue": "43'"
+       },
+       "team": {
+        "id": "379"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": true,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "285790",
+         "displayName": "Lucas Pires",
+         "shortName": "L. Pires",
+         "fullName": "Lucas Pires",
+         "jersey": "23",
+         "team": {
+          "id": "379"
+         },
+         "position": "LB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "98",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 2700,
+        "displayValue": "45'+8'"
+       },
+       "team": {
+        "id": "361"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "268782",
+         "displayName": "Anthony Gordon",
+         "shortName": "A. Gordon",
+         "fullName": "Anthony Gordon",
+         "jersey": "10",
+         "team": {
+          "id": "361"
+         },
+         "position": "LF"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3092,
+        "displayValue": "52'"
+       },
+       "team": {
+        "id": "361"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "299641",
+         "displayName": "Tino Livramento",
+         "shortName": "T. Livramento",
+         "fullName": "Tino Livramento",
+         "jersey": "21",
+         "team": {
+          "id": "361"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5301,
+        "displayValue": "89'"
+       },
+       "team": {
+        "id": "379"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "190936",
+         "displayName": "Josh Laurent",
+         "shortName": "J. Laurent",
+         "fullName": "Josh Laurent",
+         "jersey": "29",
+         "team": {
+          "id": "379"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+3'"
+       },
+       "team": {
+        "id": "361"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "286090",
+         "displayName": "Jacob Ramsey",
+         "shortName": "J. Ramsey",
+         "fullName": "Jacob Ramsey",
+         "jersey": "41",
+         "team": {
+          "id": "361"
+         },
+         "position": "LM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "98",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+4'"
+       },
+       "team": {
+        "id": "379"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "261598",
+         "displayName": "Zian Flemming",
+         "shortName": "Z. Flemming",
+         "fullName": "Zian Flemming",
+         "jersey": "19",
+         "team": {
+          "id": "379"
+         },
+         "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/261598.png",
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+8'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740744",
+   "date": "2025-12-06T15:00Z",
+   "name": "Brentford at Tottenham Hotspur",
+   "shortName": "BRE @ TOT",
+   "competitions": [
+    {
+     "id": "740744",
+     "date": "2025-12-06T15:00Z",
+     "startDate": "2025-12-06T15:00Z",
+     "attendance": 60759,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+8'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "367",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "form": "DDWWL",
+       "score": "2",
+       "team": {
+        "id": "367",
+        "abbreviation": "TOT",
+        "displayName": "Tottenham Hotspur",
+        "shortDisplayName": "Spurs",
+        "name": "Tottenham Hotspur",
+        "location": "Tottenham Hotspur",
+        "color": "ffffff",
+        "alternateColor": "0B1426",
+        "isActive": true
+       }
+      },
+      {
+       "id": "337",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "DDWWL",
+       "score": "0",
+       "team": {
+        "id": "337",
+        "abbreviation": "BRE",
+        "displayName": "Brentford",
+        "shortDisplayName": "Brentford",
+        "name": "Brentford",
+        "location": "Brentford",
+        "color": "f42727",
+        "alternateColor": "0f1c3f",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 1488,
+        "displayValue": "25'"
+       },
+       "team": {
+        "id": "367"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "156799",
+         "displayName": "Richarlison",
+         "shortName": "Richarlison",
+         "fullName": "Richarlison",
+         "jersey": "9",
+         "team": {
+          "id": "367"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 1682,
+        "displayValue": "29'"
+       },
+       "team": {
+        "id": "337"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "356640",
+         "displayName": "Michael Kayode",
+         "shortName": "M. Kayode",
+         "fullName": "Michael Kayode",
+         "jersey": "33",
+         "team": {
+          "id": "337"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 1804,
+        "displayValue": "31'"
+       },
+       "team": {
+        "id": "367"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "96970",
+         "displayName": "Cristian Romero",
+         "shortName": "C. Romero",
+         "fullName": "Cristian Romero",
+         "jersey": "17",
+         "team": {
+          "id": "367"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2536,
+        "displayValue": "43'"
+       },
+       "team": {
+        "id": "367"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "332962",
+         "displayName": "Xavi Simons",
+         "shortName": "X. Simons",
+         "fullName": "Xavi Simons",
+         "jersey": "7",
+         "team": {
+          "id": "367"
+         },
+         "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/332962.png",
+         "position": "AM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2663,
+        "displayValue": "45'"
+       },
+       "team": {
+        "id": "337"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "206173",
+         "displayName": "Kristoffer Ajer",
+         "shortName": "K. Ajer",
+         "fullName": "Kristoffer Ajer",
+         "jersey": "20",
+         "team": {
+          "id": "337"
+         },
+         "position": "LB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2815,
+        "displayValue": "47'"
+       },
+       "team": {
+        "id": "367"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "268533",
+         "displayName": "Pedro Porro",
+         "shortName": "P. Porro",
+         "fullName": "Pedro Porro",
+         "jersey": "23",
+         "team": {
+          "id": "367"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3552,
+        "displayValue": "60'"
+       },
+       "team": {
+        "id": "337"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "310958",
+         "displayName": "Kevin Schade",
+         "shortName": "K. Schade",
+         "fullName": "Kevin Schade",
+         "jersey": "7",
+         "team": {
+          "id": "337"
+         },
+         "position": "AM-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4299,
+        "displayValue": "72'"
+       },
+       "team": {
+        "id": "337"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "342029",
+         "displayName": "Yehor Yarmoliuk",
+         "shortName": "Y. Yarmoliuk",
+         "fullName": "Yehor Yarmoliuk",
+         "jersey": "18",
+         "team": {
+          "id": "337"
+         },
+         "position": "LM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4583,
+        "displayValue": "77'"
+       },
+       "team": {
+        "id": "367"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "328050",
+         "displayName": "Archie Gray",
+         "shortName": "A. Gray",
+         "fullName": "Archie Gray",
+         "jersey": "14",
+         "team": {
+          "id": "367"
+         },
+         "position": "LM"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+8'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  },
+  {
+   "id": "740742",
+   "date": "2025-12-06T17:30Z",
+   "name": "Liverpool at Leeds United",
+   "shortName": "LIV @ LEE",
+   "competitions": [
+    {
+     "id": "740742",
+     "date": "2025-12-06T17:30Z",
+     "startDate": "2025-12-06T17:30Z",
+     "attendance": 36842,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400,
+      "displayClock": "90'+11'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "altGameNote": "English Premier League",
+     "competitors": [
+      {
+       "id": "357",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "form": "WLWWW",
+       "score": "3",
+       "team": {
+        "id": "357",
+        "abbreviation": "LEE",
+        "displayName": "Leeds United",
+        "shortDisplayName": "Leeds",
+        "name": "Leeds United",
+        "location": "Leeds United",
+        "color": "ffffff",
+        "alternateColor": "FFCD00",
+        "isActive": true
+       }
+      },
+      {
+       "id": "364",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "LWDWW",
+       "score": "3",
+       "team": {
+        "id": "364",
+        "abbreviation": "LIV",
+        "displayName": "Liverpool",
+        "shortDisplayName": "Liverpool",
+        "name": "Liverpool",
+        "location": "Liverpool",
+        "color": "d11317",
+        "alternateColor": "FFFFFF",
+        "isActive": true
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 1193,
+        "displayValue": "20'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "243408",
+         "displayName": "Jayden Bogle",
+         "shortName": "J. Bogle",
+         "fullName": "Jayden Bogle",
+         "jersey": "2",
+         "team": {
+          "id": "357"
+         },
+         "position": "RM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 1521,
+        "displayValue": "26'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "250166",
+         "displayName": "Gabriel Gudmundsson",
+         "shortName": "G. Gudmundsson",
+         "fullName": "Gabriel Gudmundsson",
+         "jersey": "3",
+         "team": {
+          "id": "357"
+         },
+         "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/250166.png",
+         "position": "LM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2700,
+        "displayValue": "45'+3'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "250183",
+         "displayName": "Conor Bradley",
+         "shortName": "C. Bradley",
+         "fullName": "Conor Bradley",
+         "jersey": "12",
+         "team": {
+          "id": "364"
+         },
+         "position": "RB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2846,
+        "displayValue": "48'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "304901",
+         "displayName": "Hugo Ekitike",
+         "shortName": "H. Ekitike",
+         "fullName": "Hugo Ekitike",
+         "jersey": "22",
+         "team": {
+          "id": "364"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2975,
+        "displayValue": "50'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "304901",
+         "displayName": "Hugo Ekitike",
+         "shortName": "H. Ekitike",
+         "fullName": "Hugo Ekitike",
+         "jersey": "22",
+         "team": {
+          "id": "364"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "98",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 4323,
+        "displayValue": "73'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "197717",
+         "displayName": "Dominic Calvert-Lewin",
+         "shortName": "D. Calvert-Lewin",
+         "fullName": "Dominic Calvert-Lewin",
+         "jersey": "9",
+         "team": {
+          "id": "357"
+         },
+         "position": "CF-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 4488,
+        "displayValue": "75'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "304802",
+         "displayName": "Anton Stach",
+         "shortName": "A. Stach",
+         "fullName": "Anton Stach",
+         "jersey": "18",
+         "team": {
+          "id": "357"
+         },
+         "position": "CM-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 4776,
+        "displayValue": "80'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "257206",
+         "displayName": "Dominik Szoboszlai",
+         "shortName": "D. Szoboszlai",
+         "fullName": "Dominik Szoboszlai",
+         "jersey": "8",
+         "team": {
+          "id": "364"
+         },
+         "position": "AM-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 4793,
+        "displayValue": "80'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "157892",
+         "displayName": "Virgil van Dijk",
+         "shortName": "V. van Dijk",
+         "fullName": "Virgil van Dijk",
+         "jersey": "4",
+         "team": {
+          "id": "364"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5324,
+        "displayValue": "89'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "246771",
+         "displayName": "Pascal Struijk",
+         "shortName": "P. Struijk",
+         "fullName": "Pascal Struijk",
+         "jersey": "5",
+         "team": {
+          "id": "357"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+1'"
+       },
+       "team": {
+        "id": "364"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "102053",
+         "displayName": "Joe Gomez",
+         "shortName": "J. Gomez",
+         "fullName": "Joe Gomez",
+         "jersey": "2",
+         "team": {
+          "id": "364"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 5400,
+        "displayValue": "90'+6'"
+       },
+       "team": {
+        "id": "357"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "253173",
+         "displayName": "Ao Tanaka",
+         "shortName": "A. Tanaka",
+         "fullName": "Ao Tanaka",
+         "jersey": "22",
+         "team": {
+          "id": "357"
+         },
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400,
+    "displayClock": "90'+11'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   }
+  }
+ ]
+}

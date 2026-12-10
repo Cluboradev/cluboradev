@@ -1,0 +1,727 @@
+date,format,team1,team2,city,venue,winner,by_runs,by_wickets,by_innings,result,eliminator,method,runs1,runs2
+2017-04-05,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",35,,,,,,207,172
+2017-04-06,T20,"Rising Pune Supergiant","Mumbai Indians","Pune","Maharashtra Cricket Association Stadium, Pune","Rising Pune Supergiant",,7,,,,,187,184
+2017-04-07,T20,"Gujarat Lions","Kolkata Knight Riders","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Kolkata Knight Riders",,10,,,,,183,184
+2017-04-08,T20,"Kings XI Punjab","Rising Pune Supergiant","Indore","Holkar Cricket Stadium, Indore","Kings XI Punjab",,6,,,,,164,163
+2017-04-08,T20,"Royal Challengers Bangalore","Delhi Daredevils","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",15,,,,,,157,142
+2017-04-09,T20,"Sunrisers Hyderabad","Gujarat Lions","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,9,,,,,140,135
+2017-04-09,T20,"Mumbai Indians","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,4,,,,,180,178
+2017-04-10,T20,"Kings XI Punjab","Royal Challengers Bangalore","Indore","Holkar Cricket Stadium, Indore","Kings XI Punjab",,8,,,,,150,148
+2017-04-11,T20,"Rising Pune Supergiant","Delhi Daredevils","Pune","Maharashtra Cricket Association Stadium, Pune","Delhi Daredevils",97,,,,,,108,205
+2017-04-12,T20,"Mumbai Indians","Sunrisers Hyderabad","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,4,,,,,159,158
+2017-04-13,T20,"Kolkata Knight Riders","Kings XI Punjab","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,8,,,,,171,170
+2017-04-14,T20,"Royal Challengers Bangalore","Mumbai Indians","Bangalore","M Chinnaswamy Stadium, Bengaluru","Mumbai Indians",,4,,,,,142,145
+2017-04-14,T20,"Gujarat Lions","Rising Pune Supergiant","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Gujarat Lions",,7,,,,,172,171
+2017-04-15,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",17,,,,,,172,155
+2017-04-15,T20,"Delhi Daredevils","Kings XI Punjab","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",51,,,,,,188,137
+2017-04-16,T20,"Mumbai Indians","Gujarat Lions","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,177,176
+2017-04-16,T20,"Royal Challengers Bangalore","Rising Pune Supergiant","Bangalore","M Chinnaswamy Stadium, Bengaluru","Rising Pune Supergiant",27,,,,,,134,161
+2017-04-17,T20,"Delhi Daredevils","Kolkata Knight Riders","Delhi","Feroz Shah Kotla, Delhi","Kolkata Knight Riders",,4,,,,,168,169
+2017-04-17,T20,"Sunrisers Hyderabad","Kings XI Punjab","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",5,,,,,,159,154
+2017-04-18,T20,"Gujarat Lions","Royal Challengers Bangalore","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Royal Challengers Bangalore",21,,,,,,192,213
+2017-04-19,T20,"Sunrisers Hyderabad","Delhi Daredevils","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",15,,,,,,191,176
+2017-04-20,T20,"Kings XI Punjab","Mumbai Indians","Indore","Holkar Cricket Stadium, Indore","Mumbai Indians",,8,,,,,198,199
+2017-04-21,T20,"Kolkata Knight Riders","Gujarat Lions","Kolkata","Eden Gardens, Kolkata","Gujarat Lions",,4,,,,,187,188
+2017-04-22,T20,"Mumbai Indians","Delhi Daredevils","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",14,,,,,,142,128
+2017-04-22,T20,"Rising Pune Supergiant","Sunrisers Hyderabad","Pune","Maharashtra Cricket Association Stadium, Pune","Rising Pune Supergiant",,6,,,,,179,176
+2017-04-23,T20,"Gujarat Lions","Kings XI Punjab","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Kings XI Punjab",26,,,,,,162,188
+2017-04-23,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",82,,,,,,131,49
+2017-04-24,T20,"Mumbai Indians","Rising Pune Supergiant","Mumbai","Wankhede Stadium, Mumbai","Rising Pune Supergiant",3,,,,,,157,160
+2017-04-26,T20,"Rising Pune Supergiant","Kolkata Knight Riders","Pune","Maharashtra Cricket Association Stadium, Pune","Kolkata Knight Riders",,7,,,,,182,184
+2017-04-27,T20,"Royal Challengers Bangalore","Gujarat Lions","Bangalore","M Chinnaswamy Stadium, Bengaluru","Gujarat Lions",,7,,,,,134,135
+2017-04-28,T20,"Kolkata Knight Riders","Delhi Daredevils","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,7,,,,,161,160
+2017-04-28,T20,"Kings XI Punjab","Sunrisers Hyderabad","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Sunrisers Hyderabad",26,,,,,,181,207
+2017-04-29,T20,"Rising Pune Supergiant","Royal Challengers Bangalore","Pune","Maharashtra Cricket Association Stadium, Pune","Rising Pune Supergiant",61,,,,,,157,96
+2017-04-29,T20,"Gujarat Lions","Mumbai Indians","Rajkot","Saurashtra Cricket Association Stadium, Rajkot",,,,,tie,"Mumbai Indians",,153,153
+2017-04-30,T20,"Kings XI Punjab","Delhi Daredevils","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,10,,,,,68,67
+2017-04-30,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",48,,,,,,209,161
+2017-05-01,T20,"Mumbai Indians","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,5,,,,,165,162
+2017-05-01,T20,"Rising Pune Supergiant","Gujarat Lions","Pune","Maharashtra Cricket Association Stadium, Pune","Rising Pune Supergiant",,5,,,,,167,161
+2017-05-02,T20,"Delhi Daredevils","Sunrisers Hyderabad","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",,6,,,,,189,185
+2017-05-03,T20,"Kolkata Knight Riders","Rising Pune Supergiant","Kolkata","Eden Gardens, Kolkata","Rising Pune Supergiant",,4,,,,,155,158
+2017-05-04,T20,"Delhi Daredevils","Gujarat Lions","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",,7,,,,,214,208
+2017-05-05,T20,"Royal Challengers Bangalore","Kings XI Punjab","Bangalore","M Chinnaswamy Stadium, Bengaluru","Kings XI Punjab",19,,,,,,119,138
+2017-05-06,T20,"Sunrisers Hyderabad","Rising Pune Supergiant","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Rising Pune Supergiant",12,,,,,,136,148
+2017-05-06,T20,"Delhi Daredevils","Mumbai Indians","Delhi","Feroz Shah Kotla, Delhi","Mumbai Indians",146,,,,,,66,212
+2017-05-07,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Bangalore","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,6,,,,,158,159
+2017-05-07,T20,"Kings XI Punjab","Gujarat Lions","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Gujarat Lions",,6,,,,,189,192
+2017-05-08,T20,"Sunrisers Hyderabad","Mumbai Indians","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,7,,,,,140,138
+2017-05-09,T20,"Kings XI Punjab","Kolkata Knight Riders","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",14,,,,,,167,153
+2017-05-10,T20,"Gujarat Lions","Delhi Daredevils","Kanpur","Green Park, Kanpur","Delhi Daredevils",,2,,,,,195,197
+2017-05-11,T20,"Mumbai Indians","Kings XI Punjab","Mumbai","Wankhede Stadium, Mumbai","Kings XI Punjab",7,,,,,,223,230
+2017-05-12,T20,"Delhi Daredevils","Rising Pune Supergiant","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",7,,,,,,168,161
+2017-05-13,T20,"Gujarat Lions","Sunrisers Hyderabad","Kanpur","Green Park, Kanpur","Sunrisers Hyderabad",,8,,,,,154,158
+2017-05-13,T20,"Kolkata Knight Riders","Mumbai Indians","Kolkata","Eden Gardens, Kolkata","Mumbai Indians",9,,,,,,164,173
+2017-05-14,T20,"Rising Pune Supergiant","Kings XI Punjab","Pune","Maharashtra Cricket Association Stadium, Pune","Rising Pune Supergiant",,9,,,,,78,73
+2017-05-14,T20,"Delhi Daredevils","Royal Challengers Bangalore","Delhi","Feroz Shah Kotla, Delhi","Royal Challengers Bangalore",10,,,,,,151,161
+2017-05-16,T20,"Mumbai Indians","Rising Pune Supergiant","Mumbai","Wankhede Stadium, Mumbai","Rising Pune Supergiant",20,,,,,,142,162
+2017-05-17,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Bangalore","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,7,,,,"D/L",128,48
+2017-05-19,T20,"Mumbai Indians","Kolkata Knight Riders","Bangalore","M Chinnaswamy Stadium, Bengaluru","Mumbai Indians",,6,,,,,111,107
+2017-05-21,T20,"Mumbai Indians","Rising Pune Supergiant","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Mumbai Indians",1,,,,,,129,128
+2018-04-07,T20,"Mumbai Indians","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",,1,,,,,165,169
+2018-04-08,T20,"Delhi Daredevils","Kings XI Punjab","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,6,,,,,166,167
+2018-04-08,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,4,,,,,176,177
+2018-04-09,T20,"Rajasthan Royals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,9,,,,,125,127
+2018-04-10,T20,"Kolkata Knight Riders","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,5,,,,,202,205
+2018-04-11,T20,"Rajasthan Royals","Delhi Daredevils","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",10,,,,,"D/L",153,60
+2018-04-12,T20,"Mumbai Indians","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,1,,,,,147,151
+2018-04-13,T20,"Kings XI Punjab","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,4,,,,,155,159
+2018-04-14,T20,"Mumbai Indians","Delhi Daredevils","Mumbai","Wankhede Stadium, Mumbai","Delhi Daredevils",,7,,,,,194,195
+2018-04-14,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Kolkata","Eden Gardens, Kolkata","Sunrisers Hyderabad",,5,,,,,138,139
+2018-04-15,T20,"Rajasthan Royals","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Rajasthan Royals",19,,,,,,217,198
+2018-04-15,T20,"Kings XI Punjab","Chennai Super Kings","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",4,,,,,,197,193
+2018-04-16,T20,"Kolkata Knight Riders","Delhi Daredevils","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",71,,,,,,200,129
+2018-04-17,T20,"Mumbai Indians","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",46,,,,,,213,167
+2018-04-18,T20,"Rajasthan Royals","Kolkata Knight Riders","Jaipur","Sawai Mansingh Stadium, Jaipur","Kolkata Knight Riders",,7,,,,,160,163
+2018-04-19,T20,"Kings XI Punjab","Sunrisers Hyderabad","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",15,,,,,,193,178
+2018-04-20,T20,"Chennai Super Kings","Rajasthan Royals","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",64,,,,,,204,140
+2018-04-21,T20,"Kolkata Knight Riders","Kings XI Punjab","Kolkata","Eden Gardens, Kolkata","Kings XI Punjab",,9,,,,"D/L",191,126
+2018-04-21,T20,"Delhi Daredevils","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,6,,,,,174,176
+2018-04-22,T20,"Chennai Super Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Chennai Super Kings",4,,,,,,182,178
+2018-04-22,T20,"Mumbai Indians","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,3,,,,,167,168
+2018-04-23,T20,"Kings XI Punjab","Delhi Daredevils","Delhi","Feroz Shah Kotla, Delhi","Kings XI Punjab",4,,,,,,143,139
+2018-04-24,T20,"Sunrisers Hyderabad","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Sunrisers Hyderabad",31,,,,,,118,87
+2018-04-25,T20,"Royal Challengers Bangalore","Chennai Super Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Chennai Super Kings",,5,,,,,205,207
+2018-04-26,T20,"Sunrisers Hyderabad","Kings XI Punjab","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",13,,,,,,132,119
+2018-04-27,T20,"Delhi Daredevils","Kolkata Knight Riders","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",55,,,,,,219,164
+2018-04-28,T20,"Chennai Super Kings","Mumbai Indians","Pune","Maharashtra Cricket Association Stadium, Pune","Mumbai Indians",,8,,,,,169,170
+2018-04-29,T20,"Sunrisers Hyderabad","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Sunrisers Hyderabad",11,,,,,,151,140
+2018-04-29,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,6,,,,,175,176
+2018-04-30,T20,"Chennai Super Kings","Delhi Daredevils","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",13,,,,,,211,198
+2018-05-01,T20,"Royal Challengers Bangalore","Mumbai Indians","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",14,,,,,,167,153
+2018-05-02,T20,"Delhi Daredevils","Rajasthan Royals","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",4,,,,,"D/L",196,146
+2018-05-03,T20,"Chennai Super Kings","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,6,,,,,177,180
+2018-05-04,T20,"Kings XI Punjab","Mumbai Indians","Indore","Holkar Cricket Stadium, Indore","Mumbai Indians",,6,,,,,174,176
+2018-05-05,T20,"Royal Challengers Bangalore","Chennai Super Kings","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",,6,,,,,127,128
+2018-05-05,T20,"Delhi Daredevils","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,7,,,,,163,164
+2018-05-06,T20,"Mumbai Indians","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",13,,,,,,181,168
+2018-05-06,T20,"Rajasthan Royals","Kings XI Punjab","Indore","Holkar Cricket Stadium, Indore","Kings XI Punjab",,6,,,,,152,155
+2018-05-07,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",5,,,,,,146,141
+2018-05-08,T20,"Rajasthan Royals","Kings XI Punjab","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",15,,,,,,158,143
+2018-05-09,T20,"Mumbai Indians","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Mumbai Indians",102,,,,,,210,108
+2018-05-10,T20,"Delhi Daredevils","Sunrisers Hyderabad","Delhi","Feroz Shah Kotla, Delhi","Sunrisers Hyderabad",,9,,,,,187,191
+2018-05-11,T20,"Chennai Super Kings","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,4,,,,,176,177
+2018-05-12,T20,"Kolkata Knight Riders","Kings XI Punjab","Indore","Holkar Cricket Stadium, Indore","Kolkata Knight Riders",31,,,,,,245,214
+2018-05-12,T20,"Delhi Daredevils","Royal Challengers Bangalore","Delhi","Feroz Shah Kotla, Delhi","Royal Challengers Bangalore",,5,,,,,181,187
+2018-05-13,T20,"Sunrisers Hyderabad","Chennai Super Kings","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",,8,,,,,179,180
+2018-05-13,T20,"Mumbai Indians","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,7,,,,,168,171
+2018-05-14,T20,"Kings XI Punjab","Royal Challengers Bangalore","Indore","Holkar Cricket Stadium, Indore","Royal Challengers Bangalore",,10,,,,,88,92
+2018-05-15,T20,"Rajasthan Royals","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,6,,,,,142,145
+2018-05-16,T20,"Mumbai Indians","Kings XI Punjab","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",3,,,,,,186,183
+2018-05-17,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",14,,,,,,218,204
+2018-05-18,T20,"Delhi Daredevils","Chennai Super Kings","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",34,,,,,,162,128
+2018-05-19,T20,"Rajasthan Royals","Royal Challengers Bangalore","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",30,,,,,,164,134
+2018-05-19,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Kolkata Knight Riders",,5,,,,,172,173
+2018-05-20,T20,"Delhi Daredevils","Mumbai Indians","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",11,,,,,,174,163
+2018-05-20,T20,"Kings XI Punjab","Chennai Super Kings","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",,5,,,,,153,159
+2018-05-22,T20,"Sunrisers Hyderabad","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",,2,,,,,139,140
+2018-05-23,T20,"Kolkata Knight Riders","Rajasthan Royals","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",25,,,,,,169,144
+2018-05-25,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Sunrisers Hyderabad",14,,,,,,174,160
+2018-05-27,T20,"Sunrisers Hyderabad","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",,8,,,,,178,181
+2019-03-23,T20,"Royal Challengers Bangalore","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,7,,,,,70,71
+2019-03-24,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,6,,,,,181,183
+2019-03-24,T20,"Delhi Capitals","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Delhi Capitals",37,,,,,,213,176
+2019-03-25,T20,"Kings XI Punjab","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Kings XI Punjab",14,,,,,,184,170
+2019-03-26,T20,"Delhi Capitals","Chennai Super Kings","Delhi","Feroz Shah Kotla, Delhi","Chennai Super Kings",,6,,,,,147,150
+2019-03-27,T20,"Kolkata Knight Riders","Kings XI Punjab","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",28,,,,,,218,190
+2019-03-28,T20,"Mumbai Indians","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Mumbai Indians",6,,,,,,187,181
+2019-03-29,T20,"Rajasthan Royals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,5,,,,,198,201
+2019-03-30,T20,"Mumbai Indians","Kings XI Punjab","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,8,,,,,176,177
+2019-03-30,T20,"Kolkata Knight Riders","Delhi Capitals","Delhi","Feroz Shah Kotla, Delhi",,,,,tie,"Delhi Capitals",,185,185
+2019-03-31,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",118,,,,,,231,113
+2019-03-31,T20,"Chennai Super Kings","Rajasthan Royals","Chennai","MA Chidambaram Stadium","Chennai Super Kings",8,,,,,,175,167
+2019-04-01,T20,"Kings XI Punjab","Delhi Capitals","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",14,,,,,,166,152
+2019-04-02,T20,"Royal Challengers Bangalore","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,7,,,,,158,164
+2019-04-03,T20,"Mumbai Indians","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",37,,,,,,170,133
+2019-04-04,T20,"Delhi Capitals","Sunrisers Hyderabad","Delhi","Feroz Shah Kotla, Delhi","Sunrisers Hyderabad",,5,,,,,129,131
+2019-04-05,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,5,,,,,205,206
+2019-04-06,T20,"Chennai Super Kings","Kings XI Punjab","Chennai","MA Chidambaram Stadium","Chennai Super Kings",22,,,,,,160,138
+2019-04-06,T20,"Mumbai Indians","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Mumbai Indians",40,,,,,,136,96
+2019-04-07,T20,"Royal Challengers Bangalore","Delhi Capitals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Delhi Capitals",,4,,,,,149,152
+2019-04-07,T20,"Rajasthan Royals","Kolkata Knight Riders","Jaipur","Sawai Mansingh Stadium, Jaipur","Kolkata Knight Riders",,8,,,,,139,140
+2019-04-08,T20,"Sunrisers Hyderabad","Kings XI Punjab","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,6,,,,,150,151
+2019-04-09,T20,"Kolkata Knight Riders","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,7,,,,,108,111
+2019-04-10,T20,"Kings XI Punjab","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,3,,,,,197,198
+2019-04-11,T20,"Rajasthan Royals","Chennai Super Kings","Jaipur","Sawai Mansingh Stadium, Jaipur","Chennai Super Kings",,4,,,,,151,155
+2019-04-12,T20,"Kolkata Knight Riders","Delhi Capitals","Kolkata","Eden Gardens, Kolkata","Delhi Capitals",,7,,,,,178,180
+2019-04-13,T20,"Mumbai Indians","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,4,,,,,187,188
+2019-04-13,T20,"Kings XI Punjab","Royal Challengers Bangalore","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Royal Challengers Bangalore",,8,,,,,173,174
+2019-04-14,T20,"Kolkata Knight Riders","Chennai Super Kings","Kolkata","Eden Gardens, Kolkata","Chennai Super Kings",,5,,,,,161,162
+2019-04-14,T20,"Delhi Capitals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Delhi Capitals",39,,,,,,155,116
+2019-04-15,T20,"Royal Challengers Bangalore","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,5,,,,,171,172
+2019-04-16,T20,"Kings XI Punjab","Rajasthan Royals","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",12,,,,,,182,170
+2019-04-17,T20,"Chennai Super Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,6,,,,,132,137
+2019-04-18,T20,"Mumbai Indians","Delhi Capitals","Delhi","Feroz Shah Kotla, Delhi","Mumbai Indians",40,,,,,,168,128
+2019-04-19,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Royal Challengers Bangalore",10,,,,,,213,203
+2019-04-20,T20,"Mumbai Indians","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,5,,,,,161,162
+2019-04-20,T20,"Kings XI Punjab","Delhi Capitals","Delhi","Feroz Shah Kotla, Delhi","Delhi Capitals",,5,,,,,163,166
+2019-04-21,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,9,,,,,159,161
+2019-04-21,T20,"Royal Challengers Bangalore","Chennai Super Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",1,,,,,,161,160
+2019-04-22,T20,"Rajasthan Royals","Delhi Capitals","Jaipur","Sawai Mansingh Stadium, Jaipur","Delhi Capitals",,6,,,,,191,193
+2019-04-23,T20,"Sunrisers Hyderabad","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,6,,,,,175,176
+2019-04-24,T20,"Royal Challengers Bangalore","Kings XI Punjab","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",17,,,,,,202,185
+2019-04-25,T20,"Kolkata Knight Riders","Rajasthan Royals","Kolkata","Eden Gardens, Kolkata","Rajasthan Royals",,3,,,,,175,177
+2019-04-26,T20,"Mumbai Indians","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Mumbai Indians",46,,,,,,155,109
+2019-04-27,T20,"Sunrisers Hyderabad","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,7,,,,,160,161
+2019-04-28,T20,"Delhi Capitals","Royal Challengers Bangalore","Delhi","Feroz Shah Kotla, Delhi","Delhi Capitals",16,,,,,,187,171
+2019-04-28,T20,"Kolkata Knight Riders","Mumbai Indians","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",34,,,,,,232,198
+2019-04-29,T20,"Sunrisers Hyderabad","Kings XI Punjab","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",45,,,,,,212,167
+2019-04-30,T20,"Royal Challengers Bangalore","Rajasthan Royals","Bengaluru","M Chinnaswamy Stadium, Bengaluru",,,,,no result,,,62,41
+2019-05-01,T20,"Chennai Super Kings","Delhi Capitals","Chennai","MA Chidambaram Stadium","Chennai Super Kings",80,,,,,,179,99
+2019-05-02,T20,"Mumbai Indians","Sunrisers Hyderabad","Mumbai","Wankhede Stadium, Mumbai",,,,,tie,"Mumbai Indians",,162,162
+2019-05-03,T20,"Kings XI Punjab","Kolkata Knight Riders","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kolkata Knight Riders",,7,,,,,183,185
+2019-05-04,T20,"Rajasthan Royals","Delhi Capitals","Delhi","Feroz Shah Kotla, Delhi","Delhi Capitals",,5,,,,,115,121
+2019-05-04,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,4,,,,,175,178
+2019-05-05,T20,"Chennai Super Kings","Kings XI Punjab","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,6,,,,,170,173
+2019-05-05,T20,"Kolkata Knight Riders","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,9,,,,,133,134
+2019-05-07,T20,"Chennai Super Kings","Mumbai Indians","Chennai","MA Chidambaram Stadium","Mumbai Indians",,6,,,,,131,132
+2019-05-08,T20,"Sunrisers Hyderabad","Delhi Capitals","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Delhi Capitals",,2,,,,,162,165
+2019-05-10,T20,"Delhi Capitals","Chennai Super Kings","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Chennai Super Kings",,6,,,,,147,151
+2019-05-12,T20,"Mumbai Indians","Chennai Super Kings","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Mumbai Indians",1,,,,,,149,148
+2020-09-19,T20,"Mumbai Indians","Chennai Super Kings","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Chennai Super Kings",,5,,,,,162,166
+2020-09-20,T20,"Delhi Capitals","Kings XI Punjab",,"Dubai International Cricket Stadium",,,,,tie,"Delhi Capitals",,157,157
+2020-10-21,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Royal Challengers Bangalore",,8,,,,,84,85
+2020-11-03,T20,"Mumbai Indians","Sunrisers Hyderabad",,"Sharjah Cricket Stadium","Sunrisers Hyderabad",,10,,,,,149,151
+2020-09-22,T20,"Rajasthan Royals","Chennai Super Kings",,"Sharjah Cricket Stadium","Rajasthan Royals",16,,,,,,216,200
+2020-10-24,T20,"Kolkata Knight Riders","Delhi Capitals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",59,,,,,,194,135
+2020-10-24,T20,"Kings XI Punjab","Sunrisers Hyderabad",,"Dubai International Cricket Stadium","Kings XI Punjab",12,,,,,,126,114
+2020-10-28,T20,"Royal Challengers Bangalore","Mumbai Indians","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",,5,,,,,164,166
+2020-10-09,T20,"Delhi Capitals","Rajasthan Royals",,"Sharjah Cricket Stadium","Delhi Capitals",46,,,,,,184,138
+2020-10-07,T20,"Kolkata Knight Riders","Chennai Super Kings","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",10,,,,,,167,157
+2020-10-31,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad",,"Sharjah Cricket Stadium","Sunrisers Hyderabad",,5,,,,,120,121
+2020-10-01,T20,"Mumbai Indians","Kings XI Punjab","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",48,,,,,,191,143
+2020-09-30,T20,"Kolkata Knight Riders","Rajasthan Royals",,"Dubai International Cricket Stadium","Kolkata Knight Riders",37,,,,,,174,137
+2020-11-02,T20,"Royal Challengers Bangalore","Delhi Capitals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Delhi Capitals",,6,,,,,152,154
+2020-11-01,T20,"Kings XI Punjab","Chennai Super Kings","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Chennai Super Kings",,9,,,,,153,154
+2020-10-11,T20,"Sunrisers Hyderabad","Rajasthan Royals",,"Dubai International Cricket Stadium","Rajasthan Royals",,5,,,,,158,163
+2020-09-23,T20,"Mumbai Indians","Kolkata Knight Riders","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",49,,,,,,195,146
+2020-10-17,T20,"Chennai Super Kings","Delhi Capitals",,"Sharjah Cricket Stadium","Delhi Capitals",,5,,,,,179,185
+2020-09-24,T20,"Kings XI Punjab","Royal Challengers Bangalore",,"Dubai International Cricket Stadium","Kings XI Punjab",97,,,,,,206,109
+2020-10-06,T20,"Mumbai Indians","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",57,,,,,,193,136
+2020-10-18,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi",,,,,tie,"Kolkata Knight Riders",,163,163
+2020-10-04,T20,"Kings XI Punjab","Chennai Super Kings",,"Dubai International Cricket Stadium","Chennai Super Kings",,10,,,,,178,181
+2020-10-03,T20,"Rajasthan Royals","Royal Challengers Bangalore","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Royal Challengers Bangalore",,8,,,,,154,158
+2020-10-03,T20,"Delhi Capitals","Kolkata Knight Riders",,"Sharjah Cricket Stadium","Delhi Capitals",18,,,,,,228,210
+2020-10-02,T20,"Sunrisers Hyderabad","Chennai Super Kings",,"Dubai International Cricket Stadium","Sunrisers Hyderabad",7,,,,,,164,157
+2020-10-18,T20,"Mumbai Indians","Kings XI Punjab",,"Dubai International Cricket Stadium",,,,,tie,"Kings XI Punjab",,176,176
+2020-10-22,T20,"Rajasthan Royals","Sunrisers Hyderabad",,"Dubai International Cricket Stadium","Sunrisers Hyderabad",,8,,,,,154,156
+2020-10-05,T20,"Delhi Capitals","Royal Challengers Bangalore",,"Dubai International Cricket Stadium","Delhi Capitals",59,,,,,,196,137
+2020-10-26,T20,"Kolkata Knight Riders","Kings XI Punjab",,"Sharjah Cricket Stadium","Kings XI Punjab",,8,,,,,149,150
+2020-10-23,T20,"Chennai Super Kings","Mumbai Indians",,"Sharjah Cricket Stadium","Mumbai Indians",,10,,,,,114,116
+2020-10-17,T20,"Rajasthan Royals","Royal Challengers Bangalore",,"Dubai International Cricket Stadium","Royal Challengers Bangalore",,7,,,,,177,179
+2020-10-10,T20,"Kolkata Knight Riders","Kings XI Punjab","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",2,,,,,,164,162
+2020-10-27,T20,"Sunrisers Hyderabad","Delhi Capitals",,"Dubai International Cricket Stadium","Sunrisers Hyderabad",88,,,,,,219,131
+2020-10-10,T20,"Royal Challengers Bangalore","Chennai Super Kings",,"Dubai International Cricket Stadium","Royal Challengers Bangalore",37,,,,,,169,132
+2020-10-16,T20,"Kolkata Knight Riders","Mumbai Indians","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",,8,,,,,148,149
+2020-09-27,T20,"Kings XI Punjab","Rajasthan Royals",,"Sharjah Cricket Stadium","Rajasthan Royals",,4,,,,,223,226
+2020-10-13,T20,"Chennai Super Kings","Sunrisers Hyderabad",,"Dubai International Cricket Stadium","Chennai Super Kings",20,,,,,,167,147
+2020-10-11,T20,"Delhi Capitals","Mumbai Indians","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",,5,,,,,162,166
+2020-11-01,T20,"Kolkata Knight Riders","Rajasthan Royals",,"Dubai International Cricket Stadium","Kolkata Knight Riders",60,,,,,,191,131
+2020-10-15,T20,"Royal Challengers Bangalore","Kings XI Punjab",,"Sharjah Cricket Stadium","Kings XI Punjab",,8,,,,,171,177
+2020-09-29,T20,"Sunrisers Hyderabad","Delhi Capitals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Sunrisers Hyderabad",15,,,,,,162,147
+2020-10-19,T20,"Chennai Super Kings","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Rajasthan Royals",,7,,,,,125,126
+2020-09-21,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad",,"Dubai International Cricket Stadium","Royal Challengers Bangalore",10,,,,,,163,153
+2020-10-31,T20,"Delhi Capitals","Mumbai Indians",,"Dubai International Cricket Stadium","Mumbai Indians",,9,,,,,110,111
+2020-10-29,T20,"Kolkata Knight Riders","Chennai Super Kings",,"Dubai International Cricket Stadium","Chennai Super Kings",,6,,,,,172,178
+2020-10-30,T20,"Kings XI Punjab","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Rajasthan Royals",,7,,,,,185,186
+2020-10-04,T20,"Mumbai Indians","Sunrisers Hyderabad",,"Sharjah Cricket Stadium","Mumbai Indians",34,,,,,,208,174
+2020-09-25,T20,"Delhi Capitals","Chennai Super Kings",,"Dubai International Cricket Stadium","Delhi Capitals",44,,,,,,175,131
+2020-10-12,T20,"Royal Challengers Bangalore","Kolkata Knight Riders",,"Sharjah Cricket Stadium","Royal Challengers Bangalore",82,,,,,,194,112
+2020-10-25,T20,"Mumbai Indians","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Rajasthan Royals",,8,,,,,195,196
+2020-10-08,T20,"Sunrisers Hyderabad","Kings XI Punjab",,"Dubai International Cricket Stadium","Sunrisers Hyderabad",69,,,,,,201,132
+2020-10-14,T20,"Delhi Capitals","Rajasthan Royals",,"Dubai International Cricket Stadium","Delhi Capitals",13,,,,,,161,148
+2020-10-25,T20,"Royal Challengers Bangalore","Chennai Super Kings",,"Dubai International Cricket Stadium","Chennai Super Kings",,8,,,,,145,150
+2020-09-26,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",,7,,,,,142,145
+2020-10-20,T20,"Delhi Capitals","Kings XI Punjab",,"Dubai International Cricket Stadium","Kings XI Punjab",,5,,,,,164,167
+2020-09-28,T20,"Royal Challengers Bangalore","Mumbai Indians",,"Dubai International Cricket Stadium",,,,,tie,"Royal Challengers Bangalore",,201,201
+2020-11-05,T20,"Mumbai Indians","Delhi Capitals",,"Dubai International Cricket Stadium","Mumbai Indians",57,,,,,,200,143
+2020-11-06,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Sunrisers Hyderabad",,6,,,,,131,132
+2020-11-08,T20,"Delhi Capitals","Sunrisers Hyderabad","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Delhi Capitals",17,,,,,,189,172
+2020-11-10,T20,"Delhi Capitals","Mumbai Indians",,"Dubai International Cricket Stadium","Mumbai Indians",,5,,,,,156,157
+2021-04-09,T20,"Mumbai Indians","Royal Challengers Bangalore","Chennai","MA Chidambaram Stadium","Royal Challengers Bangalore",,2,,,,,159,160
+2021-04-10,T20,"Chennai Super Kings","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Delhi Capitals",,7,,,,,188,190
+2021-04-11,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Kolkata Knight Riders",10,,,,,,187,177
+2021-04-12,T20,"Punjab Kings","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Punjab Kings",4,,,,,,221,217
+2021-04-13,T20,"Mumbai Indians","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Mumbai Indians",10,,,,,,152,142
+2021-04-14,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Royal Challengers Bangalore",6,,,,,,149,143
+2021-04-15,T20,"Delhi Capitals","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,3,,,,,147,150
+2021-04-16,T20,"Punjab Kings","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",,6,,,,,106,107
+2021-04-17,T20,"Mumbai Indians","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Mumbai Indians",13,,,,,,150,137
+2021-04-18,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Royal Challengers Bangalore",38,,,,,,204,166
+2021-04-18,T20,"Punjab Kings","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Delhi Capitals",,6,,,,,195,198
+2021-04-19,T20,"Chennai Super Kings","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",45,,,,,,188,143
+2021-04-20,T20,"Mumbai Indians","Delhi Capitals","Chennai","MA Chidambaram Stadium","Delhi Capitals",,6,,,,,137,138
+2021-04-21,T20,"Punjab Kings","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Sunrisers Hyderabad",,9,,,,,120,121
+2021-04-21,T20,"Chennai Super Kings","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",18,,,,,,220,202
+2021-04-22,T20,"Rajasthan Royals","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bangalore",,10,,,,,177,181
+2021-04-23,T20,"Mumbai Indians","Punjab Kings","Chennai","MA Chidambaram Stadium","Punjab Kings",,9,,,,,131,132
+2021-04-24,T20,"Kolkata Knight Riders","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,6,,,,,133,134
+2021-04-25,T20,"Chennai Super Kings","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",69,,,,,,191,122
+2021-04-25,T20,"Delhi Capitals","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium",,,,,tie,"Delhi Capitals",,159,159
+2021-04-26,T20,"Punjab Kings","Kolkata Knight Riders","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Kolkata Knight Riders",,5,,,,,123,126
+2021-04-27,T20,"Royal Challengers Bangalore","Delhi Capitals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Royal Challengers Bangalore",1,,,,,,171,170
+2021-04-28,T20,"Sunrisers Hyderabad","Chennai Super Kings","Delhi","Arun Jaitley Stadium","Chennai Super Kings",,7,,,,,171,173
+2021-04-29,T20,"Rajasthan Royals","Mumbai Indians","Delhi","Arun Jaitley Stadium","Mumbai Indians",,7,,,,,171,172
+2021-04-29,T20,"Kolkata Knight Riders","Delhi Capitals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Delhi Capitals",,7,,,,,154,156
+2021-04-30,T20,"Punjab Kings","Royal Challengers Bangalore","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Punjab Kings",34,,,,,,179,145
+2021-05-01,T20,"Chennai Super Kings","Mumbai Indians","Delhi","Arun Jaitley Stadium","Mumbai Indians",,4,,,,,218,219
+2021-05-02,T20,"Rajasthan Royals","Sunrisers Hyderabad","Delhi","Arun Jaitley Stadium","Rajasthan Royals",55,,,,,,220,165
+2021-05-02,T20,"Punjab Kings","Delhi Capitals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Delhi Capitals",,7,,,,,166,167
+2021-09-20,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",,9,,,,,92,94
+2021-10-08,T20,"Mumbai Indians","Sunrisers Hyderabad","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",42,,,,,,235,193
+2021-10-02,T20,"Chennai Super Kings","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Rajasthan Royals",,7,,,,,189,190
+2021-10-03,T20,"Royal Challengers Bangalore","Punjab Kings","Sharjah","Sharjah Cricket Stadium","Royal Challengers Bangalore",6,,,,,,164,158
+2021-09-30,T20,"Sunrisers Hyderabad","Chennai Super Kings","Sharjah","Sharjah Cricket Stadium","Chennai Super Kings",,6,,,,,134,139
+2021-09-28,T20,"Delhi Capitals","Kolkata Knight Riders","Sharjah","Sharjah Cricket Stadium","Kolkata Knight Riders",,3,,,,,127,130
+2021-10-05,T20,"Rajasthan Royals","Mumbai Indians","Sharjah","Sharjah Cricket Stadium","Mumbai Indians",,8,,,,,90,94
+2021-10-07,T20,"Chennai Super Kings","Punjab Kings","Dubai","Dubai International Cricket Stadium","Punjab Kings",,6,,,,,134,139
+2021-10-06,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Sunrisers Hyderabad",4,,,,,,141,137
+2021-09-23,T20,"Mumbai Indians","Kolkata Knight Riders","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Kolkata Knight Riders",,7,,,,,155,159
+2021-09-25,T20,"Delhi Capitals","Rajasthan Royals","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Delhi Capitals",33,,,,,,154,121
+2021-09-26,T20,"Kolkata Knight Riders","Chennai Super Kings","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Chennai Super Kings",,2,,,,,171,172
+2021-09-28,T20,"Punjab Kings","Mumbai Indians","Abu Dhabi","Sheikh Zayed Stadium, Abu Dhabi","Mumbai Indians",,6,,,,,135,137
+2021-09-27,T20,"Rajasthan Royals","Sunrisers Hyderabad","Dubai","Dubai International Cricket Stadium","Sunrisers Hyderabad",,7,,,,,164,167
+2021-10-08,T20,"Delhi Capitals","Royal Challengers Bangalore","Dubai","Dubai International Cricket Stadium","Royal Challengers Bangalore",,7,,,,,164,166
+2021-10-01,T20,"Kolkata Knight Riders","Punjab Kings","Dubai","Dubai International Cricket Stadium","Punjab Kings",,5,,,,,165,168
+2021-09-29,T20,"Rajasthan Royals","Royal Challengers Bangalore","Dubai","Dubai International Cricket Stadium","Royal Challengers Bangalore",,7,,,,,149,153
+2021-09-19,T20,"Chennai Super Kings","Mumbai Indians","Dubai","Dubai International Cricket Stadium","Chennai Super Kings",20,,,,,,156,136
+2021-09-22,T20,"Sunrisers Hyderabad","Delhi Capitals","Dubai","Dubai International Cricket Stadium","Delhi Capitals",,8,,,,,134,139
+2021-10-07,T20,"Kolkata Knight Riders","Rajasthan Royals","Sharjah","Sharjah Cricket Stadium","Kolkata Knight Riders",86,,,,,,171,85
+2021-09-25,T20,"Punjab Kings","Sunrisers Hyderabad","Sharjah","Sharjah Cricket Stadium","Punjab Kings",5,,,,,,125,120
+2021-09-26,T20,"Royal Challengers Bangalore","Mumbai Indians","Dubai","Dubai International Cricket Stadium","Royal Challengers Bangalore",54,,,,,,165,111
+2021-10-03,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Dubai","Dubai International Cricket Stadium","Kolkata Knight Riders",,6,,,,,115,119
+2021-10-04,T20,"Chennai Super Kings","Delhi Capitals","Dubai","Dubai International Cricket Stadium","Delhi Capitals",,3,,,,,136,139
+2021-09-21,T20,"Rajasthan Royals","Punjab Kings","Dubai","Dubai International Cricket Stadium","Rajasthan Royals",2,,,,,,185,183
+2021-10-02,T20,"Mumbai Indians","Delhi Capitals","Sharjah","Sharjah Cricket Stadium","Delhi Capitals",,4,,,,,129,132
+2021-09-24,T20,"Royal Challengers Bangalore","Chennai Super Kings","Sharjah","Sharjah Cricket Stadium","Chennai Super Kings",,6,,,,,156,157
+2021-10-10,T20,"Delhi Capitals","Chennai Super Kings","Dubai","Dubai International Cricket Stadium","Chennai Super Kings",,4,,,,,172,173
+2021-10-11,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Sharjah","Sharjah Cricket Stadium","Kolkata Knight Riders",,4,,,,,138,139
+2021-10-13,T20,"Delhi Capitals","Kolkata Knight Riders","Sharjah","Sharjah Cricket Stadium","Kolkata Knight Riders",,3,,,,,135,136
+2021-10-15,T20,"Chennai Super Kings","Kolkata Knight Riders","Dubai","Dubai International Cricket Stadium","Chennai Super Kings",27,,,,,,192,165
+2022-03-26,T20,"Chennai Super Kings","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Kolkata Knight Riders",,6,,,,,131,133
+2022-03-27,T20,"Mumbai Indians","Delhi Capitals","Mumbai","Brabourne Stadium, Mumbai","Delhi Capitals",,4,,,,,177,179
+2022-03-27,T20,"Royal Challengers Bangalore","Punjab Kings","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Punjab Kings",,5,,,,,205,208
+2022-03-28,T20,"Lucknow Super Giants","Gujarat Titans","Mumbai","Wankhede Stadium, Mumbai","Gujarat Titans",,5,,,,,158,161
+2022-03-29,T20,"Rajasthan Royals","Sunrisers Hyderabad","Pune","Maharashtra Cricket Association Stadium, Pune","Rajasthan Royals",61,,,,,,210,149
+2022-03-30,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Royal Challengers Bangalore",,3,,,,,128,132
+2022-03-31,T20,"Chennai Super Kings","Lucknow Super Giants","Mumbai","Brabourne Stadium, Mumbai","Lucknow Super Giants",,6,,,,,210,211
+2022-04-01,T20,"Punjab Kings","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Kolkata Knight Riders",,6,,,,,137,141
+2022-04-02,T20,"Rajasthan Royals","Mumbai Indians","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Rajasthan Royals",23,,,,,,193,170
+2022-04-02,T20,"Gujarat Titans","Delhi Capitals","Pune","Maharashtra Cricket Association Stadium, Pune","Gujarat Titans",14,,,,,,171,157
+2022-04-03,T20,"Punjab Kings","Chennai Super Kings","Mumbai","Brabourne Stadium, Mumbai","Punjab Kings",54,,,,,,180,126
+2022-04-04,T20,"Lucknow Super Giants","Sunrisers Hyderabad","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Lucknow Super Giants",12,,,,,,169,157
+2022-04-05,T20,"Rajasthan Royals","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bangalore",,4,,,,,169,173
+2022-04-06,T20,"Mumbai Indians","Kolkata Knight Riders","Pune","Maharashtra Cricket Association Stadium, Pune","Kolkata Knight Riders",,5,,,,,161,162
+2022-04-07,T20,"Delhi Capitals","Lucknow Super Giants","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Lucknow Super Giants",,6,,,,,149,155
+2022-04-08,T20,"Punjab Kings","Gujarat Titans","Mumbai","Brabourne Stadium, Mumbai","Gujarat Titans",,6,,,,,189,190
+2022-04-09,T20,"Chennai Super Kings","Sunrisers Hyderabad","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Sunrisers Hyderabad",,8,,,,,154,155
+2022-04-09,T20,"Mumbai Indians","Royal Challengers Bangalore","Pune","Maharashtra Cricket Association Stadium, Pune","Royal Challengers Bangalore",,7,,,,,151,152
+2022-04-10,T20,"Delhi Capitals","Kolkata Knight Riders","Mumbai","Brabourne Stadium, Mumbai","Delhi Capitals",44,,,,,,215,171
+2022-04-10,T20,"Rajasthan Royals","Lucknow Super Giants","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",3,,,,,,165,162
+2022-04-11,T20,"Gujarat Titans","Sunrisers Hyderabad","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Sunrisers Hyderabad",,8,,,,,162,168
+2022-04-12,T20,"Chennai Super Kings","Royal Challengers Bangalore","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Chennai Super Kings",23,,,,,,216,193
+2022-04-13,T20,"Punjab Kings","Mumbai Indians","Pune","Maharashtra Cricket Association Stadium, Pune","Punjab Kings",12,,,,,,198,186
+2022-04-14,T20,"Gujarat Titans","Rajasthan Royals","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Gujarat Titans",37,,,,,,192,155
+2022-04-15,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Mumbai","Brabourne Stadium, Mumbai","Sunrisers Hyderabad",,7,,,,,175,176
+2022-04-16,T20,"Lucknow Super Giants","Mumbai Indians","Mumbai","Brabourne Stadium, Mumbai","Lucknow Super Giants",18,,,,,,199,181
+2022-04-16,T20,"Royal Challengers Bangalore","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bangalore",16,,,,,,189,173
+2022-04-17,T20,"Punjab Kings","Sunrisers Hyderabad","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Sunrisers Hyderabad",,7,,,,,151,152
+2022-04-17,T20,"Chennai Super Kings","Gujarat Titans","Pune","Maharashtra Cricket Association Stadium, Pune","Gujarat Titans",,3,,,,,169,170
+2022-04-18,T20,"Rajasthan Royals","Kolkata Knight Riders","Mumbai","Brabourne Stadium, Mumbai","Rajasthan Royals",7,,,,,,217,210
+2022-04-19,T20,"Royal Challengers Bangalore","Lucknow Super Giants","Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Royal Challengers Bangalore",18,,,,,,181,163
+2022-04-20,T20,"Punjab Kings","Delhi Capitals","Mumbai","Brabourne Stadium, Mumbai","Delhi Capitals",,9,,,,,115,119
+2022-04-21,T20,"Mumbai Indians","Chennai Super Kings","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Chennai Super Kings",,3,,,,,155,156
+2022-04-22,T20,"Rajasthan Royals","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",15,,,,,,222,207
+2022-04-23,T20,"Gujarat Titans","Kolkata Knight Riders","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Gujarat Titans",8,,,,,,156,148
+2022-04-23,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Mumbai","Brabourne Stadium, Mumbai","Sunrisers Hyderabad",,9,,,,,68,72
+2022-04-24,T20,"Lucknow Super Giants","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Lucknow Super Giants",36,,,,,,168,132
+2022-04-25,T20,"Punjab Kings","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Punjab Kings",11,,,,,,187,176
+2022-04-26,T20,"Rajasthan Royals","Royal Challengers Bangalore","Pune","Maharashtra Cricket Association Stadium, Pune","Rajasthan Royals",29,,,,,,144,115
+2022-04-27,T20,"Sunrisers Hyderabad","Gujarat Titans","Mumbai","Wankhede Stadium, Mumbai","Gujarat Titans",,5,,,,,195,199
+2022-04-28,T20,"Kolkata Knight Riders","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Delhi Capitals",,4,,,,,146,150
+2022-04-29,T20,"Lucknow Super Giants","Punjab Kings","Pune","Maharashtra Cricket Association Stadium, Pune","Lucknow Super Giants",20,,,,,,153,133
+2022-04-30,T20,"Royal Challengers Bangalore","Gujarat Titans","Mumbai","Brabourne Stadium, Mumbai","Gujarat Titans",,6,,,,,170,174
+2022-04-30,T20,"Rajasthan Royals","Mumbai Indians","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Mumbai Indians",,5,,,,,158,161
+2022-05-01,T20,"Lucknow Super Giants","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Lucknow Super Giants",6,,,,,,195,189
+2022-05-01,T20,"Chennai Super Kings","Sunrisers Hyderabad","Pune","Maharashtra Cricket Association Stadium, Pune","Chennai Super Kings",13,,,,,,202,189
+2022-05-02,T20,"Rajasthan Royals","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Kolkata Knight Riders",,7,,,,,152,158
+2022-05-03,T20,"Gujarat Titans","Punjab Kings","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Punjab Kings",,8,,,,,143,145
+2022-05-04,T20,"Royal Challengers Bangalore","Chennai Super Kings","Pune","Maharashtra Cricket Association Stadium, Pune","Royal Challengers Bangalore",13,,,,,,173,160
+2022-05-05,T20,"Delhi Capitals","Sunrisers Hyderabad","Mumbai","Brabourne Stadium, Mumbai","Delhi Capitals",21,,,,,,207,186
+2022-05-06,T20,"Mumbai Indians","Gujarat Titans","Mumbai","Brabourne Stadium, Mumbai","Mumbai Indians",5,,,,,,177,172
+2022-05-07,T20,"Punjab Kings","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,6,,,,,189,190
+2022-05-07,T20,"Lucknow Super Giants","Kolkata Knight Riders","Pune","Maharashtra Cricket Association Stadium, Pune","Lucknow Super Giants",75,,,,,,176,101
+2022-05-08,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bangalore",67,,,,,,192,125
+2022-05-08,T20,"Chennai Super Kings","Delhi Capitals","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Chennai Super Kings",91,,,,,,208,117
+2022-05-09,T20,"Kolkata Knight Riders","Mumbai Indians","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Kolkata Knight Riders",52,,,,,,165,113
+2022-05-10,T20,"Gujarat Titans","Lucknow Super Giants","Pune","Maharashtra Cricket Association Stadium, Pune","Gujarat Titans",62,,,,,,144,82
+2022-05-11,T20,"Rajasthan Royals","Delhi Capitals","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Delhi Capitals",,8,,,,,160,161
+2022-05-12,T20,"Chennai Super Kings","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,5,,,,,97,103
+2022-05-13,T20,"Punjab Kings","Royal Challengers Bangalore","Mumbai","Brabourne Stadium, Mumbai","Punjab Kings",54,,,,,,209,155
+2022-05-14,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Pune","Maharashtra Cricket Association Stadium, Pune","Kolkata Knight Riders",54,,,,,,177,123
+2022-05-15,T20,"Chennai Super Kings","Gujarat Titans","Mumbai","Wankhede Stadium, Mumbai","Gujarat Titans",,7,,,,,133,137
+2022-05-15,T20,"Rajasthan Royals","Lucknow Super Giants","Mumbai","Brabourne Stadium, Mumbai","Rajasthan Royals",24,,,,,,178,154
+2022-05-16,T20,"Delhi Capitals","Punjab Kings","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Delhi Capitals",17,,,,,,159,142
+2022-05-17,T20,"Sunrisers Hyderabad","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Sunrisers Hyderabad",3,,,,,,193,190
+2022-05-18,T20,"Lucknow Super Giants","Kolkata Knight Riders","Navi Mumbai","Dr DY Patil Sports Academy, Navi Mumbai","Lucknow Super Giants",2,,,,,,210,208
+2022-05-19,T20,"Gujarat Titans","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bangalore",,8,,,,,168,170
+2022-05-20,T20,"Chennai Super Kings","Rajasthan Royals","Mumbai","Brabourne Stadium, Mumbai","Rajasthan Royals",,5,,,,,150,151
+2022-05-21,T20,"Delhi Capitals","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,5,,,,,159,160
+2022-05-22,T20,"Sunrisers Hyderabad","Punjab Kings","Mumbai","Wankhede Stadium, Mumbai","Punjab Kings",,5,,,,,157,160
+2022-05-24,T20,"Rajasthan Royals","Gujarat Titans","Kolkata","Eden Gardens, Kolkata","Gujarat Titans",,7,,,,,188,191
+2022-05-25,T20,"Royal Challengers Bangalore","Lucknow Super Giants","Kolkata","Eden Gardens, Kolkata","Royal Challengers Bangalore",14,,,,,,207,193
+2022-05-27,T20,"Royal Challengers Bangalore","Rajasthan Royals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Rajasthan Royals",,7,,,,,157,161
+2022-05-29,T20,"Rajasthan Royals","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,7,,,,,130,133
+2023-03-31,T20,"Chennai Super Kings","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,5,,,,,178,182
+2023-04-01,T20,"Punjab Kings","Kolkata Knight Riders","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Punjab Kings",7,,,,,"D/L",191,146
+2023-04-01,T20,"Lucknow Super Giants","Delhi Capitals","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",50,,,,,,193,143
+2023-04-02,T20,"Rajasthan Royals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Rajasthan Royals",72,,,,,,203,131
+2023-04-02,T20,"Mumbai Indians","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,8,,,,,171,172
+2023-04-03,T20,"Chennai Super Kings","Lucknow Super Giants","Chennai","MA Chidambaram Stadium","Chennai Super Kings",12,,,,,,217,205
+2023-04-04,T20,"Delhi Capitals","Gujarat Titans","Delhi","Arun Jaitley Stadium","Gujarat Titans",,6,,,,,162,163
+2023-04-05,T20,"Punjab Kings","Rajasthan Royals","Guwahati","Barsapara Cricket Stadium, Guwahati","Punjab Kings",5,,,,,,197,192
+2023-04-06,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",81,,,,,,204,123
+2023-04-07,T20,"Sunrisers Hyderabad","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",,5,,,,,121,127
+2023-04-08,T20,"Rajasthan Royals","Delhi Capitals","Guwahati","Barsapara Cricket Stadium, Guwahati","Rajasthan Royals",57,,,,,,199,142
+2023-04-08,T20,"Mumbai Indians","Chennai Super Kings","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",,7,,,,,157,159
+2023-04-09,T20,"Gujarat Titans","Kolkata Knight Riders","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Kolkata Knight Riders",,3,,,,,204,207
+2023-04-09,T20,"Punjab Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,8,,,,,143,145
+2023-04-10,T20,"Royal Challengers Bangalore","Lucknow Super Giants","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Lucknow Super Giants",,1,,,,,212,213
+2023-04-11,T20,"Delhi Capitals","Mumbai Indians","Delhi","Arun Jaitley Stadium","Mumbai Indians",,6,,,,,172,173
+2023-04-12,T20,"Rajasthan Royals","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Rajasthan Royals",3,,,,,,175,172
+2023-04-13,T20,"Punjab Kings","Gujarat Titans","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Gujarat Titans",,6,,,,,153,154
+2023-04-14,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Sunrisers Hyderabad",23,,,,,,228,205
+2023-04-15,T20,"Royal Challengers Bangalore","Delhi Capitals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",23,,,,,,174,151
+2023-04-15,T20,"Lucknow Super Giants","Punjab Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Punjab Kings",,2,,,,,159,161
+2023-04-16,T20,"Kolkata Knight Riders","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,5,,,,,185,186
+2023-04-16,T20,"Gujarat Titans","Rajasthan Royals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Rajasthan Royals",,3,,,,,177,179
+2023-04-17,T20,"Chennai Super Kings","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Chennai Super Kings",8,,,,,,226,218
+2023-04-18,T20,"Mumbai Indians","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Mumbai Indians",14,,,,,,192,178
+2023-04-19,T20,"Lucknow Super Giants","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Lucknow Super Giants",10,,,,,,154,144
+2023-04-20,T20,"Royal Challengers Bangalore","Punjab Kings","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Royal Challengers Bangalore",24,,,,,,174,150
+2023-04-20,T20,"Kolkata Knight Riders","Delhi Capitals","Delhi","Arun Jaitley Stadium","Delhi Capitals",,4,,,,,127,128
+2023-04-21,T20,"Sunrisers Hyderabad","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,7,,,,,134,138
+2023-04-22,T20,"Gujarat Titans","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Gujarat Titans",7,,,,,,135,128
+2023-04-22,T20,"Punjab Kings","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Punjab Kings",13,,,,,,214,201
+2023-04-23,T20,"Royal Challengers Bangalore","Rajasthan Royals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",7,,,,,,189,182
+2023-04-23,T20,"Chennai Super Kings","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Chennai Super Kings",49,,,,,,235,186
+2023-04-24,T20,"Delhi Capitals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Delhi Capitals",7,,,,,,144,137
+2023-04-25,T20,"Gujarat Titans","Mumbai Indians","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",55,,,,,,207,152
+2023-04-26,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",21,,,,,,200,179
+2023-04-27,T20,"Rajasthan Royals","Chennai Super Kings","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",32,,,,,,202,170
+2023-04-28,T20,"Lucknow Super Giants","Punjab Kings","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Lucknow Super Giants",56,,,,,,257,201
+2023-04-29,T20,"Kolkata Knight Riders","Gujarat Titans","Kolkata","Eden Gardens, Kolkata","Gujarat Titans",,7,,,,,179,180
+2023-04-29,T20,"Sunrisers Hyderabad","Delhi Capitals","Delhi","Arun Jaitley Stadium","Sunrisers Hyderabad",9,,,,,,197,188
+2023-04-30,T20,"Chennai Super Kings","Punjab Kings","Chennai","MA Chidambaram Stadium","Punjab Kings",,4,,,,,200,201
+2023-04-30,T20,"Rajasthan Royals","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,212,214
+2023-05-01,T20,"Royal Challengers Bangalore","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Royal Challengers Bangalore",18,,,,,,126,108
+2023-05-02,T20,"Delhi Capitals","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Delhi Capitals",5,,,,,,130,125
+2023-05-03,T20,"Lucknow Super Giants","Chennai Super Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",,,,,no result,,,125,0
+2023-05-03,T20,"Punjab Kings","Mumbai Indians","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Mumbai Indians",,6,,,,,214,216
+2023-05-04,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Kolkata Knight Riders",5,,,,,,171,166
+2023-05-05,T20,"Rajasthan Royals","Gujarat Titans","Jaipur","Sawai Mansingh Stadium, Jaipur","Gujarat Titans",,9,,,,,118,119
+2023-05-06,T20,"Mumbai Indians","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,6,,,,,139,140
+2023-05-06,T20,"Royal Challengers Bangalore","Delhi Capitals","Delhi","Arun Jaitley Stadium","Delhi Capitals",,7,,,,,181,187
+2023-05-07,T20,"Gujarat Titans","Lucknow Super Giants","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",56,,,,,,227,171
+2023-05-07,T20,"Rajasthan Royals","Sunrisers Hyderabad","Jaipur","Sawai Mansingh Stadium, Jaipur","Sunrisers Hyderabad",,4,,,,,214,217
+2023-05-08,T20,"Punjab Kings","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,5,,,,,179,182
+2023-05-09,T20,"Royal Challengers Bangalore","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,199,200
+2023-05-10,T20,"Chennai Super Kings","Delhi Capitals","Chennai","MA Chidambaram Stadium","Chennai Super Kings",27,,,,,,167,140
+2023-05-11,T20,"Kolkata Knight Riders","Rajasthan Royals","Kolkata","Eden Gardens, Kolkata","Rajasthan Royals",,9,,,,,149,151
+2023-05-12,T20,"Mumbai Indians","Gujarat Titans","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",27,,,,,,218,191
+2023-05-13,T20,"Sunrisers Hyderabad","Lucknow Super Giants","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Lucknow Super Giants",,7,,,,,182,185
+2023-05-13,T20,"Punjab Kings","Delhi Capitals","Delhi","Arun Jaitley Stadium","Punjab Kings",31,,,,,,167,136
+2023-05-14,T20,"Royal Challengers Bangalore","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Royal Challengers Bangalore",112,,,,,,171,59
+2023-05-14,T20,"Chennai Super Kings","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Kolkata Knight Riders",,6,,,,,144,147
+2023-05-15,T20,"Gujarat Titans","Sunrisers Hyderabad","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",34,,,,,,188,154
+2023-05-16,T20,"Lucknow Super Giants","Mumbai Indians","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",5,,,,,,177,172
+2023-05-17,T20,"Delhi Capitals","Punjab Kings","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Delhi Capitals",15,,,,,,213,198
+2023-05-18,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Royal Challengers Bangalore",,8,,,,,186,187
+2023-05-19,T20,"Punjab Kings","Rajasthan Royals","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Rajasthan Royals",,4,,,,,187,189
+2023-05-20,T20,"Chennai Super Kings","Delhi Capitals","Delhi","Arun Jaitley Stadium","Chennai Super Kings",77,,,,,,223,146
+2023-05-20,T20,"Lucknow Super Giants","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Lucknow Super Giants",1,,,,,,176,175
+2023-05-21,T20,"Sunrisers Hyderabad","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,8,,,,,200,201
+2023-05-21,T20,"Royal Challengers Bangalore","Gujarat Titans","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Gujarat Titans",,6,,,,,197,198
+2023-05-23,T20,"Chennai Super Kings","Gujarat Titans","Chennai","MA Chidambaram Stadium","Chennai Super Kings",15,,,,,,172,157
+2023-05-24,T20,"Mumbai Indians","Lucknow Super Giants","Chennai","MA Chidambaram Stadium","Mumbai Indians",81,,,,,,182,101
+2023-05-26,T20,"Gujarat Titans","Mumbai Indians","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",62,,,,,,233,171
+2023-05-29,T20,"Gujarat Titans","Chennai Super Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Chennai Super Kings",,5,,,,"D/L",214,171
+2024-03-22,T20,"Royal Challengers Bengaluru","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,6,,,,,173,176
+2024-03-23,T20,"Delhi Capitals","Punjab Kings","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",,4,,,,,174,177
+2024-03-23,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",4,,,,,,208,204
+2024-03-24,T20,"Rajasthan Royals","Lucknow Super Giants","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",20,,,,,,193,173
+2024-03-24,T20,"Gujarat Titans","Mumbai Indians","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",6,,,,,,168,162
+2024-03-25,T20,"Punjab Kings","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",,4,,,,,176,178
+2024-03-26,T20,"Chennai Super Kings","Gujarat Titans","Chennai","MA Chidambaram Stadium","Chennai Super Kings",63,,,,,,206,143
+2024-03-27,T20,"Sunrisers Hyderabad","Mumbai Indians","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",31,,,,,,277,246
+2024-03-28,T20,"Rajasthan Royals","Delhi Capitals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",12,,,,,,185,173
+2024-03-29,T20,"Royal Challengers Bengaluru","Kolkata Knight Riders","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,7,,,,,182,186
+2024-03-30,T20,"Lucknow Super Giants","Punjab Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",21,,,,,,199,178
+2024-03-31,T20,"Sunrisers Hyderabad","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,7,,,,,162,168
+2024-03-31,T20,"Delhi Capitals","Chennai Super Kings","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Delhi Capitals",20,,,,,,191,171
+2024-04-01,T20,"Mumbai Indians","Rajasthan Royals","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",,6,,,,,125,127
+2024-04-02,T20,"Lucknow Super Giants","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Lucknow Super Giants",28,,,,,,181,153
+2024-04-03,T20,"Kolkata Knight Riders","Delhi Capitals","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Kolkata Knight Riders",106,,,,,,272,166
+2024-04-04,T20,"Gujarat Titans","Punjab Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Punjab Kings",,3,,,,,199,200
+2024-04-05,T20,"Chennai Super Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,6,,,,,165,166
+2024-04-06,T20,"Royal Challengers Bengaluru","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,6,,,,,183,189
+2024-04-07,T20,"Mumbai Indians","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",29,,,,,,234,205
+2024-04-07,T20,"Lucknow Super Giants","Gujarat Titans","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",33,,,,,,163,130
+2024-04-08,T20,"Kolkata Knight Riders","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,7,,,,,137,141
+2024-04-09,T20,"Sunrisers Hyderabad","Punjab Kings","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Sunrisers Hyderabad",2,,,,,,182,180
+2024-04-10,T20,"Rajasthan Royals","Gujarat Titans","Jaipur","Sawai Mansingh Stadium, Jaipur","Gujarat Titans",,3,,,,,196,199
+2024-04-11,T20,"Royal Challengers Bengaluru","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,7,,,,,196,199
+2024-04-12,T20,"Lucknow Super Giants","Delhi Capitals","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Delhi Capitals",,6,,,,,167,170
+2024-04-13,T20,"Punjab Kings","Rajasthan Royals","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Rajasthan Royals",,3,,,,,147,152
+2024-04-14,T20,"Lucknow Super Giants","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,8,,,,,161,162
+2024-04-14,T20,"Chennai Super Kings","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",20,,,,,,206,186
+2024-04-15,T20,"Sunrisers Hyderabad","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Sunrisers Hyderabad",25,,,,,,287,262
+2024-04-16,T20,"Kolkata Knight Riders","Rajasthan Royals","Kolkata","Eden Gardens, Kolkata","Rajasthan Royals",,2,,,,,223,224
+2024-04-17,T20,"Gujarat Titans","Delhi Capitals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Delhi Capitals",,6,,,,,89,92
+2024-04-18,T20,"Mumbai Indians","Punjab Kings","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Mumbai Indians",9,,,,,,192,183
+2024-04-19,T20,"Chennai Super Kings","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",,8,,,,,176,180
+2024-04-20,T20,"Sunrisers Hyderabad","Delhi Capitals","Delhi","Arun Jaitley Stadium","Sunrisers Hyderabad",67,,,,,,266,199
+2024-04-21,T20,"Kolkata Knight Riders","Royal Challengers Bengaluru","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",1,,,,,,222,221
+2024-04-21,T20,"Punjab Kings","Gujarat Titans","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Gujarat Titans",,3,,,,,142,146
+2024-04-22,T20,"Mumbai Indians","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,9,,,,,179,183
+2024-04-23,T20,"Chennai Super Kings","Lucknow Super Giants","Chennai","MA Chidambaram Stadium","Lucknow Super Giants",,6,,,,,210,213
+2024-04-24,T20,"Delhi Capitals","Gujarat Titans","Delhi","Arun Jaitley Stadium","Delhi Capitals",4,,,,,,224,220
+2024-04-25,T20,"Royal Challengers Bengaluru","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Royal Challengers Bengaluru",35,,,,,,206,171
+2024-04-26,T20,"Kolkata Knight Riders","Punjab Kings","Kolkata","Eden Gardens, Kolkata","Punjab Kings",,8,,,,,261,262
+2024-04-27,T20,"Delhi Capitals","Mumbai Indians","Delhi","Arun Jaitley Stadium","Delhi Capitals",10,,,,,,257,247
+2024-04-27,T20,"Lucknow Super Giants","Rajasthan Royals","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Rajasthan Royals",,7,,,,,196,199
+2024-04-28,T20,"Gujarat Titans","Royal Challengers Bengaluru","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Royal Challengers Bengaluru",,9,,,,,200,206
+2024-04-28,T20,"Chennai Super Kings","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Chennai Super Kings",78,,,,,,212,134
+2024-04-29,T20,"Delhi Capitals","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,7,,,,,153,157
+2024-04-30,T20,"Mumbai Indians","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",,4,,,,,144,145
+2024-05-01,T20,"Chennai Super Kings","Punjab Kings","Chennai","MA Chidambaram Stadium","Punjab Kings",,7,,,,,162,163
+2024-05-02,T20,"Sunrisers Hyderabad","Rajasthan Royals","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",1,,,,,,201,200
+2024-05-03,T20,"Kolkata Knight Riders","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Kolkata Knight Riders",24,,,,,,169,145
+2024-05-04,T20,"Gujarat Titans","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",,4,,,,,147,152
+2024-05-05,T20,"Chennai Super Kings","Punjab Kings","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Chennai Super Kings",28,,,,,,167,139
+2024-05-05,T20,"Kolkata Knight Riders","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Kolkata Knight Riders",98,,,,,,235,137
+2024-05-06,T20,"Sunrisers Hyderabad","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,7,,,,,173,174
+2024-05-07,T20,"Delhi Capitals","Rajasthan Royals","Delhi","Arun Jaitley Stadium","Delhi Capitals",20,,,,,,221,201
+2024-05-08,T20,"Lucknow Super Giants","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,10,,,,,165,167
+2024-05-09,T20,"Royal Challengers Bengaluru","Punjab Kings","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Royal Challengers Bengaluru",60,,,,,,241,181
+2024-05-10,T20,"Gujarat Titans","Chennai Super Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",35,,,,,,231,196
+2024-05-11,T20,"Kolkata Knight Riders","Mumbai Indians","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",18,,,,,,157,139
+2024-05-12,T20,"Rajasthan Royals","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,5,,,,,141,145
+2024-05-12,T20,"Royal Challengers Bengaluru","Delhi Capitals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",47,,,,,,187,140
+2024-05-14,T20,"Delhi Capitals","Lucknow Super Giants","Delhi","Arun Jaitley Stadium","Delhi Capitals",19,,,,,,208,189
+2024-05-15,T20,"Rajasthan Royals","Punjab Kings","Guwahati","Barsapara Cricket Stadium, Guwahati","Punjab Kings",,5,,,,,144,145
+2024-05-17,T20,"Lucknow Super Giants","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Lucknow Super Giants",18,,,,,,214,196
+2024-05-18,T20,"Royal Challengers Bengaluru","Chennai Super Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",27,,,,,,218,191
+2024-05-19,T20,"Punjab Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,4,,,,,214,215
+2024-05-21,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Kolkata Knight Riders",,8,,,,,159,164
+2024-05-22,T20,"Royal Challengers Bengaluru","Rajasthan Royals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Rajasthan Royals",,4,,,,,172,174
+2024-05-24,T20,"Sunrisers Hyderabad","Rajasthan Royals","Chennai","MA Chidambaram Stadium","Sunrisers Hyderabad",36,,,,,,175,139
+2024-05-26,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Kolkata Knight Riders",,8,,,,,113,114
+2025-03-22,T20,"Kolkata Knight Riders","Royal Challengers Bengaluru","Kolkata","Eden Gardens, Kolkata","Royal Challengers Bengaluru",,7,,,,,174,177
+2025-03-23,T20,"Sunrisers Hyderabad","Rajasthan Royals","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",44,,,,,,286,242
+2025-03-23,T20,"Mumbai Indians","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,4,,,,,155,158
+2025-03-24,T20,"Lucknow Super Giants","Delhi Capitals","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Delhi Capitals",,1,,,,,209,211
+2025-03-25,T20,"Punjab Kings","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Punjab Kings",11,,,,,,243,232
+2025-03-26,T20,"Rajasthan Royals","Kolkata Knight Riders","Guwahati","Barsapara Cricket Stadium, Guwahati","Kolkata Knight Riders",,8,,,,,151,153
+2025-03-27,T20,"Sunrisers Hyderabad","Lucknow Super Giants","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Lucknow Super Giants",,5,,,,,190,193
+2025-03-28,T20,"Royal Challengers Bengaluru","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Royal Challengers Bengaluru",50,,,,,,196,146
+2025-03-29,T20,"Gujarat Titans","Mumbai Indians","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",36,,,,,,196,160
+2025-03-30,T20,"Sunrisers Hyderabad","Delhi Capitals","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Delhi Capitals",,7,,,,,163,166
+2025-03-30,T20,"Rajasthan Royals","Chennai Super Kings","Guwahati","Barsapara Cricket Stadium, Guwahati","Rajasthan Royals",6,,,,,,182,176
+2025-03-31,T20,"Kolkata Knight Riders","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,8,,,,,116,121
+2025-04-01,T20,"Lucknow Super Giants","Punjab Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Punjab Kings",,8,,,,,171,177
+2025-04-02,T20,"Royal Challengers Bengaluru","Gujarat Titans","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Gujarat Titans",,8,,,,,169,170
+2025-04-03,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",80,,,,,,200,120
+2025-04-04,T20,"Lucknow Super Giants","Mumbai Indians","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",12,,,,,,203,191
+2025-04-05,T20,"Delhi Capitals","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Delhi Capitals",25,,,,,,183,158
+2025-04-05,T20,"Rajasthan Royals","Punjab Kings","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Rajasthan Royals",50,,,,,,205,155
+2025-04-08,T20,"Lucknow Super Giants","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Lucknow Super Giants",4,,,,,,238,234
+2025-04-06,T20,"Sunrisers Hyderabad","Gujarat Titans","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Gujarat Titans",,7,,,,,152,153
+2025-04-07,T20,"Royal Challengers Bengaluru","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bengaluru",12,,,,,,221,209
+2025-04-08,T20,"Punjab Kings","Chennai Super Kings","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",18,,,,,,219,201
+2025-04-09,T20,"Gujarat Titans","Rajasthan Royals","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",58,,,,,,217,159
+2025-04-10,T20,"Royal Challengers Bengaluru","Delhi Capitals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Delhi Capitals",,6,,,,,163,169
+2025-04-11,T20,"Chennai Super Kings","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Kolkata Knight Riders",,8,,,,,103,107
+2025-04-12,T20,"Gujarat Titans","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",,6,,,,,180,186
+2025-04-12,T20,"Punjab Kings","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,8,,,,,245,247
+2025-04-13,T20,"Rajasthan Royals","Royal Challengers Bengaluru","Jaipur","Sawai Mansingh Stadium, Jaipur","Royal Challengers Bengaluru",,9,,,,,173,175
+2025-04-13,T20,"Mumbai Indians","Delhi Capitals","Delhi","Arun Jaitley Stadium","Mumbai Indians",12,,,,,,205,193
+2025-04-14,T20,"Lucknow Super Giants","Chennai Super Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Chennai Super Kings",,5,,,,,166,168
+2025-04-15,T20,"Punjab Kings","Kolkata Knight Riders","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",16,,,,,,111,95
+2025-04-16,T20,"Delhi Capitals","Rajasthan Royals","Delhi","Arun Jaitley Stadium",,,,,tie,"Delhi Capitals",,188,188
+2025-04-17,T20,"Sunrisers Hyderabad","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,4,,,,,162,166
+2025-04-18,T20,"Royal Challengers Bengaluru","Punjab Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Punjab Kings",,5,,,,,95,98
+2025-04-19,T20,"Delhi Capitals","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,7,,,,,203,204
+2025-04-19,T20,"Lucknow Super Giants","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Lucknow Super Giants",2,,,,,,180,178
+2025-04-20,T20,"Punjab Kings","Royal Challengers Bengaluru","Mohali","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Royal Challengers Bengaluru",,7,,,,,157,159
+2025-04-20,T20,"Chennai Super Kings","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,9,,,,,176,177
+2025-04-21,T20,"Gujarat Titans","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Gujarat Titans",39,,,,,,198,159
+2025-04-22,T20,"Lucknow Super Giants","Delhi Capitals","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Delhi Capitals",,8,,,,,159,161
+2025-04-23,T20,"Sunrisers Hyderabad","Mumbai Indians","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Mumbai Indians",,7,,,,,143,146
+2025-04-24,T20,"Royal Challengers Bengaluru","Rajasthan Royals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",11,,,,,,205,194
+2025-04-25,T20,"Chennai Super Kings","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Sunrisers Hyderabad",,5,,,,,154,155
+2025-04-26,T20,"Punjab Kings","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata",,,,,no result,,,201,7
+2025-04-27,T20,"Mumbai Indians","Lucknow Super Giants","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",54,,,,,,215,161
+2025-04-27,T20,"Delhi Capitals","Royal Challengers Bengaluru","Delhi","Arun Jaitley Stadium","Royal Challengers Bengaluru",,6,,,,,162,165
+2025-04-28,T20,"Gujarat Titans","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,8,,,,,209,212
+2025-04-29,T20,"Kolkata Knight Riders","Delhi Capitals","Delhi","Arun Jaitley Stadium","Kolkata Knight Riders",14,,,,,,204,190
+2025-04-30,T20,"Chennai Super Kings","Punjab Kings","Chennai","MA Chidambaram Stadium","Punjab Kings",,4,,,,,190,194
+2025-05-01,T20,"Mumbai Indians","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Mumbai Indians",100,,,,,,217,117
+2025-05-02,T20,"Gujarat Titans","Sunrisers Hyderabad","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",38,,,,,,224,186
+2025-05-03,T20,"Royal Challengers Bengaluru","Chennai Super Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",2,,,,,,213,211
+2025-05-04,T20,"Kolkata Knight Riders","Rajasthan Royals","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",1,,,,,,206,205
+2025-05-04,T20,"Punjab Kings","Lucknow Super Giants","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Punjab Kings",37,,,,,,236,199
+2025-05-05,T20,"Delhi Capitals","Sunrisers Hyderabad","Hyderabad","Rajiv Gandhi International Stadium, Uppal",,,,,no result,,,133,0
+2025-05-06,T20,"Mumbai Indians","Gujarat Titans","Mumbai","Wankhede Stadium, Mumbai","Gujarat Titans",,3,,,,"D/L",155,147
+2025-05-07,T20,"Kolkata Knight Riders","Chennai Super Kings","Kolkata","Eden Gardens, Kolkata","Chennai Super Kings",,2,,,,,179,183
+2025-05-08,T20,"Punjab Kings","Delhi Capitals","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala",,,,,no result,,,122,0
+2025-05-18,T20,"Punjab Kings","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Punjab Kings",10,,,,,,219,209
+2025-05-18,T20,"Delhi Capitals","Gujarat Titans","Delhi","Arun Jaitley Stadium","Gujarat Titans",,10,,,,,199,205
+2025-05-19,T20,"Lucknow Super Giants","Sunrisers Hyderabad","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Sunrisers Hyderabad",,6,,,,,205,206
+2025-05-20,T20,"Chennai Super Kings","Rajasthan Royals","Delhi","Arun Jaitley Stadium","Rajasthan Royals",,6,,,,,187,188
+2025-05-21,T20,"Mumbai Indians","Delhi Capitals","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",59,,,,,,180,121
+2025-05-22,T20,"Lucknow Super Giants","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Lucknow Super Giants",33,,,,,,235,202
+2025-05-23,T20,"Sunrisers Hyderabad","Royal Challengers Bengaluru","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Sunrisers Hyderabad",42,,,,,,231,189
+2025-05-25,T20,"Chennai Super Kings","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Chennai Super Kings",83,,,,,,230,147
+2025-05-25,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Delhi","Arun Jaitley Stadium","Sunrisers Hyderabad",110,,,,,,278,168
+2025-05-26,T20,"Mumbai Indians","Punjab Kings","Jaipur","Sawai Mansingh Stadium, Jaipur","Punjab Kings",,7,,,,,184,187
+2025-05-27,T20,"Lucknow Super Giants","Royal Challengers Bengaluru","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Royal Challengers Bengaluru",,6,,,,,227,230
+2025-05-29,T20,"Punjab Kings","Royal Challengers Bengaluru","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Royal Challengers Bengaluru",,8,,,,,101,106
+2025-05-30,T20,"Mumbai Indians","Gujarat Titans","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Mumbai Indians",20,,,,,,228,208
+2025-06-01,T20,"Mumbai Indians","Punjab Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Punjab Kings",,5,,,,,203,207
+2025-06-03,T20,"Royal Challengers Bengaluru","Punjab Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Royal Challengers Bengaluru",6,,,,,,190,184
+2025-05-24,T20,"Punjab Kings","Delhi Capitals","Jaipur","Sawai Mansingh Stadium, Jaipur","Delhi Capitals",,6,,,,,206,208
+2026-03-28,T20,"Sunrisers Hyderabad","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",,6,,,,,201,203
+2026-03-29,T20,"Kolkata Knight Riders","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,220,224
+2026-03-30,T20,"Chennai Super Kings","Rajasthan Royals","Guwahati","Barsapara Cricket Stadium, Guwahati","Rajasthan Royals",,8,,,,,127,128
+2026-03-31,T20,"Gujarat Titans","Punjab Kings","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",,3,,,,,162,165
+2026-04-01,T20,"Lucknow Super Giants","Delhi Capitals","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Delhi Capitals",,6,,,,,141,145
+2026-04-02,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Sunrisers Hyderabad",65,,,,,,226,161
+2026-04-03,T20,"Chennai Super Kings","Punjab Kings","Chennai","MA Chidambaram Stadium","Punjab Kings",,5,,,,,209,210
+2026-04-04,T20,"Mumbai Indians","Delhi Capitals","Delhi","Arun Jaitley Stadium","Delhi Capitals",,6,,,,,162,164
+2026-04-04,T20,"Rajasthan Royals","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Rajasthan Royals",6,,,,,,210,204
+2026-04-05,T20,"Sunrisers Hyderabad","Lucknow Super Giants","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Lucknow Super Giants",,5,,,,,156,160
+2026-04-05,T20,"Royal Challengers Bengaluru","Chennai Super Kings","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",43,,,,,,250,207
+2026-04-06,T20,"Kolkata Knight Riders","Punjab Kings","Kolkata","Eden Gardens, Kolkata",,,,,no result,,,25,0
+2026-04-07,T20,"Rajasthan Royals","Mumbai Indians","Guwahati","Barsapara Cricket Stadium, Guwahati","Rajasthan Royals",27,,,,,,150,123
+2026-04-08,T20,"Gujarat Titans","Delhi Capitals","Delhi","Arun Jaitley Stadium","Gujarat Titans",1,,,,,,210,209
+2026-04-09,T20,"Kolkata Knight Riders","Lucknow Super Giants","Kolkata","Eden Gardens, Kolkata","Lucknow Super Giants",,3,,,,,181,182
+2026-04-10,T20,"Royal Challengers Bengaluru","Rajasthan Royals","Guwahati","Barsapara Cricket Stadium, Guwahati","Rajasthan Royals",,6,,,,,201,202
+2026-04-11,T20,"Sunrisers Hyderabad","Punjab Kings","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",,6,,,,,219,223
+2026-04-11,T20,"Chennai Super Kings","Delhi Capitals","Chennai","MA Chidambaram Stadium","Chennai Super Kings",23,,,,,,212,189
+2026-04-12,T20,"Lucknow Super Giants","Gujarat Titans","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Gujarat Titans",,7,,,,,164,165
+2026-04-12,T20,"Royal Challengers Bengaluru","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Royal Challengers Bengaluru",18,,,,,,240,222
+2026-04-13,T20,"Sunrisers Hyderabad","Rajasthan Royals","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",57,,,,,,216,159
+2026-04-14,T20,"Chennai Super Kings","Kolkata Knight Riders","Chennai","MA Chidambaram Stadium","Chennai Super Kings",32,,,,,,192,160
+2026-04-15,T20,"Lucknow Super Giants","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",,5,,,,,146,149
+2026-04-16,T20,"Mumbai Indians","Punjab Kings","Mumbai","Wankhede Stadium, Mumbai","Punjab Kings",,7,,,,,195,198
+2026-04-17,T20,"Kolkata Knight Riders","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,5,,,,,180,181
+2026-04-18,T20,"Royal Challengers Bengaluru","Delhi Capitals","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Delhi Capitals",,6,,,,,175,179
+2026-04-18,T20,"Sunrisers Hyderabad","Chennai Super Kings","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",10,,,,,,194,184
+2026-04-19,T20,"Rajasthan Royals","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,4,,,,,155,161
+2026-04-19,T20,"Punjab Kings","Lucknow Super Giants","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Punjab Kings",54,,,,,,254,200
+2026-04-20,T20,"Mumbai Indians","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Mumbai Indians",99,,,,,,199,100
+2026-04-21,T20,"Sunrisers Hyderabad","Delhi Capitals","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",47,,,,,,242,195
+2026-04-22,T20,"Rajasthan Royals","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Rajasthan Royals",40,,,,,,159,119
+2026-04-23,T20,"Chennai Super Kings","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Chennai Super Kings",103,,,,,,207,104
+2026-04-24,T20,"Gujarat Titans","Royal Challengers Bengaluru","Bengaluru","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bengaluru",,5,,,,,205,206
+2026-04-25,T20,"Delhi Capitals","Punjab Kings","Delhi","Arun Jaitley Stadium","Punjab Kings",,6,,,,,264,265
+2026-04-25,T20,"Rajasthan Royals","Sunrisers Hyderabad","Jaipur","Sawai Mansingh Stadium, Jaipur","Sunrisers Hyderabad",,5,,,,,228,229
+2026-04-26,T20,"Chennai Super Kings","Gujarat Titans","Chennai","MA Chidambaram Stadium","Gujarat Titans",,8,,,,,158,162
+2026-04-26,T20,"Kolkata Knight Riders","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",,,,,tie,"Kolkata Knight Riders",,155,155
+2026-04-27,T20,"Delhi Capitals","Royal Challengers Bengaluru","Delhi","Arun Jaitley Stadium","Royal Challengers Bengaluru",,9,,,,,75,77
+2026-04-28,T20,"Punjab Kings","Rajasthan Royals","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Rajasthan Royals",,6,,,,,222,228
+2026-04-29,T20,"Mumbai Indians","Sunrisers Hyderabad","Mumbai","Wankhede Stadium, Mumbai","Sunrisers Hyderabad",,6,,,,,243,249
+2026-04-30,T20,"Royal Challengers Bengaluru","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,4,,,,,155,158
+2026-05-01,T20,"Rajasthan Royals","Delhi Capitals","Jaipur","Sawai Mansingh Stadium, Jaipur","Delhi Capitals",,7,,,,,225,226
+2026-05-02,T20,"Mumbai Indians","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,8,,,,,159,160
+2026-05-03,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Kolkata Knight Riders",,7,,,,,165,169
+2026-05-03,T20,"Punjab Kings","Gujarat Titans","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",,4,,,,,163,167
+2026-05-04,T20,"Lucknow Super Giants","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,228,229
+2026-05-05,T20,"Delhi Capitals","Chennai Super Kings","Delhi","Arun Jaitley Stadium","Chennai Super Kings",,8,,,,,155,159
+2026-05-06,T20,"Sunrisers Hyderabad","Punjab Kings","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",33,,,,,,235,202
+2026-05-07,T20,"Lucknow Super Giants","Royal Challengers Bengaluru","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",9,,,,,"D/L",209,203
+2026-05-08,T20,"Delhi Capitals","Kolkata Knight Riders","Delhi","Arun Jaitley Stadium","Kolkata Knight Riders",,8,,,,,142,147
+2026-05-09,T20,"Gujarat Titans","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Gujarat Titans",77,,,,,,229,152
+2026-05-10,T20,"Lucknow Super Giants","Chennai Super Kings","Chennai","MA Chidambaram Stadium","Chennai Super Kings",,5,,,,,203,208
+2026-05-10,T20,"Mumbai Indians","Royal Challengers Bengaluru","Raipur","Shaheed Veer Narayan Singh International Stadium, Raipur","Royal Challengers Bengaluru",,2,,,,,166,167
+2026-05-11,T20,"Punjab Kings","Delhi Capitals","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Delhi Capitals",,3,,,,,210,216
+2026-05-12,T20,"Gujarat Titans","Sunrisers Hyderabad","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",82,,,,,,168,86
+2026-05-13,T20,"Kolkata Knight Riders","Royal Challengers Bengaluru","Raipur","Shaheed Veer Narayan Singh International Stadium, Raipur","Royal Challengers Bengaluru",,6,,,,,192,194
+2026-05-14,T20,"Punjab Kings","Mumbai Indians","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Mumbai Indians",,6,,,,,200,205
+2026-05-15,T20,"Chennai Super Kings","Lucknow Super Giants","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Lucknow Super Giants",,7,,,,,187,188
+2026-05-16,T20,"Kolkata Knight Riders","Gujarat Titans","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",29,,,,,,247,218
+2026-05-17,T20,"Royal Challengers Bengaluru","Punjab Kings","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Royal Challengers Bengaluru",23,,,,,,222,199
+2026-05-17,T20,"Rajasthan Royals","Delhi Capitals","Delhi","Arun Jaitley Stadium","Delhi Capitals",,5,,,,,193,197
+2026-05-18,T20,"Chennai Super Kings","Sunrisers Hyderabad","Chennai","MA Chidambaram Stadium","Sunrisers Hyderabad",,5,,,,,180,181
+2026-05-19,T20,"Lucknow Super Giants","Rajasthan Royals","Jaipur","Sawai Mansingh Stadium, Jaipur","Rajasthan Royals",,7,,,,,220,225
+2026-05-20,T20,"Mumbai Indians","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,4,,,,,147,148
+2026-05-21,T20,"Gujarat Titans","Chennai Super Kings","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Gujarat Titans",89,,,,,,229,140
+2026-05-22,T20,"Sunrisers Hyderabad","Royal Challengers Bengaluru","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",55,,,,,,255,200
+2026-05-23,T20,"Lucknow Super Giants","Punjab Kings","Lucknow","Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow","Punjab Kings",,7,,,,,196,200
+2026-05-24,T20,"Rajasthan Royals","Mumbai Indians","Mumbai","Wankhede Stadium, Mumbai","Rajasthan Royals",30,,,,,,205,175
+2026-05-24,T20,"Delhi Capitals","Kolkata Knight Riders","Kolkata","Eden Gardens, Kolkata","Delhi Capitals",40,,,,,,203,163
+2026-05-26,T20,"Royal Challengers Bengaluru","Gujarat Titans","Dharamsala","Himachal Pradesh Cricket Association Stadium, Dharamsala","Royal Challengers Bengaluru",92,,,,,,254,162
+2026-05-27,T20,"Rajasthan Royals","Sunrisers Hyderabad","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Rajasthan Royals",47,,,,,,243,196
+2026-05-29,T20,"Rajasthan Royals","Gujarat Titans","New Chandigarh","Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh","Gujarat Titans",,7,,,,,214,219
+2026-05-31,T20,"Gujarat Titans","Royal Challengers Bengaluru","Ahmedabad","Narendra Modi Stadium, Ahmedabad","Royal Challengers Bengaluru",,5,,,,,155,161
+2016-04-09,T20,"Mumbai Indians","Rising Pune Supergiants","Mumbai","Wankhede Stadium, Mumbai","Rising Pune Supergiants",,9,,,,,121,126
+2016-04-10,T20,"Kolkata Knight Riders","Delhi Daredevils","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,9,,,,,99,98
+2016-04-11,T20,"Kings XI Punjab","Gujarat Lions","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Gujarat Lions",,5,,,,,161,162
+2016-04-12,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Bangalore","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",45,,,,,,227,182
+2016-04-13,T20,"Kolkata Knight Riders","Mumbai Indians","Kolkata","Eden Gardens, Kolkata","Mumbai Indians",,6,,,,,187,188
+2016-04-14,T20,"Gujarat Lions","Rising Pune Supergiants","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Gujarat Lions",,7,,,,,164,163
+2016-04-15,T20,"Delhi Daredevils","Kings XI Punjab","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",,8,,,,,113,111
+2016-04-16,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Kolkata Knight Riders",,8,,,,,142,146
+2016-04-16,T20,"Mumbai Indians","Gujarat Lions","Mumbai","Wankhede Stadium, Mumbai","Gujarat Lions",,3,,,,,143,147
+2016-04-17,T20,"Kings XI Punjab","Rising Pune Supergiants","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",,6,,,,,153,152
+2016-04-17,T20,"Royal Challengers Bangalore","Delhi Daredevils","Bangalore","M Chinnaswamy Stadium, Bengaluru","Delhi Daredevils",,7,,,,,191,192
+2016-04-18,T20,"Sunrisers Hyderabad","Mumbai Indians","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,7,,,,,145,142
+2016-04-19,T20,"Kings XI Punjab","Kolkata Knight Riders","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kolkata Knight Riders",,6,,,,,138,141
+2016-04-20,T20,"Mumbai Indians","Royal Challengers Bangalore","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,171,170
+2016-04-21,T20,"Gujarat Lions","Sunrisers Hyderabad","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Sunrisers Hyderabad",,10,,,,,135,137
+2016-04-22,T20,"Rising Pune Supergiants","Royal Challengers Bangalore","Pune","Maharashtra Cricket Association Stadium, Pune","Royal Challengers Bangalore",13,,,,,,172,185
+2016-04-23,T20,"Delhi Daredevils","Mumbai Indians","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",10,,,,,,164,154
+2016-04-23,T20,"Sunrisers Hyderabad","Kings XI Punjab","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,5,,,,,146,143
+2016-04-24,T20,"Gujarat Lions","Royal Challengers Bangalore","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Gujarat Lions",,6,,,,,182,180
+2016-04-24,T20,"Rising Pune Supergiants","Kolkata Knight Riders","Pune","Maharashtra Cricket Association Stadium, Pune","Kolkata Knight Riders",,2,,,,,160,162
+2016-04-25,T20,"Kings XI Punjab","Mumbai Indians","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Mumbai Indians",25,,,,,,164,189
+2016-04-26,T20,"Sunrisers Hyderabad","Rising Pune Supergiants","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Rising Pune Supergiants",34,,,,,"D/L",118,94
+2016-04-27,T20,"Delhi Daredevils","Gujarat Lions","Delhi","Feroz Shah Kotla, Delhi","Gujarat Lions",1,,,,,,171,172
+2016-04-28,T20,"Mumbai Indians","Kolkata Knight Riders","Mumbai","Wankhede Stadium, Mumbai","Mumbai Indians",,6,,,,,178,174
+2016-04-29,T20,"Rising Pune Supergiants","Gujarat Lions","Pune","Maharashtra Cricket Association Stadium, Pune","Gujarat Lions",,3,,,,,195,196
+2016-04-30,T20,"Delhi Daredevils","Kolkata Knight Riders","Delhi","Feroz Shah Kotla, Delhi","Delhi Daredevils",27,,,,,,186,159
+2016-04-30,T20,"Sunrisers Hyderabad","Royal Challengers Bangalore","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",15,,,,,,194,179
+2016-05-01,T20,"Gujarat Lions","Kings XI Punjab","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Kings XI Punjab",23,,,,,,131,154
+2016-05-01,T20,"Rising Pune Supergiants","Mumbai Indians","Pune","Maharashtra Cricket Association Stadium, Pune","Mumbai Indians",,8,,,,,159,161
+2016-05-02,T20,"Royal Challengers Bangalore","Kolkata Knight Riders","Bangalore","M Chinnaswamy Stadium, Bengaluru","Kolkata Knight Riders",,5,,,,,185,189
+2016-05-03,T20,"Gujarat Lions","Delhi Daredevils","Rajkot","Saurashtra Cricket Association Stadium, Rajkot","Delhi Daredevils",,8,,,,,149,150
+2016-05-04,T20,"Kolkata Knight Riders","Kings XI Punjab","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",7,,,,,,164,157
+2016-05-05,T20,"Delhi Daredevils","Rising Pune Supergiants","Delhi","Feroz Shah Kotla, Delhi","Rising Pune Supergiants",,7,,,,,162,166
+2016-05-06,T20,"Sunrisers Hyderabad","Gujarat Lions","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Sunrisers Hyderabad",,5,,,,,129,126
+2016-05-07,T20,"Royal Challengers Bangalore","Rising Pune Supergiants","Bangalore","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,7,,,,,195,191
+2016-05-07,T20,"Kings XI Punjab","Delhi Daredevils","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Kings XI Punjab",9,,,,,,181,172
+2016-05-08,T20,"Mumbai Indians","Sunrisers Hyderabad","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Sunrisers Hyderabad",85,,,,,,92,177
+2016-05-08,T20,"Kolkata Knight Riders","Gujarat Lions","Kolkata","Eden Gardens, Kolkata","Gujarat Lions",,5,,,,,158,164
+2016-05-09,T20,"Kings XI Punjab","Royal Challengers Bangalore","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Royal Challengers Bangalore",1,,,,,,174,175
+2016-05-10,T20,"Rising Pune Supergiants","Sunrisers Hyderabad","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Sunrisers Hyderabad",4,,,,,,133,137
+2016-05-11,T20,"Royal Challengers Bangalore","Mumbai Indians","Bangalore","M Chinnaswamy Stadium, Bengaluru","Mumbai Indians",,6,,,,,151,153
+2016-05-12,T20,"Sunrisers Hyderabad","Delhi Daredevils","Hyderabad","Rajiv Gandhi International Stadium, Uppal","Delhi Daredevils",,7,,,,,146,150
+2016-05-13,T20,"Mumbai Indians","Kings XI Punjab","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Kings XI Punjab",,7,,,,,124,127
+2016-05-14,T20,"Royal Challengers Bangalore","Gujarat Lions","Bangalore","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",144,,,,,,248,104
+2016-05-14,T20,"Kolkata Knight Riders","Rising Pune Supergiants","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",,8,,,,"D/L",66,103
+2016-05-15,T20,"Kings XI Punjab","Sunrisers Hyderabad","Chandigarh","Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh","Sunrisers Hyderabad",,7,,,,,179,180
+2016-05-15,T20,"Mumbai Indians","Delhi Daredevils","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Mumbai Indians",80,,,,,,206,126
+2016-05-16,T20,"Kolkata Knight Riders","Royal Challengers Bangalore","Kolkata","Eden Gardens, Kolkata","Royal Challengers Bangalore",,9,,,,,183,186
+2016-05-17,T20,"Rising Pune Supergiants","Delhi Daredevils","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Rising Pune Supergiants",19,,,,,"D/L",76,121
+2016-05-18,T20,"Royal Challengers Bangalore","Kings XI Punjab","Bangalore","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",82,,,,,"D/L",211,120
+2016-05-19,T20,"Gujarat Lions","Kolkata Knight Riders","Kanpur","Green Park, Kanpur","Gujarat Lions",,6,,,,,125,124
+2016-05-20,T20,"Delhi Daredevils","Sunrisers Hyderabad","Raipur","Shaheed Veer Narayan Singh International Stadium, Raipur","Delhi Daredevils",,6,,,,,161,158
+2016-05-21,T20,"Rising Pune Supergiants","Kings XI Punjab","Visakhapatnam","Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam","Rising Pune Supergiants",,4,,,,,173,172
+2016-05-21,T20,"Gujarat Lions","Mumbai Indians","Kanpur","Green Park, Kanpur","Gujarat Lions",,6,,,,,173,172
+2016-05-22,T20,"Kolkata Knight Riders","Sunrisers Hyderabad","Kolkata","Eden Gardens, Kolkata","Kolkata Knight Riders",22,,,,,,171,149
+2016-05-22,T20,"Delhi Daredevils","Royal Challengers Bangalore","Raipur","Shaheed Veer Narayan Singh International Stadium, Raipur","Royal Challengers Bangalore",,6,,,,,138,139
+2016-05-24,T20,"Gujarat Lions","Royal Challengers Bangalore","Bangalore","M Chinnaswamy Stadium, Bengaluru","Royal Challengers Bangalore",,4,,,,,158,159
+2016-05-25,T20,"Sunrisers Hyderabad","Kolkata Knight Riders","Delhi","Feroz Shah Kotla, Delhi","Sunrisers Hyderabad",22,,,,,,162,140
+2016-05-27,T20,"Gujarat Lions","Sunrisers Hyderabad","Delhi","Feroz Shah Kotla, Delhi","Sunrisers Hyderabad",,4,,,,,162,163
+2016-05-29,T20,"Royal Challengers Bangalore","Sunrisers Hyderabad","Bangalore","M Chinnaswamy Stadium, Bengaluru","Sunrisers Hyderabad",8,,,,,,200,208

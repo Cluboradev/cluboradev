@@ -1,0 +1,307 @@
+Div,Date,HomeTeam,AwayTeam,FTHG,FTAG
+D1,22/08/2025,Bayern Munich,RB Leipzig,6,0
+D1,23/08/2025,Ein Frankfurt,Werder Bremen,4,1
+D1,23/08/2025,Freiburg,Augsburg,1,3
+D1,23/08/2025,Heidenheim,Wolfsburg,1,3
+D1,23/08/2025,Leverkusen,Hoffenheim,1,2
+D1,23/08/2025,Union Berlin,Stuttgart,2,1
+D1,23/08/2025,St Pauli,Dortmund,3,3
+D1,24/08/2025,Mainz,FC Koln,0,1
+D1,24/08/2025,M'gladbach,Hamburg,0,0
+D1,29/08/2025,Hamburg,St Pauli,0,2
+D1,30/08/2025,Hoffenheim,Ein Frankfurt,1,3
+D1,30/08/2025,RB Leipzig,Heidenheim,2,0
+D1,30/08/2025,Stuttgart,M'gladbach,1,0
+D1,30/08/2025,Werder Bremen,Leverkusen,3,3
+D1,30/08/2025,Augsburg,Bayern Munich,2,3
+D1,31/08/2025,Wolfsburg,Mainz,1,1
+D1,31/08/2025,Dortmund,Union Berlin,3,0
+D1,31/08/2025,FC Koln,Freiburg,4,1
+D1,12/09/2025,Leverkusen,Ein Frankfurt,3,1
+D1,13/09/2025,Freiburg,Stuttgart,3,1
+D1,13/09/2025,Heidenheim,Dortmund,0,2
+D1,13/09/2025,Mainz,RB Leipzig,0,1
+D1,13/09/2025,Union Berlin,Hoffenheim,2,4
+D1,13/09/2025,Wolfsburg,FC Koln,3,3
+D1,13/09/2025,Bayern Munich,Hamburg,5,0
+D1,14/09/2025,St Pauli,Augsburg,2,1
+D1,14/09/2025,M'gladbach,Werder Bremen,0,4
+D1,19/09/2025,Stuttgart,St Pauli,2,0
+D1,20/09/2025,Augsburg,Mainz,1,4
+D1,20/09/2025,Hamburg,Heidenheim,2,1
+D1,20/09/2025,Hoffenheim,Bayern Munich,1,4
+D1,20/09/2025,Werder Bremen,Freiburg,0,3
+D1,20/09/2025,RB Leipzig,FC Koln,3,1
+D1,21/09/2025,Ein Frankfurt,Union Berlin,3,4
+D1,21/09/2025,Leverkusen,M'gladbach,1,1
+D1,21/09/2025,Dortmund,Wolfsburg,1,0
+D1,26/09/2025,Bayern Munich,Werder Bremen,4,0
+D1,27/09/2025,Heidenheim,Augsburg,2,1
+D1,27/09/2025,Mainz,Dortmund,0,2
+D1,27/09/2025,St Pauli,Leverkusen,1,2
+D1,27/09/2025,Wolfsburg,RB Leipzig,0,1
+D1,27/09/2025,M'gladbach,Ein Frankfurt,4,6
+D1,28/09/2025,Freiburg,Hoffenheim,1,1
+D1,28/09/2025,FC Koln,Stuttgart,1,2
+D1,28/09/2025,Union Berlin,Hamburg,0,0
+D1,03/10/2025,Hoffenheim,FC Koln,0,1
+D1,04/10/2025,Augsburg,Wolfsburg,3,1
+D1,04/10/2025,Dortmund,RB Leipzig,1,1
+D1,04/10/2025,Leverkusen,Union Berlin,2,0
+D1,04/10/2025,Werder Bremen,St Pauli,1,0
+D1,04/10/2025,Ein Frankfurt,Bayern Munich,0,3
+D1,05/10/2025,Stuttgart,Heidenheim,1,0
+D1,05/10/2025,Hamburg,Mainz,4,0
+D1,05/10/2025,M'gladbach,Freiburg,0,0
+D1,17/10/2025,Union Berlin,M'gladbach,3,1
+D1,18/10/2025,FC Koln,Augsburg,1,1
+D1,18/10/2025,Heidenheim,Werder Bremen,2,2
+D1,18/10/2025,Mainz,Leverkusen,3,4
+D1,18/10/2025,RB Leipzig,Hamburg,2,1
+D1,18/10/2025,Wolfsburg,Stuttgart,0,3
+D1,18/10/2025,Bayern Munich,Dortmund,2,1
+D1,19/10/2025,Freiburg,Ein Frankfurt,2,2
+D1,19/10/2025,St Pauli,Hoffenheim,0,3
+D1,24/10/2025,Werder Bremen,Union Berlin,1,0
+D1,25/10/2025,Augsburg,RB Leipzig,0,6
+D1,25/10/2025,Ein Frankfurt,St Pauli,2,0
+D1,25/10/2025,Hamburg,Wolfsburg,0,1
+D1,25/10/2025,Hoffenheim,Heidenheim,3,1
+D1,25/10/2025,M'gladbach,Bayern Munich,0,3
+D1,25/10/2025,Dortmund,FC Koln,1,0
+D1,26/10/2025,Leverkusen,Freiburg,2,0
+D1,26/10/2025,Stuttgart,Mainz,2,1
+D1,31/10/2025,Augsburg,Dortmund,0,1
+D1,01/11/2025,Heidenheim,Ein Frankfurt,1,1
+D1,01/11/2025,Mainz,Werder Bremen,1,1
+D1,01/11/2025,RB Leipzig,Stuttgart,3,1
+D1,01/11/2025,St Pauli,M'gladbach,0,4
+D1,01/11/2025,Union Berlin,Freiburg,0,0
+D1,01/11/2025,Bayern Munich,Leverkusen,3,0
+D1,02/11/2025,FC Koln,Hamburg,4,1
+D1,02/11/2025,Wolfsburg,Hoffenheim,2,3
+D1,07/11/2025,Werder Bremen,Wolfsburg,2,1
+D1,08/11/2025,Hamburg,Dortmund,1,1
+D1,08/11/2025,Hoffenheim,RB Leipzig,3,1
+D1,08/11/2025,Leverkusen,Heidenheim,6,0
+D1,08/11/2025,Union Berlin,Bayern Munich,2,2
+D1,08/11/2025,M'gladbach,FC Koln,3,1
+D1,09/11/2025,Freiburg,St Pauli,2,1
+D1,09/11/2025,Stuttgart,Augsburg,3,2
+D1,09/11/2025,Ein Frankfurt,Mainz,1,0
+D1,21/11/2025,Mainz,Hoffenheim,1,1
+D1,22/11/2025,Augsburg,Hamburg,1,0
+D1,22/11/2025,Bayern Munich,Freiburg,6,2
+D1,22/11/2025,Dortmund,Stuttgart,3,3
+D1,22/11/2025,Heidenheim,M'gladbach,0,3
+D1,22/11/2025,Wolfsburg,Leverkusen,1,3
+D1,22/11/2025,FC Koln,Ein Frankfurt,3,4
+D1,23/11/2025,RB Leipzig,Werder Bremen,2,0
+D1,23/11/2025,St Pauli,Union Berlin,0,1
+D1,28/11/2025,M'gladbach,RB Leipzig,0,0
+D1,29/11/2025,Bayern Munich,St Pauli,3,1
+D1,29/11/2025,Hoffenheim,Augsburg,3,0
+D1,29/11/2025,Union Berlin,Heidenheim,1,2
+D1,29/11/2025,Werder Bremen,FC Koln,1,1
+D1,29/11/2025,Leverkusen,Dortmund,1,2
+D1,30/11/2025,Hamburg,Stuttgart,2,1
+D1,30/11/2025,Ein Frankfurt,Wolfsburg,1,1
+D1,30/11/2025,Freiburg,Mainz,4,0
+D1,05/12/2025,Mainz,M'gladbach,0,1
+D1,06/12/2025,Augsburg,Leverkusen,2,0
+D1,06/12/2025,FC Koln,St Pauli,1,1
+D1,06/12/2025,Heidenheim,Freiburg,2,1
+D1,06/12/2025,Stuttgart,Bayern Munich,0,5
+D1,06/12/2025,Wolfsburg,Union Berlin,3,1
+D1,06/12/2025,RB Leipzig,Ein Frankfurt,6,0
+D1,07/12/2025,Hamburg,Werder Bremen,3,2
+D1,07/12/2025,Dortmund,Hoffenheim,2,0
+D1,12/12/2025,Union Berlin,RB Leipzig,3,1
+D1,13/12/2025,Ein Frankfurt,Augsburg,1,0
+D1,13/12/2025,Hoffenheim,Hamburg,4,1
+D1,13/12/2025,M'gladbach,Wolfsburg,1,3
+D1,13/12/2025,St Pauli,Heidenheim,2,1
+D1,13/12/2025,Leverkusen,FC Koln,2,0
+D1,14/12/2025,Freiburg,Dortmund,1,1
+D1,14/12/2025,Bayern Munich,Mainz,2,2
+D1,14/12/2025,Werder Bremen,Stuttgart,0,4
+D1,19/12/2025,Dortmund,M'gladbach,2,0
+D1,20/12/2025,Augsburg,Werder Bremen,0,0
+D1,20/12/2025,FC Koln,Union Berlin,0,1
+D1,20/12/2025,Hamburg,Ein Frankfurt,1,1
+D1,20/12/2025,Stuttgart,Hoffenheim,0,0
+D1,20/12/2025,Wolfsburg,Freiburg,3,4
+D1,20/12/2025,RB Leipzig,Leverkusen,1,3
+D1,21/12/2025,Mainz,St Pauli,0,0
+D1,21/12/2025,Heidenheim,Bayern Munich,0,4
+D1,09/01/2026,Ein Frankfurt,Dortmund,3,3
+D1,10/01/2026,Freiburg,Hamburg,2,1
+D1,10/01/2026,Heidenheim,FC Koln,2,2
+D1,10/01/2026,Union Berlin,Mainz,2,2
+D1,10/01/2026,Leverkusen,Stuttgart,1,4
+D1,11/01/2026,M'gladbach,Augsburg,4,0
+D1,11/01/2026,Bayern Munich,Wolfsburg,8,1
+D1,13/01/2026,Stuttgart,Ein Frankfurt,3,2
+D1,13/01/2026,Dortmund,Werder Bremen,3,0
+D1,13/01/2026,Mainz,Heidenheim,2,1
+D1,14/01/2026,Wolfsburg,St Pauli,2,1
+D1,14/01/2026,FC Koln,Bayern Munich,1,3
+D1,14/01/2026,Hoffenheim,M'gladbach,5,1
+D1,14/01/2026,RB Leipzig,Freiburg,2,0
+D1,15/01/2026,Augsburg,Union Berlin,1,1
+D1,16/01/2026,Werder Bremen,Ein Frankfurt,3,3
+D1,17/01/2026,Dortmund,St Pauli,3,2
+D1,17/01/2026,FC Koln,Mainz,2,1
+D1,17/01/2026,Hamburg,M'gladbach,0,0
+D1,17/01/2026,Hoffenheim,Leverkusen,1,0
+D1,17/01/2026,Wolfsburg,Heidenheim,1,1
+D1,17/01/2026,RB Leipzig,Bayern Munich,1,5
+D1,18/01/2026,Stuttgart,Union Berlin,1,1
+D1,18/01/2026,Augsburg,Freiburg,2,2
+D1,23/01/2026,St Pauli,Hamburg,0,0
+D1,24/01/2026,Bayern Munich,Augsburg,1,2
+D1,24/01/2026,Ein Frankfurt,Hoffenheim,1,3
+D1,24/01/2026,Heidenheim,RB Leipzig,0,3
+D1,24/01/2026,Leverkusen,Werder Bremen,1,0
+D1,24/01/2026,Mainz,Wolfsburg,3,1
+D1,24/01/2026,Union Berlin,Dortmund,0,3
+D1,25/01/2026,M'gladbach,Stuttgart,0,3
+D1,25/01/2026,Freiburg,FC Koln,2,1
+D1,27/01/2026,St Pauli,RB Leipzig,1,1
+D1,27/01/2026,Werder Bremen,Hoffenheim,0,2
+D1,30/01/2026,FC Koln,Wolfsburg,1,0
+D1,31/01/2026,Augsburg,St Pauli,2,1
+D1,31/01/2026,Ein Frankfurt,Leverkusen,1,3
+D1,31/01/2026,Hoffenheim,Union Berlin,3,1
+D1,31/01/2026,RB Leipzig,Mainz,1,2
+D1,31/01/2026,Werder Bremen,M'gladbach,1,1
+D1,31/01/2026,Hamburg,Bayern Munich,2,2
+D1,01/02/2026,Stuttgart,Freiburg,1,0
+D1,01/02/2026,Dortmund,Heidenheim,3,2
+D1,06/02/2026,Union Berlin,Ein Frankfurt,1,1
+D1,07/02/2026,Freiburg,Werder Bremen,1,0
+D1,07/02/2026,Heidenheim,Hamburg,0,2
+D1,07/02/2026,Mainz,Augsburg,2,0
+D1,07/02/2026,St Pauli,Stuttgart,2,1
+D1,07/02/2026,Wolfsburg,Dortmund,1,2
+D1,07/02/2026,M'gladbach,Leverkusen,1,1
+D1,08/02/2026,FC Koln,RB Leipzig,1,2
+D1,08/02/2026,Bayern Munich,Hoffenheim,5,1
+D1,13/02/2026,Dortmund,Mainz,4,0
+D1,14/02/2026,Ein Frankfurt,M'gladbach,3,0
+D1,14/02/2026,Hamburg,Union Berlin,3,2
+D1,14/02/2026,Hoffenheim,Freiburg,3,0
+D1,14/02/2026,Leverkusen,St Pauli,4,0
+D1,14/02/2026,Werder Bremen,Bayern Munich,0,3
+D1,14/02/2026,Stuttgart,FC Koln,3,1
+D1,15/02/2026,Augsburg,Heidenheim,1,0
+D1,15/02/2026,RB Leipzig,Wolfsburg,2,2
+D1,20/02/2026,Mainz,Hamburg,1,1
+D1,21/02/2026,Bayern Munich,Ein Frankfurt,3,2
+D1,21/02/2026,FC Koln,Hoffenheim,2,2
+D1,21/02/2026,Union Berlin,Leverkusen,1,0
+D1,21/02/2026,Wolfsburg,Augsburg,2,3
+D1,21/02/2026,RB Leipzig,Dortmund,2,2
+D1,22/02/2026,Freiburg,M'gladbach,2,1
+D1,22/02/2026,St Pauli,Werder Bremen,2,1
+D1,22/02/2026,Heidenheim,Stuttgart,3,3
+D1,27/02/2026,Augsburg,FC Koln,2,0
+D1,28/02/2026,Hoffenheim,St Pauli,0,1
+D1,28/02/2026,Leverkusen,Mainz,1,1
+D1,28/02/2026,M'gladbach,Union Berlin,1,0
+D1,28/02/2026,Werder Bremen,Heidenheim,2,0
+D1,28/02/2026,Dortmund,Bayern Munich,2,3
+D1,01/03/2026,Stuttgart,Wolfsburg,4,0
+D1,01/03/2026,Ein Frankfurt,Freiburg,2,0
+D1,01/03/2026,Hamburg,RB Leipzig,1,2
+D1,04/03/2026,Hamburg,Leverkusen,0,1
+D1,06/03/2026,Bayern Munich,M'gladbach,4,1
+D1,07/03/2026,Freiburg,Leverkusen,3,3
+D1,07/03/2026,Heidenheim,Hoffenheim,2,4
+D1,07/03/2026,Mainz,Stuttgart,2,2
+D1,07/03/2026,RB Leipzig,Augsburg,2,1
+D1,07/03/2026,Wolfsburg,Hamburg,1,2
+D1,07/03/2026,FC Koln,Dortmund,1,2
+D1,08/03/2026,St Pauli,Ein Frankfurt,0,0
+D1,08/03/2026,Union Berlin,Werder Bremen,1,4
+D1,13/03/2026,M'gladbach,St Pauli,2,0
+D1,14/03/2026,Dortmund,Augsburg,2,0
+D1,14/03/2026,Ein Frankfurt,Heidenheim,1,0
+D1,14/03/2026,Hoffenheim,Wolfsburg,1,1
+D1,14/03/2026,Leverkusen,Bayern Munich,1,1
+D1,14/03/2026,Hamburg,FC Koln,1,1
+D1,15/03/2026,Werder Bremen,Mainz,0,2
+D1,15/03/2026,Freiburg,Union Berlin,0,1
+D1,15/03/2026,Stuttgart,RB Leipzig,1,0
+D1,20/03/2026,RB Leipzig,Hoffenheim,5,0
+D1,21/03/2026,Bayern Munich,Union Berlin,4,0
+D1,21/03/2026,FC Koln,M'gladbach,3,3
+D1,21/03/2026,Heidenheim,Leverkusen,3,3
+D1,21/03/2026,Wolfsburg,Werder Bremen,0,1
+D1,21/03/2026,Dortmund,Hamburg,3,2
+D1,22/03/2026,Mainz,Ein Frankfurt,2,1
+D1,22/03/2026,St Pauli,Freiburg,1,2
+D1,22/03/2026,Augsburg,Stuttgart,2,5
+D1,04/04/2026,Freiburg,Bayern Munich,2,3
+D1,04/04/2026,Hamburg,Augsburg,1,1
+D1,04/04/2026,Hoffenheim,Mainz,1,2
+D1,04/04/2026,Leverkusen,Wolfsburg,6,3
+D1,04/04/2026,M'gladbach,Heidenheim,2,2
+D1,04/04/2026,Werder Bremen,RB Leipzig,1,2
+D1,04/04/2026,Stuttgart,Dortmund,0,2
+D1,05/04/2026,Union Berlin,St Pauli,1,1
+D1,05/04/2026,Ein Frankfurt,FC Koln,2,2
+D1,10/04/2026,Augsburg,Hoffenheim,2,2
+D1,11/04/2026,Dortmund,Leverkusen,0,1
+D1,11/04/2026,Heidenheim,Union Berlin,3,1
+D1,11/04/2026,RB Leipzig,M'gladbach,1,0
+D1,11/04/2026,Wolfsburg,Ein Frankfurt,1,2
+D1,11/04/2026,St Pauli,Bayern Munich,0,5
+D1,12/04/2026,FC Koln,Werder Bremen,3,1
+D1,12/04/2026,Stuttgart,Hamburg,4,0
+D1,12/04/2026,Mainz,Freiburg,0,1
+D1,17/04/2026,St Pauli,FC Koln,1,1
+D1,18/04/2026,Hoffenheim,Dortmund,2,1
+D1,18/04/2026,Leverkusen,Augsburg,1,2
+D1,18/04/2026,Union Berlin,Wolfsburg,1,2
+D1,18/04/2026,Werder Bremen,Hamburg,3,1
+D1,18/04/2026,Ein Frankfurt,RB Leipzig,1,3
+D1,19/04/2026,Freiburg,Heidenheim,2,1
+D1,19/04/2026,Bayern Munich,Stuttgart,4,2
+D1,19/04/2026,M'gladbach,Mainz,1,1
+D1,24/04/2026,RB Leipzig,Union Berlin,3,1
+D1,25/04/2026,Augsburg,Ein Frankfurt,1,1
+D1,25/04/2026,FC Koln,Leverkusen,1,2
+D1,25/04/2026,Heidenheim,St Pauli,2,0
+D1,25/04/2026,Mainz,Bayern Munich,3,4
+D1,25/04/2026,Wolfsburg,M'gladbach,0,0
+D1,25/04/2026,Hamburg,Hoffenheim,1,2
+D1,26/04/2026,Stuttgart,Werder Bremen,1,1
+D1,26/04/2026,Dortmund,Freiburg,4,0
+D1,02/05/2026,Bayern Munich,Heidenheim,3,3
+D1,02/05/2026,Ein Frankfurt,Hamburg,1,2
+D1,02/05/2026,Hoffenheim,Stuttgart,3,3
+D1,02/05/2026,Union Berlin,FC Koln,2,2
+D1,02/05/2026,Werder Bremen,Augsburg,1,3
+D1,02/05/2026,Leverkusen,RB Leipzig,4,1
+D1,03/05/2026,St Pauli,Mainz,1,2
+D1,03/05/2026,M'gladbach,Dortmund,1,0
+D1,03/05/2026,Freiburg,Wolfsburg,1,1
+D1,08/05/2026,Dortmund,Ein Frankfurt,3,2
+D1,09/05/2026,Augsburg,M'gladbach,3,1
+D1,09/05/2026,Hoffenheim,Werder Bremen,1,0
+D1,09/05/2026,RB Leipzig,St Pauli,2,1
+D1,09/05/2026,Stuttgart,Leverkusen,3,1
+D1,09/05/2026,Wolfsburg,Bayern Munich,0,1
+D1,10/05/2026,Hamburg,Freiburg,3,2
+D1,10/05/2026,FC Koln,Heidenheim,1,3
+D1,10/05/2026,Mainz,Union Berlin,1,3
+D1,16/05/2026,Bayern Munich,FC Koln,5,1
+D1,16/05/2026,Ein Frankfurt,Stuttgart,2,2
+D1,16/05/2026,Freiburg,RB Leipzig,4,1
+D1,16/05/2026,Heidenheim,Mainz,0,2
+D1,16/05/2026,Leverkusen,Hamburg,1,1
+D1,16/05/2026,M'gladbach,Hoffenheim,4,0
+D1,16/05/2026,St Pauli,Wolfsburg,1,3
+D1,16/05/2026,Union Berlin,Augsburg,4,0
+D1,16/05/2026,Werder Bremen,Dortmund,0,2

@@ -1,0 +1,15 @@
+{
+ "events": [
+  {
+   "idEvent": "2475566",
+   "strTimestamp": "2026-12-08T01:15:00",
+   "dateEvent": "2026-12-08",
+   "strHomeTeam": "Seattle Seahawks",
+   "strAwayTeam": "Dallas Cowboys",
+   "intHomeScore": "36",
+   "intAwayScore": "10",
+   "strStatus": "FT",
+   "strPostponed": "no"
+  }
+ ]
+}

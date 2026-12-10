@@ -1,0 +1,18 @@
+{
+ "note": "generated from the 10-season replay; regenerate only after a reviewed rule change",
+ "matches": 19965,
+ "ratings": {
+  "fb:real-madrid": 1771.4262594616644,
+  "fb:barcelona": 1845.7830930674613,
+  "fb:man-city": 1731.8683066319709,
+  "fb:liverpool": 1670.8621041550962,
+  "fb:arsenal": 1821.723373172775,
+  "fb:man-united": 1566.0824497222372,
+  "fb:bayern-munich": 1858.1676149574112,
+  "fb:sunderland": 1499.755806498938,
+  "fb:le-mans": 1501.6661593480233,
+  "fb:como": 1673.9969026529398,
+  "fb:elversberg": 1509.915893193306,
+  "fb:paris-fc": 1584.199097855123
+ }
+}

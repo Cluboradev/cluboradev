@@ -1,0 +1,257 @@
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.24;
+
+import {Test} from "forge-std/Test.sol";
+import {StdInvariant} from "forge-std/StdInvariant.sol";
+import {Base, MockUSDC} from "./Base.t.sol";
+import {ClubOracle} from "../src/ClubOracle.sol";
+import {PerpEngine} from "../src/PerpEngine.sol";
+import {LiquidityPool} from "../src/LiquidityPool.sol";
+
+/// @dev Random sequences of LP, trader, oracle, HOLD, window and keeper actions.
+contract Handler is Test {
+    MockUSDC usdc;
+    ClubOracle oracle;
+    PerpEngine engine;
+    LiquidityPool pool;
+    uint256 keyA;
+    uint256 keyB;
+    address keeper;
+
+    address[] public actors;
+    bytes32[3] clubs;
+    mapping(bytes32 => uint64) rid;
+    uint256[] public posIds;
+    uint256 public minted;
+    uint256 public failedCloses;
+    uint256 public failedLiquidations;
+    uint256 public opened;
+    uint256 public closed;
+    uint256 public liquidated;
+    uint256 public queued;
+
+    struct Config {
+        MockUSDC usdc;
+        ClubOracle oracle;
+        PerpEngine engine;
+        LiquidityPool pool;
+        uint256 keyA;
+        uint256 keyB;
+        address keeper;
+        bytes32[3] clubs;
+        uint64[3] rids;
+    }
+
+    constructor(Config memory cfg) {
+        usdc = cfg.usdc;
+        oracle = cfg.oracle;
+        engine = cfg.engine;
+        pool = cfg.pool;
+        keyA = cfg.keyA;
+        keyB = cfg.keyB;
+        keeper = cfg.keeper;
+        clubs = cfg.clubs;
+        for (uint256 i; i < 3; ++i) rid[cfg.clubs[i]] = cfg.rids[i];
+        for (uint256 i; i < 5; ++i) {
+            address x = makeAddr(string(abi.encode("actor", i)));
+            actors.push(x);
+            vm.startPrank(x);
+            usdc.approve(address(pool), type(uint256).max);
+            usdc.approve(address(engine), type(uint256).max);
+            vm.stopPrank();
+        }
+    }
+
+    function actorCount() external view returns (uint256) {
+        return actors.length;
+    }
+
+    function posCount() external view returns (uint256) {
+        return posIds.length;
+    }
+
+    function _mint(address to, uint256 amt) internal {
+        usdc.mint(to, amt);
+        minted += amt;
+    }
+
+    function deposit(uint256 a, uint256 amt) external {
+        address x = actors[a % actors.length];
+        amt = bound(amt, 1e6, 500_000e6);
+        _mint(x, amt);
+        vm.prank(x);
+        pool.deposit(amt);
+    }
+
+    function requestWithdraw(uint256 a, uint256 frac) external {
+        address x = actors[a % actors.length];
+        uint256 s = pool.sharesOf(x) * bound(frac, 1, 100) / 100;
+        if (s == 0) return;
+        uint256 n = pool.requestCount();
+        vm.prank(x);
+        pool.requestWithdraw(s);
+        if (pool.requestCount() > n) queued++;
+    }
+
+    function processWithdraw(uint256 r) external {
+        uint256 n = pool.requestCount();
+        if (n == 0) return;
+        r = r % n;
+        (,,, bool done) = pool.requests(r);
+        if (done) return;
+        uint256 wid;
+        (,, wid,) = pool.requests(r);
+        if (!pool.windowClosed(wid)) return;
+        pool.processWithdraw(r);
+    }
+
+    function open(uint256 a, uint256 c, bool long, uint256 col, uint256 lev) external {
+        address x = actors[a % actors.length];
+        col = bound(col, 10e6, 50_000e6);
+        lev = bound(lev, 1, 200);
+        _mint(x, col);
+        vm.prank(x);
+        try engine.open(clubs[c % 3], long, col, lev) returns (uint256 id) {
+            posIds.push(id);
+            opened++;
+        } catch {}
+    }
+
+    function close(uint256 i) external {
+        if (posIds.length == 0) return;
+        uint256 id = posIds[i % posIds.length];
+        (address owner,,,,,,) = engine.positions(id);
+        if (owner == address(0)) return;
+        vm.prank(owner);
+        try engine.close(id) {
+            closed++;
+        } catch {
+            failedCloses++;
+        }
+    }
+
+    function liquidate(uint256 i) external {
+        if (posIds.length == 0) return;
+        uint256 id = posIds[i % posIds.length];
+        if (!engine.isLiquidatable(id)) return;
+        try engine.liquidate(id) {
+            liquidated++;
+        } catch {
+            failedLiquidations++;
+        }
+    }
+
+    /// @dev oracle moves are bounded by the ±15% per-push clamp (B§5)
+    function post(uint256 c, uint256 moveBps, bool up) external {
+        bytes32 club = clubs[c % 3];
+        (uint256 px,,) = oracle.priceOf(club);
+        moveBps = bound(moveBps, 0, 1_500);
+        uint256 next = up ? px * (10_000 + moveBps) / 10_000 : px * (10_000 - moveBps) / 10_000;
+        if (next == 0) next = 1;
+        uint64 id = ++rid[club];
+        bytes32 d = oracle.postDigest(club, next, id);
+        (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(keyA, d);
+        (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(keyB, d);
+        oracle.post(club, next, id, abi.encodePacked(r1, s1, v1), abi.encodePacked(r2, s2, v2));
+    }
+
+    /// @dev a run of results in one direction, each push within ±15%
+    function streak(uint256 c, uint256 steps, bool up) external {
+        steps = bound(steps, 1, 8);
+        for (uint256 i; i < steps; ++i) this.post(c, 1_500, up);
+    }
+
+    function setHold(uint256 c, bool h) external {
+        bytes32 club = clubs[c % 3];
+        uint64 n = oracle.holdNonce(club) + 1;
+        bytes32 d = oracle.holdDigest(club, h, n);
+        (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(keyA, d);
+        (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(keyB, d);
+        oracle.setHold(club, h, n, abi.encodePacked(r1, s1, v1), abi.encodePacked(r2, s2, v2));
+    }
+
+    function openWindow(uint256 c, uint256 dur) external {
+        dur = bound(dur, 1, 15 minutes);
+        vm.prank(keeper);
+        pool.openWindow(clubs[c % 3], uint64(block.timestamp + dur));
+    }
+
+    function warp(uint256 secs) external {
+        vm.warp(block.timestamp + bound(secs, 1, 2 days));
+    }
+}
+
+contract Tier2Invariants is StdInvariant, Base {
+    Handler h;
+
+    function h_opened() public view returns (uint256) { return h.opened(); }
+    function h_liq() public view returns (uint256) { return h.liquidated(); }
+    function h_q() public view returns (uint256) { return h.queued(); }
+
+    function setUp() public override {
+        super.setUp();
+        h = new Handler(Handler.Config(usdc, oracle, engine, pool, KEY_A, KEY_B, keeper, [ARS, LIV, LAL], [rid[ARS], rid[LIV], rid[LAL]]));
+        targetContract(address(h));
+    }
+
+    /// Pool solvency (M3): trader collateral is fully backed and NAV never exceeds the cash held.
+    function invariant_collateral_fully_backed() public view {
+        assertEq(usdc.balanceOf(address(engine)), engine.totalCollateral());
+    }
+
+    function invariant_nav_le_cash() public view {
+        assertLe(pool.nav(), usdc.balanceOf(address(pool)));
+    }
+
+    /// No USDC is created or lost inside the system.
+    function invariant_conservation() public view {
+        uint256 held = usdc.balanceOf(address(engine)) + usdc.balanceOf(address(pool)) + usdc.balanceOf(fees) + usdc.balanceOf(address(h));
+        for (uint256 i; i < h.actorCount(); ++i) held += usdc.balanceOf(h.actors(i));
+        assertEq(held, h.minted());
+    }
+
+    function invariant_shares_accounted() public view {
+        uint256 s = pool.escrowedShares();
+        for (uint256 i; i < h.actorCount(); ++i) s += pool.sharesOf(h.actors(i));
+        assertEq(s, pool.totalShares());
+    }
+
+    /// Closes are never paused or blocked.
+    function invariant_closes_never_fail() public view {
+        assertEq(h.failedCloses(), 0);
+    }
+
+    /// Liquidations always callable (M3): every liquidatable position can be liquidated now,
+    /// whatever the HOLD and window state.
+    function invariant_liquidations_always_callable() public {
+        assertEq(h.failedLiquidations(), 0);
+        uint256 snap = vm.snapshotState();
+        for (uint256 i; i < h.posCount(); ++i) {
+            uint256 id = h.posIds(i);
+            if (engine.isLiquidatable(id)) {
+                engine.liquidate(id); // reverts → invariant failure
+            }
+        }
+        vm.revertToState(snap);
+    }
+
+    /// Withdrawals never permanently blocked (M3): within 15 minutes every queued request settles
+    /// and every LP can take out all of its shares.
+    function invariant_withdrawals_never_permanently_blocked() public {
+        uint256 snap = vm.snapshotState();
+        vm.warp(block.timestamp + 15 minutes);
+        for (uint256 r; r < pool.requestCount(); ++r) {
+            (,,, bool done) = pool.requests(r);
+            if (!done) pool.processWithdraw(r);
+        }
+        for (uint256 i; i < h.actorCount(); ++i) {
+            address x = h.actors(i);
+            uint256 s = pool.sharesOf(x);
+            if (s == 0) continue;
+            vm.prank(x);
+            pool.requestWithdraw(s); // immediate: every window has ended
+            assertEq(pool.sharesOf(x), 0);
+        }
+        vm.revertToState(snap);
+    }
+}

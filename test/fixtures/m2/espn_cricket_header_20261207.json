@@ -1,0 +1,42 @@
+{
+ "sports": [
+  {
+   "leagues": [
+    {
+     "id": "24484",
+     "name": "Bangladesh tour of South Africa 2026/27",
+     "events": [
+      {
+       "id": "1525666",
+       "date": "2026-12-07T11:30:00Z",
+       "eventType": "ODI",
+       "fullStatus": {
+        "longSummary": "South Africa won by 3 wickets (with 12 balls remaining)",
+        "summary": "South Africa won by 3 wkts (12b rem)",
+        "type": {
+         "state": "post"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "displayName": "South Africa",
+         "abbreviation": "SA",
+         "score": "274/7 (48/50 ov, target 272)",
+         "winner": true
+        },
+        {
+         "homeAway": "away",
+         "displayName": "Bangladesh",
+         "abbreviation": "BAN",
+         "score": "271/9",
+         "winner": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
