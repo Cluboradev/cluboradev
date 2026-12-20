@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
 /// @dev Interfaces as written in Clubora_Backend.md §7, plus the owner-approved match lock (SPEC_NOTES N-091):

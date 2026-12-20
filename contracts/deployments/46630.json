@@ -4,6 +4,8 @@
   "status": "testnet only; mainnet (Elysium 99901) not deployed",
   "commit": "fe45084",
   "commitFull": "fe45084484b465fe8b554968559f9c5fb9dac31a",
+  "sourceTag": "v0.4.0-testnet",
+  "sourceNote": "built and verified on Sourcify (exact match) from tag v0.4.0-testnet, whose contracts carry UNLICENSED SPDX headers; the source now carries MIT headers, which changes only the metadata hash",
   "deployedAt": "2026-12-11T20:32:40Z",
   "timelockDelaySeconds": 0,
   "minPostIntervalSeconds": 30,

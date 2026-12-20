@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Address, Hex } from "viem";
-import { checkDeploy, maskImmutables, sameCode, ARTIFACTS, type DeployRecord, type Artifact, type Reader } from "../scripts/check-deploy.ts";
+import { checkDeploy, codeMatch, maskImmutables, sameCode, splitMetadata, ARTIFACTS, type DeployRecord, type Artifact, type Reader } from "../scripts/check-deploy.ts";
 
 /** Playbook 03 §3.2 step 5: the read-only live check must fail on any difference. */
 const a = (n: number) => `0x${n.toString(16).padStart(40, "0")}` as Address;
@@ -67,6 +67,30 @@ describe("check-deploy", () => {
     expect(sameCode(`${x.object.slice(0, 8)}ff${x.object.slice(10)}` as Hex, x)).toBe(false);
     expect(sameCode("0x", x)).toBe(false);
     expect(maskImmutables("0xaabbccdd", { "1": [{ start: 1, length: 2 }] })).toBe("aa0000dd");
+  });
+  test("metadata: only the CBOR tail differing is told apart from a code change", () => {
+    // runtime code "6001" + metadata "a1ff" with its 2-byte length 0x0002
+    expect(splitMetadata("0x6001a1ff0002")).toEqual({ code: "6001", meta: "a1ff0002" });
+    const a: Artifact = { object: "0x6001a1ff0002", immutableReferences: {} };
+    expect(codeMatch("0x6001a1ff0002", a)).toBe("same");
+    expect(codeMatch("0x6001a1ee0002", a)).toBe("metadata");
+    expect(codeMatch("0x6002a1ee0002", a)).toBe("differs");
+    expect(codeMatch("0x", a)).toBe("differs");
+  });
+  test("a metadata-only difference passes only when the record names its source tag", async () => {
+    // ClubOracle built with a metadata tail; the live code has the same executable part and another tail
+    const arts = { ...artifacts, clubOracle: { object: "0x6001a1ff0002" as Hex, immutableReferences: {} } };
+    const base = chain();
+    const r: Reader = { ...base, code: async (a) => (a === record.contracts.clubOracle ? "0x6001a1ee0002" : base.code(a)) };
+    const go = (rec: DeployRecord) => checkDeploy({ record: rec, reader: r, artifacts: arts, markets: ["fb:arsenal", "fb:chelsea"], expected: signers });
+    expect((await go(record)).find((l) => l.what === "code clubOracle")?.ok).toBe(false);
+    const tagged = (await go({ ...record, sourceTag: "v0.0.0-test" })).find((l) => l.what === "code clubOracle");
+    expect(tagged?.ok).toBe(true);
+    expect(tagged?.detail).toContain("metadata from v0.0.0-test");
+    // a change in the executable part never passes, tag or not
+    const r2: Reader = { ...base, code: async (a) => (a === record.contracts.clubOracle ? "0x6002a1ee0002" : base.code(a)) };
+    const bad = await checkDeploy({ record: { ...record, sourceTag: "v0.0.0-test" }, reader: r2, artifacts: arts, markets: ["fb:arsenal", "fb:chelsea"], expected: signers });
+    expect(bad.find((l) => l.what === "code clubOracle")?.ok).toBe(false);
   });
   test("a deploy that matches the record passes every line", async () => {
     const lines = await run(chain());

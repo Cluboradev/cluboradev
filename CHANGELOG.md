@@ -4,6 +4,17 @@ All notable changes to this project are documented here (Keep a Changelog format
 
 ## Unreleased
 
+### MIT license headers in the Solidity source (2026-12-20)
+- All 22 Solidity files (contracts, deploy scripts, tests) now carry `SPDX-License-Identifier: MIT`,
+  matching the repository's MIT license. They carried `UNLICENSED` before.
+- Source only: the testnet deployment on 46630 is not redeployed. It was built and verified on
+  Sourcify (exact match) from tag `v0.4.0-testnet`, which has the `UNLICENSED` headers, and its
+  Sourcify links keep pointing at that build. Mainnet is built from the MIT source.
+- A header is a comment, so only the metadata hash at the end of the bytecode changes. check-deploy
+  now tells a metadata-only difference apart from a code change, and accepts it only when the
+  deployment record names the tag it was built from (`sourceTag`, set to `v0.4.0-testnet` for 46630).
+  Checked on 46630: every contract's executable code is identical to the MIT build.
+
 ### Deposit floor (2026-12-11, SPEC_NOTES N-115)
 - The liquidity pool refuses deposits when its cash is almost all owed to traders (a share worth
   less than a millionth of its first price), so a deposit cannot be absorbed by trader claims and

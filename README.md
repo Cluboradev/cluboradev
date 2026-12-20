@@ -226,6 +226,12 @@ addresses below are the live testnet deployment on chain **46630** (a test-only 
 USDC), deployed from commit `fe45084`. Every contract is verified on Sourcify with an exact match.
 The full record is [`contracts/deployments/46630.json`](contracts/deployments/46630.json).
 
+> **Source tag for the testnet build.** The testnet contracts were built and verified from tag
+> [`v0.4.0-testnet`](https://github.com/Cluboradev/cluboradev/tree/v0.4.0-testnet), whose Solidity files
+> still carried `UNLICENSED` SPDX headers. The source now carries MIT headers. A header is a comment,
+> so the executable code is unchanged; only the metadata hash at the end of the bytecode differs.
+> The Sourcify links below therefore show the tagged source. Mainnet is built from the MIT source.
+
 | Contract | What it does | Testnet address (46630) |
 | --- | --- | --- |
 | `ClubOracle` | Stores each club's Form Price, holds and match locks; needs two signatures and enforces the 15% move limit and the post interval | [`0x462e…90be`](https://repo.sourcify.dev/46630/0x462e13910b3d05a97c2c029ad50a45b6798590be) |
@@ -241,7 +247,8 @@ The full record is [`contracts/deployments/46630.json`](contracts/deployments/46
 | `FanLeagues` | Private leagues among stakers, joined by a signed invite, ranked by season PnL | [`0x0bcf…08c`](https://repo.sourcify.dev/46630/0x0bcf94702ba7b09a5c98e52beab163a5a948b08c) |
 | `USDC` (test token) | The test USDC used on 46630 only | [`0xf687…1fb6`](https://repo.sourcify.dev/46630/0xf68756ec57e91d4811fed44d946e14c0e4071fb6) |
 
-To compare what is live with your own build (read-only, no key):
+To compare what is live with your own build (read-only, no key). It checks that the executable code
+is identical, and accepts the metadata difference from the tag named in the record:
 
 ```bash
 bun scripts/check-deploy.ts contracts/deployments/46630.json

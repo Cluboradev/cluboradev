@@ -33,6 +33,10 @@ export interface DeployRecord {
   /** contracts deployed from an earlier source version (not compared with the local build) */
   legacyCode?: (keyof DeployRecord["contracts"])[];
   legacyNote?: string;
+  /** the tag the deployment was built and verified from, when later source changes touch only the metadata hash
+   *  (for example the SPDX headers): check-deploy then accepts identical executable code with that tag's metadata */
+  sourceTag?: string;
+  sourceNote?: string;
   /** the e2e markets listed on a test chain */
   markets?: { testOnly?: string[] };
   contracts: {
@@ -84,6 +88,25 @@ export function maskImmutables(code: Hex, refs: Artifact["immutableReferences"])
 export function sameCode(live: Hex | undefined, a: Artifact): boolean {
   if (!live || live === "0x") return false;
   return maskImmutables(live, a.immutableReferences) === maskImmutables(a.object, a.immutableReferences);
+}
+
+/** Splits off the CBOR metadata solc appends to runtime code (its byte length is in the last 2 bytes). */
+export function splitMetadata(hex: string): { code: string; meta: string } {
+  const h = hex.replace(/^0x/, "").toLowerCase();
+  if (h.length < 4) return { code: h, meta: "" };
+  const n = parseInt(h.slice(-4), 16) * 2 + 4;
+  if (!Number.isFinite(n) || n > h.length) return { code: h, meta: "" };
+  return { code: h.slice(0, -n), meta: h.slice(-n) };
+}
+
+/** "same": identical (immutables masked); "metadata": identical executable code, only the metadata hash differs
+ *  (for example a source comment such as the SPDX header changed); "differs": anything else. */
+export function codeMatch(live: Hex | undefined, a: Artifact): "same" | "metadata" | "differs" {
+  if (!live || live === "0x") return "differs";
+  if (sameCode(live, a)) return "same";
+  const l = splitMetadata(maskImmutables(live, a.immutableReferences));
+  const b = splitMetadata(maskImmutables(a.object, a.immutableReferences));
+  return l.meta && b.meta && l.code === b.code ? "metadata" : "differs";
 }
 
 const abi = parseAbi([
@@ -174,7 +197,13 @@ export async function checkDeploy(i: CheckInput): Promise<Line[]> {
       add(null, `code ${k}`, `deployed from an earlier version of the source (${i.record.legacyNote ?? "see the record"})`);
       continue;
     }
-    add(sameCode(live, i.artifacts[k]), `code ${k}`, `${c[k]} vs out/${file}${!live || live === "0x" ? " (no code)" : ""}`);
+    const m = codeMatch(live, i.artifacts[k]);
+    if (m === "metadata" && i.record.sourceTag) {
+      // the executable code is the local build's; only the metadata hash differs, from the tagged source it was built from
+      add(true, `code ${k}`, `${c[k]} vs out/${file}: executable code identical; metadata from ${i.record.sourceTag} (${i.record.sourceNote ?? "see the record"})`);
+      continue;
+    }
+    add(m === "same", `code ${k}`, `${c[k]} vs out/${file}${!live || live === "0x" ? " (no code)" : m === "metadata" ? " (only the metadata differs; the record names no source tag)" : ""}`);
   }
   const impl = await r.slot(c.perpEngine, IMPL_SLOT);
   const implAddr = impl ? (`0x${impl.slice(-40)}` as Address) : undefined;
