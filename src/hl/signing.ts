@@ -115,3 +115,35 @@ export function approveBuilderFeeTypedData(builder: Address, maxFeeRate: string,
     action: { type: "approveBuilderFee", hyperliquidChain: isMainnet ? "Mainnet" : "Testnet", signatureChainId, maxFeeRate, builder, nonce },
   };
 }
+
+/**
+ * User-signed sendAsset: moves collateral between the user's own perp dexes (Hyperliquid exchange
+ * endpoint "Send Asset"; types from the official Python SDK SEND_ASSET_SIGN_TYPES). Used to put the
+ * isolated margin of a Tier-1 order into the flagship's dex and to take it back.
+ */
+export function sendAssetTypedData(p: { destination: Address; sourceDex: string; destinationDex: string; token: string; amount: string; nonce: number }, isMainnet: boolean) {
+  const signatureChainId = "0x66eee";
+  const hyperliquidChain = isMainnet ? "Mainnet" : "Testnet";
+  return {
+    domain: { name: "HyperliquidSignTransaction", version: "1", chainId: Number(signatureChainId), verifyingContract: "0x0000000000000000000000000000000000000000" as Address },
+    types: {
+      "HyperliquidTransaction:SendAsset": [
+        { name: "hyperliquidChain", type: "string" },
+        { name: "destination", type: "string" },
+        { name: "sourceDex", type: "string" },
+        { name: "destinationDex", type: "string" },
+        { name: "token", type: "string" },
+        { name: "amount", type: "string" },
+        { name: "fromSubAccount", type: "string" },
+        { name: "nonce", type: "uint64" },
+      ],
+    },
+    primaryType: "HyperliquidTransaction:SendAsset" as const,
+    message: { hyperliquidChain, destination: p.destination.toLowerCase(), sourceDex: p.sourceDex, destinationDex: p.destinationDex, token: p.token, amount: p.amount, fromSubAccount: "", nonce: p.nonce },
+    action: { type: "sendAsset", hyperliquidChain, signatureChainId, destination: p.destination.toLowerCase(), sourceDex: p.sourceDex, destinationDex: p.destinationDex, token: p.token, amount: p.amount, fromSubAccount: "", nonce: p.nonce },
+  };
+}
+
+/** a 65-byte signature as Hyperliquid's {r, s, v} */
+export const splitSig = (sig: Hex) => ({ r: `0x${sig.slice(2, 66)}`, s: `0x${sig.slice(66, 130)}`, v: parseInt(sig.slice(130, 132), 16) });
+

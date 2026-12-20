@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -22,7 +22,11 @@ interface IPoolForEngine {
 /// @notice UUPS-upgradeable; the owner is a TimelockController with a 48-hour delay (B§7).
 ///         Leverage ≤ 2x, opening fee 0.08%, keeper liquidations with a 1% bounty of remaining
 ///         margin, skew-based funding, pool net exposure ≤ 2% of NAV per club and ≤ 25% per sport.
-///         New opens pause for a club in HOLD; closes and liquidations are never paused.
+///         New opens pause for a club in HOLD. Owner-approved change (SPEC_NOTES N-091): while
+///         ClubOracle marks a club locked (scheduled kickoff until its result is applied and the
+///         price has converged) the engine accepts no new positions on it, and a close requested
+///         then is queued and settles after the lock at the post-result price. Liquidations are
+///         never paused. Admin parameters have floors and ceilings (N-094).
 contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgradeable, ReentrancyGuardUpgradeable {
     using SafeERC20 for IERC20;
 
@@ -34,6 +38,9 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     uint256 public constant MAX_SPORT_EXPOSURE_BPS = 2_500; // 25% of pool NAV
     uint256 internal constant VALUE_SCALE = 1e20; // size(1e18) * px(1e8) / 1e20 = USDC(1e6)
     uint256 internal constant FUNDING_SCALE = 1e38; // size(1e18) * index(1e18 * 1e8 * s) / 1e38 = USDC
+    uint256 public constant MIN_MAINTENANCE_BPS = 200; // 2% of notional
+    uint256 public constant MAX_MAINTENANCE_BPS = 2_500; // 25% of notional
+    uint256 public constant MAX_FUNDING_PER_DAY_1E18 = 1e16; // 1% per day at full skew
 
     IERC20 public usdc;
     IClubOracle public oracle;
@@ -76,6 +83,7 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     event Opened(uint256 indexed posId, address indexed owner, bytes32 indexed clubId, bool long, uint256 collateral, uint256 size, uint256 notional, uint256 fee);
     event Closed(uint256 indexed posId, int256 equity, uint256 paid);
     event Liquidated(uint256 indexed posId, address indexed keeper, uint256 remaining, uint256 bounty);
+    event CloseQueued(uint256 indexed posId, address indexed owner, bytes32 indexed clubId);
 
     error Leverage();
     error Held();
@@ -86,6 +94,10 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     error NotOwner();
     error NotLiquidatable();
     error Unknown();
+    error Locked();
+    error Queued();
+    error NotQueued();
+    error BadParam();
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {
@@ -95,11 +107,9 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     function initialize(address _usdc, address _oracle, address _feeRecipient, address _owner, uint256 _maintenanceBps, uint256 _maxFundingPerDay1e18) external initializer {
         __Ownable_init(_owner);
         __ReentrancyGuard_init();
+        if (_usdc == address(0)) revert BadParam();
         usdc = IERC20(_usdc);
-        oracle = IClubOracle(_oracle);
-        feeRecipient = _feeRecipient;
-        maintenanceBps = _maintenanceBps;
-        maxFundingPerDay1e18 = _maxFundingPerDay1e18;
+        _setParams(_oracle, _feeRecipient, _maintenanceBps, _maxFundingPerDay1e18);
         nextPosId = 1;
     }
 
@@ -120,6 +130,15 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     }
 
     function setParams(address _oracle, address _feeRecipient, uint256 _maintenanceBps, uint256 _maxFundingPerDay1e18) external onlyOwner {
+        _setParams(_oracle, _feeRecipient, _maintenanceBps, _maxFundingPerDay1e18);
+    }
+
+    /// @dev floors and ceilings (N-094): no zero oracle or fee recipient, maintenance 2%..25% of
+    ///      notional, funding at most 1% per day at full skew
+    function _setParams(address _oracle, address _feeRecipient, uint256 _maintenanceBps, uint256 _maxFundingPerDay1e18) internal {
+        if (_oracle == address(0) || _feeRecipient == address(0)) revert BadParam();
+        if (_maintenanceBps < MIN_MAINTENANCE_BPS || _maintenanceBps > MAX_MAINTENANCE_BPS) revert BadParam();
+        if (_maxFundingPerDay1e18 > MAX_FUNDING_PER_DAY_1E18) revert BadParam();
         oracle = IClubOracle(_oracle);
         feeRecipient = _feeRecipient;
         maintenanceBps = _maintenanceBps;
@@ -132,9 +151,11 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
 
     /// @notice opening fee: 0.08% of notional, cut by the trader's staking tier
     function openingFee(address trader, uint256 collateral, uint256 leverage1e2) public view returns (uint256 fee) {
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         fee = collateral * leverage1e2 * OPEN_FEE_BPS / (100 * BPS);
         if (address(staking) != address(0)) {
             uint256 d = staking.feeDiscountBps(trader);
+            // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
             fee = fee * (BPS - (d > BPS ? BPS : d)) / BPS;
         }
     }
@@ -148,14 +169,18 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         if (leverage1e2 == 0 || leverage1e2 > MAX_LEVERAGE_1E2) revert Leverage();
         Market storage m = markets[clubId];
         if (!m.listed) revert NotListed();
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,, bool held) = oracle.priceOf(clubId);
         if (held) revert Held();
         if (px == 0) revert NoPrice();
+        if (oracle.locked(clubId)) revert Locked();
         _accrue(clubId, m, px);
 
         uint256 fee = openingFee(msg.sender, collateral, leverage1e2);
         uint256 margin = collateral - fee;
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         uint256 notional = margin * leverage1e2 / 100;
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         uint256 size = notional * VALUE_SCALE / px;
         require(size > 0, "size");
 
@@ -193,12 +218,37 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     }
 
     /// @inheritdoc IPerpEngine
-    /// @dev never paused: no HOLD, window or listing checks.
+    /// @dev never refused: no HOLD, window or listing checks. While the club is locked (N-091) the
+    ///      close is queued instead and settles after the lock at the post-result price; a queued
+    ///      close cannot be withdrawn.
     function close(uint256 posId) external nonReentrant {
         Position memory p = positions[posId];
         if (p.owner == address(0)) revert Unknown();
         if (p.owner != msg.sender) revert NotOwner();
+        if (closeQueued[posId]) revert Queued();
+        if (oracle.locked(p.clubId)) {
+            closeQueued[posId] = true;
+            pending.push(posId);
+            pendingIdx[posId] = pending.length;
+            emit CloseQueued(posId, p.owner, p.clubId);
+            return;
+        }
+        _close(posId, p);
+    }
+
+    /// @inheritdoc IPerpEngine
+    /// @dev callable by anyone once the club's lock is over; pays the position's owner
+    function settle(uint256 posId) external nonReentrant {
+        if (!closeQueued[posId]) revert NotQueued();
+        Position memory p = positions[posId];
+        if (oracle.locked(p.clubId)) revert Locked();
+        _unqueue(posId);
+        _close(posId, p);
+    }
+
+    function _close(uint256 posId, Position memory p) internal {
         Market storage m = markets[p.clubId];
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(p.clubId);
         _accrue(p.clubId, m, px);
         int256 equity = _equity(p, m, px);
@@ -225,10 +275,12 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         Position memory p = positions[posId];
         if (p.owner == address(0)) revert Unknown();
         Market storage m = markets[p.clubId];
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(p.clubId);
         _accrue(p.clubId, m, px);
         int256 equity = _equity(p, m, px);
         if (!_liquidatable(p, equity, px)) revert NotLiquidatable();
+        if (closeQueued[posId]) _unqueue(posId);
         _remove(posId, p, m);
 
         uint256 remaining = equity > 0 ? uint256(equity) : 0;
@@ -245,6 +297,7 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     /// @inheritdoc IPerpEngine
     function fundingIndex(bytes32 clubId) public view returns (int256) {
         Market storage m = markets[clubId];
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(clubId);
         return m.fundingIdx + _pendingFunding(m, px);
     }
@@ -252,6 +305,7 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     function equityOf(uint256 posId) public view returns (int256) {
         Position memory p = positions[posId];
         Market storage m = markets[p.clubId];
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(p.clubId);
         Market memory mm = m;
         mm.fundingIdx = m.fundingIdx + _pendingFunding(m, px);
@@ -261,12 +315,14 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     function isLiquidatable(uint256 posId) external view returns (bool) {
         Position memory p = positions[posId];
         if (p.owner == address(0)) return false;
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(p.clubId);
         return _liquidatable(p, equityOf(posId), px);
     }
 
     /// @notice Pool's net exposure to a club in USDC (positive: traders net long, pool net short).
     function netExposure(bytes32 clubId) external view returns (int256) {
+        // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
         (uint256 px,,) = oracle.priceOf(clubId);
         return _netValue(markets[clubId], px);
     }
@@ -280,6 +336,7 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     function traderClaim() external view returns (int256 claim) {
         for (uint256 i; i < active.length; ++i) {
             Market storage m = markets[active[i]];
+            // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
             (uint256 px,,) = oracle.priceOf(active[i]);
             int256 idx = m.fundingIdx + _pendingFunding(m, px);
             int256 pnl = int256(m.longSize * px / VALUE_SCALE) - int256(m.longCost) + int256(m.shortCost) - int256(m.shortSize * px / VALUE_SCALE);
@@ -293,10 +350,17 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         return active;
     }
 
+    /// @notice queued closes not yet settled (N-091)
+    function pendingCloses() external view returns (uint256[] memory) {
+        return pending;
+    }
+
     // ───────────────────────── internals ─────────────────────────
 
     function _liquidatable(Position memory p, int256 equity, uint256 px) internal view returns (bool) {
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         uint256 notionalNow = p.size * px / VALUE_SCALE;
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         return equity < int256(notionalNow * maintenanceBps / BPS);
     }
 
@@ -319,8 +383,11 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         uint256 l = m.longSize * px / VALUE_SCALE;
         uint256 s = m.shortSize * px / VALUE_SCALE;
         if (l + s == 0) return 0;
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         int256 skew1e18 = (int256(l) - int256(s)) * 1e18 / int256(l + s);
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         int256 ratePerSec1e18 = skew1e18 * int256(maxFundingPerDay1e18) / 1e18 / 1 days;
+        // slither-disable-next-line divide-before-multiply -- rounding of a few base units, reviewed (SECURITY.md, Slither triage)
         return ratePerSec1e18 * int256(px) * int256(block.timestamp - m.lastFunding);
     }
 
@@ -337,6 +404,7 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         for (uint256 i; i < active.length; ++i) {
             Market storage m = markets[active[i]];
             if (m.sport != sport) continue;
+            // slither-disable-next-line unused-return -- unneeded return value, reviewed (SECURITY.md, Slither triage)
             (uint256 px,,) = oracle.priceOf(active[i]);
             net += _netValue(m, px);
         }
@@ -375,6 +443,16 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
         activeIdx[clubId] = 0;
     }
 
+    function _unqueue(uint256 posId) internal {
+        uint256 i = pendingIdx[posId];
+        uint256 last = pending[pending.length - 1];
+        pending[i - 1] = last;
+        pendingIdx[last] = i;
+        pending.pop();
+        delete pendingIdx[posId];
+        delete closeQueued[posId];
+    }
+
     function _abs(int256 x) internal pure returns (uint256) {
         return uint256(x >= 0 ? x : -x);
     }
@@ -382,5 +460,10 @@ contract PerpEngine is IPerpEngine, Initializable, UUPSUpgradeable, OwnableUpgra
     /// @notice CLBRStaking: "staking cuts trading fees" (O). Unset = no discount (M6, N-073).
     IStakingDiscount public staking;
 
-    uint256[39] private __gap;
+    /// @notice queued closes (N-091)
+    mapping(uint256 => bool) public closeQueued;
+    uint256[] internal pending;
+    mapping(uint256 => uint256) internal pendingIdx; // 1-based
+
+    uint256[36] private __gap;
 }

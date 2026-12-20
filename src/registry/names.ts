@@ -29,3 +29,20 @@ export function looseKey(s: string): string {
   const kept = toks.filter((t) => !DROP.has(t));
   return (kept.length ? kept : toks).join(" ");
 }
+
+/** letters NFD does not split ("Bodø" ↔ "Bodo") */
+const FOLD: Record<string, string> = { ø: "o", æ: "ae", ß: "ss", ł: "l", đ: "d", ð: "d", þ: "th", ı: "i" };
+/** club-form prefixes some sources add ("FK Bodø/Glimt", "ŠK Slovan Bratislava") */
+const DROP_LOOKUP = new Set(["fk", "sk"]);
+
+/**
+ * Lookup key for the club directory: looseKey plus folded letters and club-form prefixes, so
+ * "Bodo/Glimt", "FK Bodø/Glimt" and "Bodø/Glimt" meet (N-088). Never used for ids: shadowSlug and
+ * the seeded history keep looseKey, so no fixture id changes.
+ */
+export function lookupKey(s: string): string {
+  const k = looseKey(s.toLowerCase().replace(/[øæßłđðþı]/g, (c) => FOLD[c] ?? c));
+  const toks = k.split(" ");
+  const kept = toks.filter((t) => !DROP_LOOKUP.has(t));
+  return (kept.length ? kept : toks).join(" ");
+}

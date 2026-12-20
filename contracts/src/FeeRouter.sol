@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -41,6 +41,7 @@ contract FeeRouter is ReentrancyGuard {
     /// @notice Splits the USDC held. Callable by anyone.
     function distribute() external nonReentrant returns (uint256 total) {
         total = usdc.balanceOf(address(this));
+        // slither-disable-next-line incorrect-equality -- intended zero check, reviewed (SECURITY.md, Slither triage)
         if (total == 0) return 0;
         uint256 t = total * TREASURY_BPS / BPS;
         uint256 r = total * STAKER_REBATES_BPS / BPS;

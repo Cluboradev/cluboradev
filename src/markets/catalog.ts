@@ -45,6 +45,17 @@ export const TIER1_BOARD = [
   TENNIS_FLAGSHIP_SLOT,
 ] as const;
 
+/**
+ * The Tier-1 board (N-030, N-120): the 14 named clubs plus the tennis slot filled by volume, the
+ * tennis player with the most 30-day volume; while no tennis market has volume, the highest Form
+ * Price (the highest rating: one S per sport). Never a fixed player.
+ */
+export function flagshipMarkets(markets: Market[], volume30d: (clubId: string) => number, formPrice: (clubId: string) => number | undefined): Market[] {
+  const named = markets.filter((m) => m.tier === 1);
+  const tennis = markets.filter((m) => m.sport === "ten").sort((a, b) => volume30d(b.clubId) - volume30d(a.clubId) || (formPrice(b.clubId) ?? 0) - (formPrice(a.clubId) ?? 0) || a.clubId.localeCompare(b.clubId))[0];
+  return tennis ? [...named, tennis] : named;
+}
+
 /** On-chain ids: bytes32 = keccak256(club id) and keccak256(sport). */
 export const onchainClubId = (clubId: string) => keccak256(toHex(clubId));
 export const onchainSport = (sport: string) => keccak256(toHex(sport));

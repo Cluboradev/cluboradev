@@ -23,6 +23,8 @@ export interface IndexedPosition {
 
 export const K = {
   lastBlock: "clubora:idx:ely:lastBlock",
+  /** which deployment the index was built from: "<chainId>:<engine>:<fromBlock>" */
+  deployment: "clubora:idx:ely:deployment",
   positions: "clubora:idx:ely:positions",
   volume: (onchainClub: string, day: string) => `clubora:vol:${onchainClub}:${day}`,
   volumeDay: (day: string) => `clubora:vol:day:${day}`,
@@ -30,11 +32,46 @@ export const K = {
   pnl: (season: string) => `clubora:pnl:${season}`,
 };
 
+/** deletes every index key (INDEX_PREFIXES); the next sync rebuilds from the deployment block */
+export async function clearIndex(kv: KV): Promise<number> {
+  let n = 0;
+  for (const p of INDEX_PREFIXES) for (const k of await kv.keys(p)) { await kv.del(k); n++; }
+  return n;
+}
+
 /** Season label for leaderboards: the calendar year of the event (N-055). */
 export const seasonOf = (unix: number) => String(new Date(unix * 1000).getUTCFullYear());
 
+/** the index keys built from chain events (rebuilt together; the HyperCore trade cursors too, as they share volume keys) */
+export const INDEX_PREFIXES = ["clubora:idx:ely:", "clubora:idx:hc:seen:", "clubora:pnl:", "clubora:sup:", "clubora:vol:"];
+
 export class ElysiumIndexer {
+  /** set when the last sync found the index built from another deployment and rebuilt it */
+  lastRebuild: { was: string | null; now: string } | null = null;
   constructor(private kv: KV, private client: PublicClient, private engine: Address, private fromBlock: bigint) {}
+
+  async stamp(): Promise<string> {
+    return `${await this.client.getChainId()}:${this.engine.toLowerCase()}:${this.fromBlock}`;
+  }
+
+  /**
+   * One index, one deployment (B§1: state is rebuilt from logs from the deployment block). If the
+   * stored stamp is another deployment's, or the index has data but no stamp (built before stamps),
+   * every index key is cleared and the index is rebuilt from this deployment's block.
+   */
+  async ensureDeployment(): Promise<boolean> {
+    const now = await this.stamp();
+    const was = await this.kv.get(K.deployment);
+    if (was === now) return false;
+    if (was === null && (await this.kv.get(K.lastBlock)) === null) {
+      await this.kv.set(K.deployment, now);
+      return false;
+    }
+    await clearIndex(this.kv);
+    await this.kv.set(K.deployment, now);
+    this.lastRebuild = { was, now };
+    return true;
+  }
 
   /** Applies one decoded event (pure state transition; used by tests too). */
   async apply(eventName: string, args: Record<string, unknown>, blockTime: number) {
@@ -74,6 +111,8 @@ export class ElysiumIndexer {
 
   /** Pulls new logs since the last indexed block. */
   async sync(maxRange = 5_000n): Promise<number> {
+    this.lastRebuild = null;
+    await this.ensureDeployment();
     const head = await this.client.getBlockNumber();
     let from = BigInt((await this.kv.get(K.lastBlock)) ?? String(this.fromBlock - 1n)) + 1n;
     let n = 0;

@@ -1,4 +1,5 @@
 import { and, eq, isNull } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import type { Db } from "../db/client.ts";
 import { fixtures, ratings, resultObs, results } from "../db/schema.ts";
 import type { Fixture, MatchState, Observation, ResultStatus } from "../domain/types.ts";
@@ -35,7 +36,10 @@ export class DbStore implements PipelineStore {
 
   async putResult(r: ResultRow) {
     const v = { homeScore: r.outcome.homeScore, awayScore: r.outcome.awayScore, status: r.outcome.status, quorumAt: r.quorumAt, appliedAt: r.appliedAt, note: r.note };
-    await this.db.insert(results).values({ fixtureId: r.fixtureId, ...v }).onConflictDoUpdate({ target: results.fixtureId, set: v });
+    // N-127: the apply order, given once, when the result is applied (one applier: the worker)
+    const next = sql`(select coalesce(max(${results.applySeq}), 0) + 1 from ${results})`;
+    const seq = r.appliedAt ? sql`coalesce(${results.applySeq}, ${next})` : results.applySeq;
+    await this.db.insert(results).values({ fixtureId: r.fixtureId, ...v, ...(r.appliedAt ? { applySeq: next } : {}) }).onConflictDoUpdate({ target: results.fixtureId, set: { ...v, applySeq: seq } });
   }
 
   async unappliedResults() {

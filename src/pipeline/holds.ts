@@ -54,6 +54,6 @@ export class WebhookPager implements Pager {
       console.error(`[page] ${summary}`, detail);
       return;
     }
-    await this.fetcher(this.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ summary, detail }) });
+    await this.fetcher(this.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ summary, detail }), signal: AbortSignal.timeout(10_000) });
   }
 }

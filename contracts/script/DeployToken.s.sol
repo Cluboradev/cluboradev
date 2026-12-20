@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {Script, console} from "forge-std/Script.sol";
 import {CLBRToken} from "../src/CLBRToken.sol";
@@ -11,8 +11,9 @@ import {FanLeagues} from "../src/FanLeagues.sol";
 import {PerpEngine} from "../src/PerpEngine.sol";
 
 /// @notice M6: $CLBR, CLBRStaking, BuybackBurn, FeeRouter, PromotionVotes, FanLeagues on Elysium.
-///         Wiring the engine (fee recipient = FeeRouter, staking discount) goes through the 48-hour
-///         timelock: the script prints the two calls for the multisig to schedule.
+///         Test chains only, onto an engine already owned by its timelock: the script prints the two
+///         wiring calls for the timelock. Mainnet uses DeployLaunch, which wires everything before the
+///         handover (N-130).
 contract DeployToken is Script {
     struct Cfg {
         address usdc;
@@ -20,7 +21,7 @@ contract DeployToken is Script {
         address treasury;
         uint256 supply;
         address ops;
-        address admin;
+        address admin; // the engine's owner: the TimelockController (N-111)
         address swapRouter;
         address buybackKeeper;
     }
@@ -31,7 +32,10 @@ contract DeployToken is Script {
         c.treasury = vm.envAddress("CLBR_TREASURY");
         c.supply = vm.envUint("CLBR_SUPPLY");
         c.ops = vm.envAddress("OPS_INSURANCE");
-        c.admin = vm.envAddress("PROMOTION_ADMIN");
+        // CLBRStaking (setTiers) and PromotionVotes (open) are owned by the engine's timelock, like the
+        // engine: no key outside the timelock can change the fee cuts (audit 2026-12-11 L-12, N-111)
+        c.admin = PerpEngine(c.engine).owner();
+        require(c.admin.code.length > 0, "engine owner must be the timelock");
         c.swapRouter = vm.envAddress("SWAP_ROUTER");
         c.buybackKeeper = vm.envAddress("BUYBACK_KEEPER");
     }
@@ -47,14 +51,17 @@ contract DeployToken is Script {
     function run() external {
         // Elysium testnet / mainnet, plus the test-only Orbit testnet 46630 (docs/TESTNET.md, N-084)
         require(block.chainid == 99801 || block.chainid == 99901 || block.chainid == 46630, "chains 99801/99901/46630 only");
-        if (block.chainid == 99901) require(vm.envOr("CONFIRM_MAINNET", uint256(0)) == 99901, "set CONFIRM_MAINNET=99901");
+        // mainnet: DeployLaunch deploys this suite and wires the engine in the same run (N-130)
+        require(block.chainid != 99901, "mainnet: use DeployLaunch (N-130)");
         Cfg memory c = _cfg();
         CLBRStaking.Tier[] memory tiers = _tiers();
 
         vm.startBroadcast();
         CLBRToken clbr = new CLBRToken(c.treasury, c.supply);
         CLBRStaking staking = new CLBRStaking(address(clbr), c.usdc, c.admin, tiers);
-        BuybackBurn bb = new BuybackBurn(c.usdc, address(clbr), c.swapRouter, c.buybackKeeper);
+        // test chains have no Uniswap: router and Permit2 are SWAP_ROUTER (any non-zero address; the
+        // buyback is a mainnet feature, N-131)
+        BuybackBurn bb = new BuybackBurn(c.usdc, address(clbr), c.swapRouter, c.swapRouter, c.buybackKeeper, 10_000, 200);
         FeeRouter router = new FeeRouter(c.usdc, c.ops, c.treasury, address(staking), address(bb));
         PromotionVotes votes = new PromotionVotes(address(staking), c.admin);
         FanLeagues leagues = new FanLeagues(address(staking));
@@ -62,6 +69,7 @@ contract DeployToken is Script {
 
         console.log("CLBRToken", address(clbr));
         console.log("CLBRStaking", address(staking));
+        console.log("CLBRStaking and PromotionVotes owner (timelock)", c.admin);
         console.log("BuybackBurn", address(bb));
         console.log("FeeRouter", address(router));
         console.log("PromotionVotes", address(votes));

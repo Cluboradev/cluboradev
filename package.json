@@ -15,19 +15,19 @@
     "seed": "bun src/history/cli.ts all"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "drizzle-kit": "^0.31.11",
-    "typescript": "^7.0.2"
+    "@types/bun": "1.4.5",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.0.2"
   },
   "dependencies": {
-    "@hono/trpc-server": "^0.4.2",
-    "@trpc/server": "^11",
-    "bullmq": "^6.7.13",
-    "drizzle-orm": "^0.45.4",
-    "hono": "^5.0.0",
-    "ioredis": "^6.1.1",
-    "postgres": "^4.3.0",
-    "viem": "^2.58.10",
-    "zod": "^4.6.7"
+    "@hono/trpc-server": "0.4.2",
+    "@trpc/server": "11.36.8",
+    "bullmq": "6.7.13",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.0",
+    "ioredis": "6.1.1",
+    "postgres": "4.3.0",
+    "viem": "2.58.10",
+    "zod": "4.6.7"
   }
 }

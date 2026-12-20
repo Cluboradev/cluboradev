@@ -7,6 +7,9 @@ optimizer = true
 optimizer_runs = 200
 via_ir = false
 fs_permissions = [{ access = "read", path = "./script" }]
+# explicit remappings only: auto-detected ones carry absolute paths into the bytecode metadata, so
+# a build in another folder would not reproduce the deployed metadata hash (N-098)
+auto_detect_remappings = false
 remappings = [
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
   "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
@@ -17,6 +20,16 @@ remappings = [
 runs = 128
 depth = 128
 fail_on_revert = false
+
+# CI profile: deeper invariant runs (256 x 500 = 128,000 calls per invariant)
+[profile.ci.invariant]
+runs = 256
+depth = 500
+fail_on_revert = false
+
+# CI profile: stateless fuzz tests with 10,000 runs each (N-111)
+[profile.ci.fuzz]
+runs = 10000
 
 [rpc_endpoints]
 elysium_testnet = "${ELYSIUM_TESTNET_RPC_URL}"

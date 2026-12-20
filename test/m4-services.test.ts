@@ -128,6 +128,17 @@ describe("results-ingest service", () => {
     expect(fullTime).toEqual([F]);
     expect(store.results.get(F)?.outcome).toEqual({ homeScore: 1, awayScore: 1, status: "final" });
   });
+  test("full time after an earlier non-final report (postponed, then played): the first final report still opens the window, once", async () => {
+    const store = new MemoryStore(cal);
+    const kv = new MemoryKV();
+    const pipeline = new ResultsPipeline({ store, book: new RatingBook(RULES), holds: new KVHolds(kv), pager: new MemoryPager(), sources: { fb: ["espn", "football-data.org", "thesportsdb"] } as never, scales: new ScaleSchedule(() => []) });
+    const fullTime: string[] = [];
+    const deps = { matcher: new FixtureMatcher(buildDirectory({ fdNames: ["Tottenham", "Arsenal"], shadow: new Map() }), () => cal), pipeline, kv, onFullTime: async (f: string) => void fullTime.push(f), now: () => new Date("2026-12-06T18:25:00Z") };
+    const stats: IngestStats = { reports: 0, observed: 0, unchanged: 0, unmatched: [], errors: [] };
+    const live = (source: string, hs: number): SourceReport => ({ ...rep(source, hs), status: "postponed" });
+    await ingestReports([live("espn", 0), live("espn", 1), rep("espn", 1), rep("thesportsdb", 1)], deps, stats);
+    expect(fullTime).toEqual([F]);
+  });
 });
 
 describe("regression job", () => {
@@ -176,5 +187,17 @@ describe("keys never reach logs", () => {
     expect(err).not.toContain("SECRET");
     const throwing = (async () => { throw new Error("connect failed to https://x/?apikey=SECRET"); }) as unknown as typeof fetch;
     expect(await getJson("https://api.cricapi.com/v1/matches?apikey=SECRET", throwing).catch((e) => String(e))).not.toContain("SECRET");
+  });
+});
+
+describe("source requests time out (N-082: a hanging source must not hold the queue)", () => {
+  test("getJson gives up on a request that never answers", async () => {
+    const { getJson } = await import("../src/ingest/types.ts");
+    // a fetcher that hangs until aborted, like a TLS handshake that never completes
+    const hang = ((_: string, init?: RequestInit) =>
+      new Promise((_r, reject) => init?.signal?.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "TimeoutError" }))))) as unknown as typeof fetch;
+    const t0 = Date.now();
+    await expect(getJson("https://example.invalid/x?key=secret", hang, {}, 50)).rejects.toThrow("TimeoutError");
+    expect(Date.now() - t0).toBeLessThan(2_000);
   });
 });

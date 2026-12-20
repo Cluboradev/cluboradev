@@ -15,6 +15,20 @@
       "when": 1796823788586,
       "tag": "0001_timescale",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797100000000,
+      "tag": "0002_result_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797700000000,
+      "tag": "0003_ratings_index",
+      "breakpoints": true
     }
   ]
 }

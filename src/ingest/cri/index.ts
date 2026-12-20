@@ -1,5 +1,5 @@
 import type { ResultStatus } from "../../domain/types.ts";
-import { getJson, type SourceAdapter, type SourceReport } from "../types.ts";
+import { getJson, cachedDownload, type ScheduleEntry, type ScheduleSource, type SourceAdapter, type SourceReport, espnStarted } from "../types.ts";
 import { tmpdir } from "node:os";
 
 /**
@@ -78,10 +78,9 @@ export class CricsheetAdapter implements SourceAdapter {
   }
   /** Cricsheet's "recently added" archive; read and reduced to outcomes in memory. */
   async fetchDay(date: string, fetcher: typeof fetch = fetch): Promise<SourceReport[]> {
-    const res = await fetcher("https://cricsheet.org/downloads/recently_added_7_json.zip");
-    if (!res.ok) throw new Error(`cricsheet HTTP ${res.status}`);
-    const zip = `${tmpdir()}/clubora-cricsheet.zip`;
-    await Bun.write(zip, await res.arrayBuffer());
+    const body = await cachedDownload("https://cricsheet.org/downloads/recently_added_7_json.zip", fetcher);
+    const zip = `${tmpdir()}/clubora-cricsheet-${date}.zip`;
+    await Bun.write(zip, body);
     const list = Bun.spawnSync(["unzip", "-Z1", zip]).stdout.toString().split("\n").filter((f) => f.endsWith(".json"));
     const out: SourceReport[] = [];
     for (const f of list) {
@@ -95,13 +94,53 @@ export class CricsheetAdapter implements SourceAdapter {
 }
 
 /**
+ * Ladder competition of an ESPN cricket event, from ESPN's match class: men's T20I / ODI / Test
+ * internationals and the IPL. Anything else (women's, A-team, youth, first-class, warm-up "Other
+ * match") is not on the ladder and gets no fixture (N-088).
+ */
+export function espnCricketComp(league: string | undefined, classCard: string | undefined): string | null {
+  if (/^Indian Premier League/i.test(league ?? "")) return "ipl";
+  switch (classCard) {
+    case "T20I":
+      return "intl-t20";
+    case "ODI":
+      return "intl-odi";
+    case "Test":
+      return "intl-test";
+    default:
+      return null;
+  }
+}
+
+/**
  * ESPN cricket: the cross-league scoreboard for a date (every series, so internationals need no
  * per-series id), official result in `fullStatus.longSummary` ("South Africa won by 3 wickets
  * (with 12 balls remaining)"). Verified against real IPL and international results (N-037).
  */
-export class EspnCricketAdapter implements SourceAdapter {
+export class EspnCricketAdapter implements SourceAdapter, ScheduleSource {
   readonly source = "espn";
   readonly sport = "cri" as const;
+
+  /** Every match of the day across series, any state, for the fixtures calendar (N-088). */
+  schedule(payload: unknown): ScheduleEntry[] {
+    const out: ScheduleEntry[] = [];
+    for (const lg of ((payload as any).sports?.[0]?.leagues ?? [])) {
+      for (const e of lg.events ?? []) {
+        const [a, b] = e.competitors ?? [];
+        if (!a || !b) continue;
+        const home = a.homeAway === "away" ? b : a;
+        const away = home === a ? b : a;
+        const comp = espnCricketComp(lg.name, e.class?.generalClassCard);
+        if (!comp) continue; // women's, A-team, youth, first-class, warm-up: not on the ladder
+        out.push({ sport: "cri", comp, homeName: home.displayName, awayName: away.displayName, kickoff: new Date(e.date), sourceEventId: String(e.id), started: espnStarted(e.fullStatus?.type ?? { state: e.status }) });
+      }
+    }
+    return out;
+  }
+
+  async fetchSchedule(date: string, fetcher: typeof fetch = fetch): Promise<ScheduleEntry[]> {
+    return this.schedule(await getJson(`https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&dates=${date.replaceAll("-", "")}`, fetcher));
+  }
 
   parse(payload: unknown): SourceReport[] {
     const out: SourceReport[] = [];
@@ -123,7 +162,9 @@ export class EspnCricketAdapter implements SourceAdapter {
           return parts.length ? parts.reduce((a, b) => a + b, 0) : null;
         };
         const t = (e.eventType ?? e.class?.eventType ?? "").toUpperCase();
-        const comp = /Indian Premier League/i.test(lg.name ?? "") ? "ipl" : t === "TEST" ? "intl-test" : t === "ODI" ? "intl-odi" : "intl-t20";
+        // ladder matches only (N-088); a payload without the class keeps the event-type reading
+        const comp = e.class?.generalClassCard ? espnCricketComp(lg.name, e.class.generalClassCard) : /Indian Premier League/i.test(lg.name ?? "") ? "ipl" : t === "TEST" ? "intl-test" : t === "ODI" ? "intl-odi" : "intl-t20";
+        if (!comp) continue;
         out.push({ source: this.source, sport: "cri", comp, homeName: home.displayName, awayName: away.displayName, kickoff: new Date(e.date), homeScore: status === "no_result" ? null : runs(home), awayScore: status === "no_result" ? null : runs(away), status, sourceEventId: String(e.id) });
       }
     }

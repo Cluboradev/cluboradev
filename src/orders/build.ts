@@ -2,7 +2,7 @@ import { encodeFunctionData, type Address, type Hex } from "viem";
 import { HIP3, TIER2 } from "../spec/params.ts";
 import { perpEngineAbi, erc20Abi } from "../chain/abi.ts";
 import { onchainClubId } from "../markets/catalog.ts";
-import { l1TypedData, approveBuilderFeeTypedData } from "../hl/signing.ts";
+import { l1TypedData, approveBuilderFeeTypedData, sendAssetTypedData } from "../hl/signing.ts";
 import { hcPx } from "../oracle/hypercore.ts";
 import { TIER1_BUILDER_FEE } from "../config/index.ts";
 
@@ -12,6 +12,10 @@ import { TIER1_BUILDER_FEE } from "../config/index.ts";
  */
 export interface OrderRequest {
   tier: 1 | 2;
+  /** "open" (default) or "close"; Tier 1 "withdraw": move margin from the club's dex back to the main balance */
+  action?: "open" | "close" | "withdraw";
+  /** Tier 2 close: the position id (decimal string) */
+  posId?: string;
   clubId: string;
   side: "long" | "short";
   user: Address;
@@ -20,12 +24,19 @@ export interface OrderRequest {
   leverage: number; // e.g. 2 for 2x
   /** Tier 1: limit price for an IOC order (slippage bound set by the client) */
   limitPx?: number;
+  /**
+   * Tier 1: USDC to move between the user's main perps balance and the flagship's dex (each HIP-3 dex
+   * has "independent margining"): into the dex before an open, back out after a close. Optional.
+   */
+  margin?: string;
 }
 
 export interface OrderEnv {
   isMainnet: boolean;
   builder?: Address;
   hcAssetIndex: (clubId: string) => number | undefined;
+  /** Tier 1: the flagship's dex and size decimals (deployment record) */
+  hcAsset?: (clubId: string) => { dex: string; szDecimals: number } | undefined;
   elysium: { chainId: number; engine?: Address; usdc?: Address };
   /** CLBRStaking tier cut (bps) for this user: cuts the Tier-1 builder fee as it cuts the Tier-2 opening fee (N-063) */
   feeDiscountBps?: number;
@@ -44,9 +55,33 @@ export function tier1BuilderFee(discountBps: number): number {
   return Math.floor((TIER1_BUILDER_FEE.tenthsBps * (10_000 - d)) / 10_000);
 }
 
+/** a Tier-1 size rounded down to the asset's size decimals (Hyperliquid rejects more decimals) */
+export function tier1Size(amount: string, szDecimals: number): string {
+  const [i, f = ""] = amount.split(".");
+  const t = f.slice(0, szDecimals).replace(/0+$/, "");
+  return t ? `${i}.${t}` : String(Number(i));
+}
+
 export const feePercent = (tenthsBps: number) => `${+(tenthsBps / 1000).toFixed(4)}%`;
 
 export function buildOrder(req: OrderRequest, env: OrderEnv) {
+  if (req.tier === 2 && req.action === "close") {
+    if (!env.elysium.engine) throw new OrderError("Elysium contracts not configured");
+    if (!req.posId || !/^\d+$/.test(req.posId)) throw new OrderError("posId required to close");
+    return {
+      tier: 2 as const,
+      chainId: env.elysium.chainId,
+      transactions: [{ to: env.elysium.engine, data: encodeFunctionData({ abi: perpEngineAbi, functionName: "close", args: [BigInt(req.posId)] }) as Hex, value: "0", note: "close position" }],
+    };
+  }
+  if (req.tier === 1 && req.action === "withdraw") {
+    const info = env.hcAsset?.(req.clubId);
+    if (!info) throw new OrderError("club is not listed on HIP-3");
+    if (!(Number(req.margin) > 0)) throw new OrderError("margin must be positive");
+    const n = env.now?.() ?? Date.now();
+    const td = sendAssetTypedData({ destination: req.user, sourceDex: info.dex, destinationDex: "", token: "USDC", amount: req.margin!, nonce: n }, env.isMainnet);
+    return { tier: 1 as const, steps: [{ action: td.action, nonce: n, userSigned: true, typedData: { domain: td.domain, types: td.types, primaryType: td.primaryType, message: td.message }, note: `move ${req.margin} USDC back from dex ${info.dex}` }] };
+  }
   if (!(req.leverage > 0)) throw new OrderError("leverage must be positive");
   if (req.tier === 2) {
     // B§7: ≤ 2x on Tier 2
@@ -69,24 +104,41 @@ export function buildOrder(req: OrderRequest, env: OrderEnv) {
   const a = env.hcAssetIndex(req.clubId);
   if (a == null) throw new OrderError("club is not listed on HIP-3");
   if (!(req.limitPx && req.limitPx > 0)) throw new OrderError("limitPx required for Tier 1");
+  const info = env.hcAsset?.(req.clubId);
+  const size = info ? tier1Size(req.amount, info.szDecimals) : req.amount;
+  if (!(Number(size) > 0)) throw new OrderError("size rounds to zero at this asset's size decimals");
+  if (req.margin !== undefined && !(Number(req.margin) > 0)) throw new OrderError("margin must be positive");
+  if (req.margin !== undefined && !info) throw new OrderError("the flagship's dex is not known (deployment record)");
+  const closing = req.action === "close";
   const nonce = env.now?.() ?? Date.now();
   const discountBps = Math.min(Math.max(env.feeDiscountBps ?? 0, 0), 10_000);
   const builderFee = tier1BuilderFee(discountBps);
   const leverageAction = { type: "updateLeverage", asset: a, isCross: false, leverage: Math.floor(req.leverage) };
   const orderAction = {
     type: "order",
-    orders: [{ a, b: req.side === "long", p: hcPx(req.limitPx), s: req.amount, r: false, t: { limit: { tif: "Ioc" } } }],
+    // a close is reduce-only: it can only shrink the position (side: the order's side, opposite to the position)
+    orders: [{ a, b: req.side === "long", p: hcPx(req.limitPx), s: size, r: closing, t: { limit: { tif: "Ioc" } } }],
     grouping: "na",
     builder: { b: env.builder.toLowerCase(), f: builderFee },
   };
+  const move = (from: string, to: string, n: number) => {
+    const td = sendAssetTypedData({ destination: req.user, sourceDex: from, destinationDex: to, token: "USDC", amount: req.margin!, nonce: n }, env.isMainnet);
+    return { action: td.action, nonce: n, userSigned: true, typedData: { domain: td.domain, types: td.types, primaryType: td.primaryType, message: td.message }, note: to ? `move ${req.margin} USDC margin into dex ${to}` : `move ${req.margin} USDC back from dex ${from}` };
+  };
+  const steps: object[] = [];
+  if (!closing) {
+    if (req.margin) steps.push(move("", info!.dex, nonce));
+    steps.push({ action: leverageAction, nonce: nonce + 1, typedData: l1TypedData(leverageAction, nonce + 1, env.isMainnet), note: "isolated margin, leverage ≤ 3x" });
+    steps.push({ action: orderAction, nonce: nonce + 2, typedData: l1TypedData(orderAction, nonce + 2, env.isMainnet), note: "order with builder code" });
+  } else {
+    steps.push({ action: orderAction, nonce: nonce + 2, typedData: l1TypedData(orderAction, nonce + 2, env.isMainnet), note: "reduce-only close with builder code" });
+    if (req.margin) steps.push(move(info!.dex, "", nonce + 3));
+  }
   return {
     tier: 1 as const,
-    steps: [
-      { action: leverageAction, nonce, typedData: l1TypedData(leverageAction, nonce, env.isMainnet), note: "isolated margin, leverage ≤ 3x" },
-      { action: orderAction, nonce: nonce + 1, typedData: l1TypedData(orderAction, nonce + 1, env.isMainnet), note: "order with builder code" },
-    ],
+    steps,
     // the user approves a maximum of exactly 0.05% for our builder address
-    approveBuilderFee: approveBuilderFeeTypedData(env.builder, TIER1_BUILDER_FEE.percent, nonce, env.isMainnet),
+    approveBuilderFee: approveBuilderFeeTypedData(env.builder, TIER1_BUILDER_FEE.percent, nonce - 1, env.isMainnet),
     // shown to the user before signing
     // the user's actual fee, shown before signing
     builderFee: {

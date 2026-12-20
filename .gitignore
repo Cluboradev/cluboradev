@@ -10,3 +10,5 @@ contracts/broadcast/
 contracts/lib/
 /soak/
 .wallets/
+dist/
+contracts/deployments/*.prev

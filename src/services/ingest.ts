@@ -44,7 +44,9 @@ export async function ingestReports(reports: SourceReport[], d: IngestDeps, stat
       stats.unchanged++;
       continue;
     }
-    const firstFinal = Object.keys(last).length === 0 && (isFinalStatus(o.status) || o.status.startsWith("retired"));
+    // full time: the first final report of the fixture from any source, also after live reports
+    const final = (st: string) => isFinalStatus(st) || st.startsWith("retired");
+    const firstFinal = final(o.status) && !Object.values(last).some((v) => final(v.split("|")[2] ?? ""));
     await d.kv.hset(lastKey(o.fixtureId), o.source, key);
     await d.pipeline.observe(o, now);
     stats.observed++;
@@ -54,16 +56,20 @@ export async function ingestReports(reports: SourceReport[], d: IngestDeps, stat
 
 export async function ingestSport(sport: Sport, sources: SourceAdapter[], dates: string[], d: IngestDeps): Promise<IngestStats> {
   const stats: IngestStats = { reports: 0, observed: 0, unchanged: 0, unmatched: [], errors: [] };
-  for (const s of sources) {
-    for (const date of dates) {
-      try {
-        const reports = (await s.fetchDay(date)).filter((r) => r.sport === sport);
-        await ingestReports(reports, d, stats);
-      } catch (e) {
-        // one failing source never stops the others (quorum needs only 2 of 3)
-        stats.errors.push({ source: s.source, error: (e as Error).message });
-      }
-    }
-  }
+  // every source and date is fetched at once (the slow part); reports are then fed in order
+  const fetched = await Promise.all(
+    sources.flatMap((s) =>
+      dates.map(async (date) => {
+        try {
+          return (await s.fetchDay(date)).filter((r) => r.sport === sport);
+        } catch (e) {
+          // one failing source never stops the others (quorum needs only 2 of 3)
+          stats.errors.push({ source: s.source, error: (e as Error).message });
+          return [];
+        }
+      }),
+    ),
+  );
+  for (const reports of fetched) await ingestReports(reports, d, stats);
   return stats;
 }

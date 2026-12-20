@@ -23,8 +23,12 @@ export interface PushStore {
 }
 
 export interface VenueClient {
-  /** sends prices; returns the clubs that were accepted */
-  push(updates: { clubId: string; px: number }[]): Promise<{ ok: string[]; failed: string[] }>;
+  /**
+   * sends prices; returns the clubs that were accepted. `deferred` clubs were not sent this pass
+   * (ClubOracle's 10-minute interval, N-092) and are tried again next pass, unrecorded. `posted`
+   * gives the price actually sent where the venue's own bound changed it slightly.
+   */
+  push(updates: { clubId: string; px: number }[]): Promise<{ ok: string[]; failed: string[]; deferred?: string[]; posted?: Record<string, number> }>;
   readonly dryRun: boolean;
 }
 
@@ -39,6 +43,9 @@ export interface PublisherDeps {
   /** clubs not to push (halted on HyperCore) */
   halted?: () => Promise<Set<string>>;
 }
+
+/** updates per client call; each batch is recorded when done */
+export const PUSH_BATCH = 50;
 
 export class Publisher {
   private last: Map<string, number> | null = null;
@@ -58,24 +65,41 @@ export class Publisher {
         continue;
       }
       const next = clampStep(this.last.get(c), t);
-      if (this.d.venue === "ely" && this.last.get(c) === next) continue; // on change only
+      // on change only, compared in the oracle's 1e8 units (a posted price is rounded to them)
+      const prev = this.last.get(c);
+      if (this.d.venue === "ely" && prev != null && Math.round(prev * 1e8) === Math.round(next * 1e8)) continue;
       updates.push({ clubId: c, px: next });
     }
+    // in batches, each recorded as soon as it is done: a long first pass (~280 posts) shows its
+    // progress and a crash part-way loses nothing already posted (N-090)
     const rows: PushRecord[] = [];
-    if (updates.length) {
-      const res = await this.d.client.push(updates);
+    for (let i = 0; i < updates.length; i += PUSH_BATCH) {
+      const part = updates.slice(i, i + PUSH_BATCH);
+      const res = await this.d.client.push(part);
       const ok = new Set(res.ok);
-      for (const u of updates) {
-        const sent = ok.has(u.clubId);
-        if (sent) this.last.set(u.clubId, u.px);
-        rows.push({ ts: now, venue: this.d.venue, clubId: u.clubId, px: u.px, status: sent ? (this.d.client.dryRun ? "dry-run" : "sent") : "failed" });
-      }
+      const later = new Set(res.deferred ?? []);
+      const at = new Date(Math.max(now.getTime(), Date.now()));
+      const sent = part.filter((u) => !later.has(u.clubId)).map((u) => ({ ...u, px: res.posted?.[u.clubId] ?? u.px }));
+      const batch: PushRecord[] = sent.map((u) => ({ ts: at, venue: this.d.venue, clubId: u.clubId, px: u.px, status: ok.has(u.clubId) ? (this.d.client.dryRun ? "dry-run" : "sent") : "failed" }));
+      for (const u of sent) if (ok.has(u.clubId)) this.last.set(u.clubId, u.px);
+      await this.d.store.record(batch);
+      rows.push(...batch);
     }
     // halted records are written once per state change, not every 3 s
     const fresh = skipped.filter((s) => this.last!.get(`halted:${s.clubId}`) == null);
     for (const s of fresh) this.last.set(`halted:${s.clubId}`, 1);
-    const all = [...rows, ...fresh];
-    if (all.length) await this.d.store.record(all);
-    return all;
+    if (fresh.length) await this.d.store.record(fresh);
+    return [...rows, ...fresh];
+  }
+
+  /**
+   * True when the club's published price equals its true Form Price (no clamp steps left): the
+   * match lock may then be released (N-091). Unknown (undefined) until the first pass has read
+   * the published prices, or without a true price.
+   */
+  converged(clubId: string, truth: number | undefined): boolean | undefined {
+    if (!this.last || truth == null) return undefined;
+    const p = this.last.get(clubId);
+    return p != null && Math.round(p * 1e8) === Math.round(truth * 1e8);
   }
 }

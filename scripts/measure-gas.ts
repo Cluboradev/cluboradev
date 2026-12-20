@@ -61,11 +61,11 @@ try {
   const pick = (out: string, label: string) => new RegExp(`${label.replace(/[()]/g, "\\$&")} (0x[0-9a-fA-F]{40})`).exec(out)![1] as Address;
 
   const t2 = forge("script/DeployTier2.s.sol", "DeployTier2", { ORACLE_SIGNER_A: signerA.address, ORACLE_SIGNER_B: signerB.address, TIMELOCK_PROPOSER: deployer.address, FEE_RECIPIENT: deployer.address, WINDOW_KEEPER: keeper.address, USDC_ADDRESS: "" });
-  const a = { usdc: pick(t2, "USDC"), oracle: pick(t2, "ClubOracle"), engine: pick(t2, "PerpEngine (proxy)"), pool: pick(t2, "LiquidityPool"), timelock: pick(t2, "Timelock (48h)") };
+  const a = { usdc: pick(t2, "USDC"), oracle: pick(t2, "ClubOracle"), engine: pick(t2, "PerpEngine (proxy)"), pool: pick(t2, "LiquidityPool"), timelock: pick(t2, "Timelock") };
   const afterTier2 = await pub.getBlockNumber();
   const tok = forge("script/DeployToken.s.sol", "DeployToken", {
     USDC_ADDRESS: a.usdc, ELYSIUM_ENGINE: a.engine, CLBR_TREASURY: deployer.address, CLBR_SUPPLY: "1000000000000000000000000000", OPS_INSURANCE: deployer.address,
-    PROMOTION_ADMIN: deployer.address, SWAP_ROUTER: deployer.address, BUYBACK_KEEPER: deployer.address, STAKING_TIER_MIN: "1000000000000000000000,10000000000000000000000", STAKING_TIER_DISCOUNT_BPS: "1000,2500",
+    SWAP_ROUTER: deployer.address, BUYBACK_KEEPER: deployer.address, STAKING_TIER_MIN: "1000000000000000000000,10000000000000000000000", STAKING_TIER_DISCOUNT_BPS: "1000,2500",
   });
   const afterToken = await pub.getBlockNumber();
   const calls = [...tok.matchAll(/timelock call \d[^\n]*\n\s*(0x[0-9a-f]+)/g)].map((m) => m[1] as Hex);

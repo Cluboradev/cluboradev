@@ -53,3 +53,67 @@ docs/PROGRESS.md | official | private notes using the spec's term; never publish
 
 # the exclude list must name the session rules file to keep it out of the public repo; it is never published itself
 publish-exclude.txt | * | names the session rules file and folder so they are never published; private only
+
+# "audited": only in the owner-approved disclaimer "internal review only, not independently audited" (SPEC_NOTES N-100), never a claim
+src/content/methodology.ts | audited | the honest-limits disclaimer "not independently audited"
+SECURITY.md | audited | the disclaimer "internal review only, not independently audited"
+README.md | audited | the disclaimer "internal review only, not independently audited"
+CHANGELOG.md | audited | records the disclaimer being added
+docs/SPEC_NOTES.md | audited | private notes recording the owner-approved disclaimer; never published
+docs/PROGRESS.md | audited | private notes; never published
+
+# the boss's web app handoff (apps/web, SPEC_NOTES N-116), kept as delivered: owner decision 2026-12-12.
+# Scoped to apps/web only, one line per file and word. Labels are the handoff's; none is a money claim.
+apps/web/docs/Clubora_Backend.md | * | a verbatim copy of docs/spec/Clubora_Backend.md shipped in the handoff; never published
+apps/web/docs/Clubora_Overview.md | * | a verbatim copy of docs/spec/Clubora_Overview.md shipped in the handoff; never published
+apps/web/README.md | fund | the handoff README: npm's funding notice
+apps/web/docs/BACKEND-HANDOFF.md | audited | the handoff's backend notes, verbatim; never published
+apps/web/docs/BACKEND-HANDOFF.md | fund | the handoff's backend notes, verbatim; never published
+apps/web/docs/BACKEND-HANDOFF.md | official | the handoff's backend notes, verbatim; never published
+apps/web/docs/VALIDATION.md | fund | the handoff's validation notes, verbatim
+apps/web/package-lock.json | fund | npm's "funding" field of third-party packages
+apps/web/public/fonts/silkscreen/OFL.txt | partner | the font's licence text, verbatim
+apps/web/src/components/clubora/markets.tsx | fund | the order ticket label for the perp skew rate (spec B§7), handoff label kept
+apps/web/src/components/clubora/markets.tsx | profit | the order ticket label for exit orders, handoff label kept
+apps/web/src/components/clubora/methodology.tsx | fund | the HIP-3 skew-rate multiplier (spec B§2), handoff copy kept
+apps/web/src/components/clubora/my-clubs.tsx | official | the result-alert option: a governing body's final result, handoff label kept
+apps/web/src/components/clubora/portfolio.tsx | fund | the deposit form title and the skew-rate history label, handoff labels kept
+apps/web/src/components/clubora/portfolio.tsx | profit | PnL labels and the exit-orders label, handoff labels kept
+apps/web/src/components/clubora/results.tsx | official | an awarded match: a governing body's decision, handoff copy kept
+apps/web/src/components/common/Cookie/CookieBanner.tsx | learn | the cookie banner's link to the privacy policy, handoff copy kept
+apps/web/src/components/common/Cookie/CookiePreferencesModal.tsx | performance | the cookie category name, handoff copy kept
+apps/web/src/components/common/hero/hover-chip.tsx | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/components/common/scene/scene-controls.tsx | returns | handoff code comments: what a function returns
+apps/web/src/components/loaders/field.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/hooks/animation/use-dynamic-in-view.ts | returns | handoff code comments: what a function returns
+apps/web/src/hooks/animation/use-in-view-ref.ts | returns | handoff code comments: what a function returns
+apps/web/src/hooks/animation/use-progress-trigger.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/hooks/animation/use-progress-trigger.ts | returns | handoff code comments: what a function returns
+apps/web/src/hooks/animation/use-progress-trigger.ts | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/hooks/animation/use-spring-trigger.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/hooks/animation/use-spring-trigger.ts | returns | handoff code comments: what a function returns
+apps/web/src/hooks/animation/use-spring-trigger.ts | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/hooks/use-readout.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/hooks/use-window-size.ts | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/layouts/scroll-layout.tsx | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/lib/animation/scroll-progress.ts | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/lib/animation/ticker.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/lib/animation/ticker.ts | returns | handoff code comments: what a function returns
+apps/web/src/lib/api-client.ts | returns | handoff code comments: what a function returns
+apps/web/src/lib/clubora/engine.ts | fund | the handoff simulation engine's balance error message (moving USDC), kept as delivered
+apps/web/src/lib/scene/config.ts | guaranteed | handoff code comments: what the rendering code guarantees
+apps/web/src/lib/scene/tv-flyer.ts | safe | handoff code comments: safe-area insets and safe values in rendering code
+apps/web/src/lib/scene/tv-scene.ts | guaranteed | handoff code comments: what the rendering code guarantees
+apps/web/src/lib/scene/tv-scene.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/lib/scene/tv-scene.ts | returns | handoff code comments: what a function returns
+apps/web/src/utils/math.ts | returns | handoff code comments: what a function returns
+apps/web/src/views/guide/content.ts | earn | a win earns more Elo rating points, handoff copy kept (no money sense)
+apps/web/src/views/guide/content.ts | fund | the HIP-3 skew-rate multiplier (spec B§2), handoff copy kept
+apps/web/src/views/guide/content.ts | official | an awarded match: a governing body's decision, handoff copy kept
+apps/web/src/views/guide/stride/hero-airflow.tsx | guaranteed | handoff code comments: what the rendering code guarantees
+apps/web/src/views/guide/stride/hero-airflow.tsx | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/views/guide/stride/hero-trail-gl.ts | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/views/guide/stride/hero-trail-gl.ts | returns | handoff code comments: what a function returns
+apps/web/src/views/guide/stride/hero-trail.tsx | earn | handoff code comment (rendering), no money sense
+apps/web/src/views/guide/stride/hero-trail.tsx | performance | handoff code comments: rendering performance (performance.now, frame cost)
+apps/web/src/views/guide/stride/hero-trail.tsx | returns | handoff code comments: what a function returns

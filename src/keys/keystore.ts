@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { scryptSync, pbkdf2Sync, createDecipheriv } from "node:crypto";
+import { scryptSync, pbkdf2Sync, createDecipheriv, createCipheriv, randomBytes, randomUUID } from "node:crypto";
 import { keccak256, toHex, type Hex, type LocalAccount } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
@@ -29,6 +29,29 @@ export function decryptKeystore(json: string, password: string): Hex {
   if (c.cipher !== "aes-128-ctr") throw new Error(`unsupported keystore cipher ${c.cipher}`);
   const d = createDecipheriv("aes-128-ctr", dk.subarray(0, 16), Buffer.from(c.cipherparams.iv, "hex"));
   return toHex(new Uint8Array(Buffer.concat([d.update(ct), d.final()])));
+}
+
+/**
+ * Web3 Secret Storage v3 keystore (scrypt, aes-128-ctr), the format Foundry reads. Used by the
+ * signer B service to make its own key on its own machine (N-093), so that key never exists
+ * anywhere else.
+ */
+export function encryptKeystore(privateKey: Hex, password: string, address: string, n = 131_072): string {
+  const salt = randomBytes(32);
+  const iv = randomBytes(16);
+  const r = 8;
+  const p = 1;
+  const pw = Buffer.from(password.normalize("NFKD"), "utf8");
+  const dk = scryptSync(pw, salt, 32, { N: n, r, p, maxmem: 256 * n * r + 1024 * 1024 });
+  const c = createCipheriv("aes-128-ctr", dk.subarray(0, 16), iv);
+  const ct = Buffer.concat([c.update(Buffer.from(privateKey.slice(2), "hex")), c.final()]);
+  const mac = keccak256(new Uint8Array(Buffer.concat([dk.subarray(16, 32), ct]))).slice(2);
+  return JSON.stringify({
+    version: 3,
+    id: randomUUID(),
+    address: address.toLowerCase().replace(/^0x/, ""),
+    crypto: { cipher: "aes-128-ctr", cipherparams: { iv: iv.toString("hex") }, ciphertext: ct.toString("hex"), kdf: "scrypt", kdfparams: { dklen: 32, n, r, p, salt: salt.toString("hex") }, mac },
+  });
 }
 
 /** Hidden prompt on the terminal (characters are not echoed). */

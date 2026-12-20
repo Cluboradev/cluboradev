@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {Test} from "forge-std/Test.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -48,7 +48,7 @@ abstract contract Base is Test {
         signerA = vm.addr(KEY_A);
         signerB = vm.addr(KEY_B);
         usdc = new MockUSDC();
-        oracle = new ClubOracle(signerA, signerB);
+        oracle = new ClubOracle(signerA, signerB, 10 minutes, 1 hours); // the mainnet values (N-105, N-109)
         PerpEngine impl = new PerpEngine();
         engine = PerpEngine(address(new ERC1967Proxy(address(impl), abi.encodeCall(PerpEngine.initialize, (address(usdc), address(oracle), fees, address(this), 1_000, 1e15)))));
         pool = new LiquidityPool(address(usdc), address(engine), address(oracle), keeper);
@@ -74,10 +74,36 @@ abstract contract Base is Test {
         b = abi.encodePacked(r2, s2, v2);
     }
 
-    function post(bytes32 club, uint256 px) internal {
+    /// @dev one raw post (no stepping, no waiting): for tests of the on-chain limits
+    function postRaw(bytes32 club, uint256 px) internal {
         uint64 id = ++rid[club];
         (bytes memory a, bytes memory b) = sigs(oracle.postDigest(club, px, id));
         oracle.post(club, px, id, a, b);
+    }
+
+    /// @dev moves a club's price to px the way the pusher does (N-012, N-092): steps of at most
+    ///      15%, at least 10 minutes apart (time is moved forward as needed)
+    function post(bytes32 club, uint256 px) internal {
+        (uint256 cur, uint64 at,) = oracle.priceOf(club);
+        if (cur == 0) return postRaw(club, px);
+        while (cur != px) {
+            uint256 hi = cur * 115 / 100;
+            uint256 lo = (cur * 85 + 99) / 100;
+            uint256 next = px > hi ? hi : px < lo ? lo : px;
+            if (block.timestamp < uint256(at) + 10 minutes) vm.warp(uint256(at) + 10 minutes);
+            postRaw(club, next);
+            (cur, at,) = oracle.priceOf(club);
+        }
+    }
+
+    function lockClub(bytes32 club, uint64 start, uint64 end) internal {
+        (,, uint64 n,) = oracle.lockOf(club);
+        (bytes memory a, bytes memory b) = sigs(oracle.lockDigest(club, start, end, n + 1));
+        oracle.setLock(club, start, end, n + 1, a, b);
+    }
+
+    function releaseClub(bytes32 club) internal {
+        lockClub(club, 0, 0);
     }
 
     function hold(bytes32 club, bool h) internal {

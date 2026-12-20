@@ -1,7 +1,7 @@
 import type { ResultStatus } from "../../domain/types.ts";
 import { EspnAdapter, espnUsStatus } from "../common/espn.ts";
 import { TheSportsDbAdapter, tsdbStatus } from "../common/thesportsdb.ts";
-import { getJson, type SourceAdapter, type SourceReport } from "../types.ts";
+import { getJson, cachedDownload, type SourceAdapter, type SourceReport } from "../types.ts";
 import { parseCsv } from "../../history/sports.ts";
 import { NFL_TEAMS, NBA_TEAMS } from "../../registry/us.ts";
 
@@ -45,9 +45,8 @@ export class NflverseAdapter implements SourceAdapter {
   }
 
   async fetchDay(date: string, fetcher: typeof fetch = fetch): Promise<SourceReport[]> {
-    const res = await fetcher("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", { headers: { "user-agent": "clubora-results/1.0" } });
-    if (!res.ok) throw new Error(`nflverse HTTP ${res.status}`);
-    return this.parse(parseCsv(await res.text()).filter((r) => r.gameday === date));
+    const body = await cachedDownload("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", fetcher);
+    return this.parse(parseCsv(new TextDecoder().decode(body)).filter((r) => r.gameday === date));
   }
 }
 

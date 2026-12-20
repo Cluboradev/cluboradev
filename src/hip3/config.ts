@@ -67,3 +67,76 @@ export function bookDepthUsd(levels: { bids: { px: string; sz: string }[]; asks:
     side.filter((l) => Math.abs(Number(l.px) - mid) <= mid * bandFrac).reduce((a, l) => a + Number(l.px) * Number(l.sz), 0);
   return sum(levels.bids) + sum(levels.asks);
 }
+
+/**
+ * The two Tier-1 routes of the spec (B§2, B§11 M5; O "HIP-3 flagship board"; N-123), set by HIP3_ROUTE:
+ *   sub    (a) sub-deployer on an existing exchange: the dex owner adds our address with setSubDeployers
+ *   launch (b) our own exchange via Kinetiq Launch (1,000 HYPE operator bond, a pool of at least 500K HYPE
+ *              before fund()); Kinetiq registers the first asset, later tickers and the oracle go through
+ *              the sub-deployer addresses we control
+ * Either way our wallet acts on one dex (HL_DEX) as a sub-deployer. There is no third route: deploying
+ * a dex of our own needs the HIP-3 stake ("Insufficient stake" without it).
+ */
+export type Hip3Route = "sub" | "launch";
+/** undefined = HIP-3 off (V1 launches on Elysium only; the flagship board is V2, N-129) */
+export function hip3Route(v: string | undefined): Hip3Route | undefined {
+  const r = (v ?? "").trim();
+  if (!r) return undefined;
+  if (r !== "sub" && r !== "launch") throw new Error(`HIP3_ROUTE ${r}: the spec has two routes, sub (a) and launch (b)`);
+  return r;
+}
+/** the deploy and check scripts: a route must be named (dry run by default) */
+export function needRoute(v: string | undefined): Hip3Route {
+  const r = hip3Route(v);
+  if (!r) throw new Error("HIP-3 is off (V1, N-129): HIP3_ROUTE is unset. Pass --route sub|launch to plan the V2 flagship board (dry run)");
+  return r;
+}
+export function checkDexName(d: string): string {
+  if (!/^[a-z]{2,4}$/.test(d)) throw new Error(`dex name ${d}: 2-4 lowercase letters (Hyperliquid)`);
+  return d;
+}
+
+/**
+ * The deployer actions we need on the dex, each granted by its owner with setSubDeployers (B§6):
+ * list the flagships, push the oracle every 3 s, set the OI caps and the 0.25 funding multiplier,
+ * and halt a dissolved or expelled club. Isolated margin and 3x come with registerAsset.
+ */
+export const SUB_DEPLOYER_VARIANTS = ["registerAsset", "setOracle", "setOpenInterestCaps", "setFundingMultipliers", "haltTrading"] as const;
+
+/** a dex from Hyperliquid's perpDexs: subDeployers is a list of [variant, users] */
+export interface PerpDexInfo {
+  name: string;
+  fullName?: string;
+  deployer: string;
+  oracleUpdater: string | null;
+  subDeployers?: [unknown, string[]][];
+}
+
+/** the variants of SUB_DEPLOYER_VARIANTS the dex has not granted to `user` (the dex owner has them all) */
+export function missingGrants(dex: PerpDexInfo, user: string): string[] {
+  const me = user.toLowerCase();
+  if (dex.deployer.toLowerCase() === me) return [];
+  const has = new Set((dex.subDeployers ?? []).filter(([, users]) => users.some((u) => u.toLowerCase() === me)).map(([v]) => (typeof v === "string" ? v : JSON.stringify(v))));
+  return SUB_DEPLOYER_VARIANTS.filter((v) => !has.has(v));
+}
+
+/** listings: the first 3 assets of any dex are free; the rest are bought at the deploy auction (HIP-3) */
+export function listingCost(assetsOnDex: number, ours: number, freeListings: number): { free: number; auction: number } {
+  const free = Math.max(0, Math.min(ours, freeListings - assetsOnDex));
+  return { free, auction: ours - free };
+}
+
+/** the deployment record (contracts/deployments/hl-<network>.json), written by scripts/hip3-deploy.ts */
+export interface Hip3Deployment {
+  network: "testnet" | "mainnet";
+  route?: Hip3Route;
+  apiUrl: string;
+  dexes: string[];
+  builder: string;
+  oracleUpdater: string;
+  assets: { clubId: string; dex: string; coin: string; assetId: number; szDecimals: number }[];
+}
+
+/** HIP-3 asset id: "100000 + perp_dex_index * 10000 + index_in_meta" (Hyperliquid asset ids page) */
+export const hip3AssetId = (dexIndex: number, indexInMeta: number) => 100_000 + dexIndex * 10_000 + indexInMeta;
+

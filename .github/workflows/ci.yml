@@ -26,6 +26,16 @@ jobs:
       - name: Test
         working-directory: contracts
         run: forge test
+      - name: Invariants, deep (128,000 calls each)
+        working-directory: contracts
+        env:
+          FOUNDRY_PROFILE: ci
+        run: forge test --match-path test/Invariants.t.sol
+      - name: Fuzz, deep (10,000 runs each)
+        working-directory: contracts
+        env:
+          FOUNDRY_PROFILE: ci
+        run: forge test --match-path test/Fuzz.t.sol
 
   services:
     runs-on: ubuntu-24.04

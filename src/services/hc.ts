@@ -1,17 +1,12 @@
-import { accountFor } from "../keys/keystore.ts";
-import { loadConfig } from "../config/index.ts";
-import { connect } from "../db/client.ts";
-import { RedisKV, type KV } from "../infra/kv.ts";
-import { ApiData } from "../api/data.ts";
-import { Publisher } from "../oracle/publisher.ts";
-import { HyperCoreOracleClient, HaltGuard, HC_PUSH_INTERVAL_MS } from "../oracle/hypercore.ts";
-import { HyperliquidClient, Hip3Deployer } from "../hl/client.ts";
+import type { KV } from "../infra/kv.ts";
+import { HaltGuard } from "../oracle/hypercore.ts";
+import type { HyperliquidClient } from "../hl/client.ts";
 import { K, seasonOf } from "../indexer/elysium.ts";
 import { onchainClubId } from "../markets/catalog.ts";
 
 /**
- * hc process (B§1): oracle-pusher-hc every 3 s for the Tier-1 dex, halt-guard, and the HyperCore
- * half of the indexer (public trades of our assets → 30-day volume and supporter leaderboards).
+ * HyperCore helpers (B§1): halts and the HyperCore half of the indexer (public trades of our assets
+ * → 30-day volume and supporter leaderboards). The worker runs both (parts "hc pusher", "hc indexer").
  * Halts are kept in Redis (`clubora:halts`) so the pusher and the halt command agree.
  */
 export const HALTS = "clubora:halts";
@@ -47,25 +42,9 @@ export async function indexHyperCoreTrades(kv: KV, client: HyperliquidClient, de
 }
 
 if (import.meta.main) {
-  const cfg = loadConfig();
-  const { db } = connect(cfg.DATABASE_URL);
-  const kv = RedisKV.connect(cfg.REDIS_URL);
-  const data = new ApiData(db, {} as never);
-  const updater = await accountFor("HL_ORACLE_UPDATER");
-  const client = new HyperliquidClient(cfg.HL_API_URL, updater);
-  const assets = assetsFromEnv();
-  const dry = cfg.DRY_RUN === "1" || !updater;
-  const publisher = new Publisher({
-    venue: "hc",
-    client: new HyperCoreOracleClient(new Hip3Deployer(client, cfg.HL_DEX), (c) => assets.get(c), dry),
-    store: { lastPublished: (v) => data.lastPublished(v), record: (r) => data.recordPushes(r) },
-    truth: () => data.truePrices(),
-    clubs: async () => [...assets.keys()],
-    halted: () => haltedClubs(kv),
-  });
-  setInterval(() => publisher.step().catch((e) => console.error("[oracle-pusher-hc]", (e as Error).message)), HC_PUSH_INTERVAL_MS);
-  setInterval(() => indexHyperCoreTrades(kv, client, cfg.HL_DEX, assets).catch((e) => console.error("[indexer-hc]", (e as Error).message)), 10_000);
-  console.log(`clubora hc running (dry-run: ${dry}, ${assets.size} assets)`);
+  // the HIP-3 push and the HyperCore indexer run in the worker now (docs/HIP3.md), so there is one pusher
+  console.error("bun src/services/hc.ts is retired: the worker's \"hc pusher\" and \"hc indexer\" parts do this (HL_DEX in .env)");
+  process.exit(1);
 }
 
 export { HaltGuard };

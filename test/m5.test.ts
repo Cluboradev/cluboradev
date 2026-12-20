@@ -61,19 +61,31 @@ describe("HyperCore client and deploy plan", () => {
   test("no signer → nothing is sent", async () => {
     await expect(new HyperliquidClient("https://api.hyperliquid-testnet.xyz").exchange({ type: "x" })).rejects.toThrow(/no HyperCore signer/);
   });
-  test("route own: register assets (first with schema), funding multipliers, OI caps", () => {
-    const p = buildPlan({ route: "own", dex: "clb", updater: acct.address, truePx: truth });
-    expect(p.weSend).toHaveLength(14 + 2);
-    expect((p.weSend[0] as any).registerAsset.schema.oracleUpdater).toBe(acct.address.toLowerCase());
-    expect((p.weSend[1] as any).registerAsset.schema).toBeNull();
-    expect((p.weSend[14] as any).setFundingMultipliers[0][1]).toBe("0.25");
-    expect((p.weSend[15] as any).setOpenInterestCaps[0][1]).toBe(750_000);
-    expect((p as any).note).toContain("first 3 are free");
+  test("route sub (a): the dex owner signs one setSubDeployers adding us for the five actions we need", () => {
+    const p = buildPlan({ route: "sub", dex: "xyz", updater: acct.address, truePx: truth });
+    expect(p.ownerMustSign).toHaveLength(1);
+    const g = (p.ownerMustSign[0] as any).setSubDeployers;
+    expect(g.dex).toBe("xyz");
+    expect(g.subDeployers.map((x: any) => x.variant)).toEqual(["registerAsset", "setOracle", "setOpenInterestCaps", "setFundingMultipliers", "haltTrading"]);
+    expect(g.subDeployers.every((x: any) => x.user === acct.address.toLowerCase() && x.allowed === true)).toBe(true);
   });
-  test("route sub: the dex owner grants us setOracle", () => {
-    const p = buildPlan({ route: "sub", dex: "theirdex", updater: acct.address, truePx: truth });
-    expect(p.weSend).toEqual([]);
-    expect((p.ownerMustSign[0] as any).setSubDeployers.subDeployers[0]).toEqual({ variant: "setOracle", user: acct.address.toLowerCase(), allowed: true });
+  test("then we list the 15 on that dex (no schema: the dex exists), funding multipliers 0.25, OI caps $750k", () => {
+    const p = buildPlan({ route: "sub", dex: "xyz", updater: acct.address, truePx: truth, assetsOnDex: 2 });
+    const reg = p.weSend.filter((a: any) => a.registerAsset) as any[];
+    expect(reg).toHaveLength(15);
+    expect(reg.every((a) => a.registerAsset.dex === "xyz" && a.registerAsset.schema === null && a.registerAsset.assetRequest.onlyIsolated === true && a.registerAsset.assetRequest.marginTableId === 3)).toBe(true);
+    expect((p.weSend[15] as any).setFundingMultipliers.every((x: any) => x[1] === "0.25")).toBe(true);
+    expect((p.weSend[16] as any).setOpenInterestCaps.every((x: any) => x[1] === 750_000)).toBe(true);
+    expect(p.listings).toMatchObject({ free: 1, auction: 14 });
+    expect(() => buildPlan({ route: "sub", dex: "Clb1", updater: acct.address, truePx: truth })).toThrow(/2-4 lowercase/);
+  });
+  test("route launch (b): Kinetiq Launch steps (1,000 HYPE bond, 500K HYPE pool before fund()), then the same grants", () => {
+    const p = buildPlan({ route: "launch", dex: "clb", updater: acct.address, truePx: truth });
+    expect(p.steps.join(" ")).toContain("1,000 HYPE");
+    expect(p.steps.join(" ")).toContain("500,000 HYPE");
+    expect(p.steps.join(" ")).toContain("fund()");
+    expect((p.ownerMustSign[0] as any).setSubDeployers.subDeployers).toHaveLength(5);
+    expect(p.weSend.filter((a: any) => a.registerAsset)).toHaveLength(15);
   });
   test("haltTrading action shape", () => {
     expect(hip3Actions.haltTrading("clb", "ARS", true)).toEqual({ type: "perpDeploy", haltTrading: { coin: "clb:ARS", isHalted: true } });

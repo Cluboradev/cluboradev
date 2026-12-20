@@ -16,14 +16,14 @@ import { upsertEnv } from "./wallets-env.ts";
 
 const ROOT = join(import.meta.dir, "..");
 
-type Run = { transactions: { transactionType: string; contractName?: string; contractAddress?: string }[]; receipts: { blockNumber: string }[] };
+export type Run = { transactions: { transactionType: string; contractName?: string; contractAddress?: string }[]; receipts: { blockNumber: string }[] };
 
-export function readRun(contractsDir: string, script: string, chainId: number): Run | undefined {
-  const p = join(contractsDir, "broadcast", script, String(chainId), "run-latest.json");
+export function readRun(contractsDir: string, script: string, chainId: number, broadcastDir = join(contractsDir, "broadcast")): Run | undefined {
+  const p = join(broadcastDir, script, String(chainId), "run-latest.json");
   return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as Run) : undefined;
 }
 
-const created = (run: Run | undefined, name: string) => run?.transactions.find((t) => t.transactionType === "CREATE" && t.contractName === name)?.contractAddress;
+export const created = (run: Run | undefined, name: string) => run?.transactions.find((t) => t.transactionType === "CREATE" && t.contractName === name)?.contractAddress;
 
 export function deployedVars(chainId: number, tier2: Run, token: Run | undefined, wallets: Record<string, string | undefined>) {
   const net = networkFor(chainId);
@@ -50,7 +50,6 @@ export function deployedVars(chainId: number, tier2: Run, token: Run | undefined
     CLBR_TREASURY: p,
     CLBR_SUPPLY: "1000000000000000000000000000",
     OPS_INSURANCE: p,
-    PROMOTION_ADMIN: p,
     SWAP_ROUTER: p, // no DEX on the test chain; buy-and-burn swaps are not exercised there
     BUYBACK_KEEPER: p,
     STAKING_TIER_MIN: "1000000000000000000000,10000000000000000000000",

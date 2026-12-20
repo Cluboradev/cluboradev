@@ -9,6 +9,9 @@ const Env = z.object({
   DATABASE_URL: z.string().default("postgres://localhost:5432/clubora"),
   REDIS_URL: z.string().default("redis://127.0.0.1:6379"),
   API_PORT: z.coerce.number().default(8787),
+  // 127.0.0.1 only by default: in production the Cloudflare Tunnel is the only way in, so the
+  // geo header cannot be sent around the edge (N-131, docs/HOSTING.md)
+  API_HOST: z.string().default("127.0.0.1"),
   // Elysium (Tier 2)
   ELYSIUM_RPC_URL: z.string().default(""),
   ELYSIUM_CHAIN_ID: z.coerce.number().default(99801),
@@ -19,6 +22,9 @@ const Env = z.object({
   // HyperCore (Tier 1)
   HL_API_URL: z.string().default("https://api.hyperliquid-testnet.xyz"),
   HL_DEX: z.string().default(""),
+  // Tier 1 route (B§2): sub = (a) sub-deployer on an existing exchange, launch = (b) Kinetiq Launch.
+  // Unset = HIP-3 off: V1 is the Elysium launch, the flagship board comes in V2 (N-129)
+  HIP3_ROUTE: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.enum(["sub", "launch"]).optional()),
   HL_BUILDER_ADDRESS: z.string().default(""),
   // services
   DRY_RUN: z.enum(["0", "1"]).default("1"),
@@ -36,6 +42,9 @@ if (TIER1_BUILDER_FEE.tenthsBps > HL_PERPS_BUILDER_FEE_CAP_TENTHS_BPS) throw new
 if (`${TIER1_BUILDER_FEE.tenthsBps / 1000}%` !== TIER1_BUILDER_FEE.percent || TIER1_BUILDER_FEE.tenthsBps !== TIER1_BUILDER_FEE.bps * 10) throw new Error("builder fee units disagree");
 
 export type Config = z.infer<typeof Env> & { geoBlocked: string[] };
+
+/** HIP-3 Tier 1 runs only with HIP3_ROUTE set (V2); unset, the worker, API and app run Elysium only (V1, N-129) */
+export const hip3On = (c: Pick<Config, "HIP3_ROUTE">): boolean => c.HIP3_ROUTE !== undefined;
 
 /**
  * B§8 / O "Honest limits": a configurable jurisdiction list, enforced at the frontend. The

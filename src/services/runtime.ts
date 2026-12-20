@@ -11,7 +11,8 @@ import { RULES } from "../elo/rules/index.ts";
  */
 export async function restoreBook(db: Db): Promise<RatingBook> {
   const book = new RatingBook(RULES);
-  const latest = await db.execute(sql`select distinct on (club_id) club_id, rating from ratings order by club_id, ts desc`);
+  const latest = await db.execute(sql`select distinct on (club_id) club_id, rating from ratings r
+    order by club_id, ts desc, (select apply_seq from results x where x.fixture_id = r.result_id) desc nulls last`);
   for (const r of latest as unknown as { club_id: string; rating: string }[]) book.set(r.club_id, Number(r.rating));
   const counts = await db.execute(sql`
     select club_id, count(distinct result_id)::int as n from ratings
@@ -21,7 +22,7 @@ export async function restoreBook(db: Db): Promise<RatingBook> {
     const like = `${fixtureId}#c%`;
     const rows = await db.execute(sql`
       with s as (
-        select club_id, ts, rating, result_id, lag(rating) over (partition by club_id order by ts) as prev
+        select club_id, ts, rating, result_id, lag(rating) over (partition by club_id order by ts, (select apply_seq from results x where x.fixture_id = ratings.result_id) nulls first) as prev
         from ratings where club_id in (select club_id from ratings where result_id = ${fixtureId})
       ), f as (select club_id, min(ts) as ts from s where result_id = ${fixtureId} group by club_id)
       select s.club_id,

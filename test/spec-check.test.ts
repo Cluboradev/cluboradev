@@ -160,9 +160,12 @@ describe("Elysium contracts carry the same values (B§7)", () => {
     expect(constant(engine, "MAX_SPORT_EXPOSURE_BPS")).toBe(TIER2.maxSportExposureBpsOfNav);
     expect(constant(engine, "BPS")).toBe(10_000);
   });
-  test("withdrawal window ≤ 15 minutes; timelock 48 hours; chains 99801/99901", () => {
+  test("withdrawal window ≤ 15 minutes; timelock 48 hours on mainnet; chains 99801/99901", () => {
     expect(constant(pool, "MAX_WINDOW")).toBe(TIER2.withdrawWindowMaxSeconds);
-    expect(deploy).toContain("new TimelockController(48 hours");
+    // mainnet: exactly 48 hours, anything else refused; test chains use the test-only setting (N-085)
+    expect(constant(deploy, "MAINNET_TIMELOCK_DELAY")).toBe(TIER2.timelockSeconds);
+    expect(deploy).toContain('require(d == MAINNET_TIMELOCK_DELAY, "mainnet timelock must be 48 hours")');
+    expect(deploy).toContain("new TimelockController(timelockDelay(), proposers");
     expect(TIER2.timelockSeconds).toBe(48 * 3600);
     expect(constant(deploy, "TESTNET")).toBe(CHAINS.elysiumTestnet);
     expect(constant(deploy, "MAINNET")).toBe(CHAINS.elysiumMainnet);

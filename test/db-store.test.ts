@@ -10,6 +10,8 @@ import { RatingBook } from "../src/elo/engine.ts";
 import { footballRule } from "../src/elo/rules/football.ts";
 import { ScaleSchedule } from "../src/price/price-map.ts";
 import { fixtures } from "../src/db/schema.ts";
+import { loadFootballHistory } from "../src/history/football.ts";
+import { backfill, seedOrder } from "../scripts/backfill-apply-seq.ts";
 
 const url = process.env.TEST_DATABASE_URL ?? "postgres://localhost:5432/clubora_test";
 let reachable = true;
@@ -24,6 +26,13 @@ describe.skipIf(!reachable)("pipeline on the B§9 tables", () => {
     const { sql, db } = connect(url);
     try {
       const n = await seedFootball(db);
+      // N-127: the seeded results are numbered in the seeding replay's order
+      const hist = { fb: loadFootballHistory().matches };
+      expect(await backfill(db, hist)).toEqual({ seeded: n.fixtures, live: 0 });
+      const first = seedOrder(hist).slice(0, 3);
+      const got = await sql<{ fixture_id: string; apply_seq: string }[]>`select fixture_id, apply_seq from results where apply_seq <= 3 order by apply_seq`;
+      expect(got.map((r) => r.fixture_id)).toEqual(first);
+      expect(await backfill(db, hist)).toEqual({ seeded: 0, live: 0 });
       expect(n.fixtures).toBeGreaterThan(19000);
       const c = (await sql<{ c: number }[]>`select count(*)::int as c from clubs where active and sport = 'fb'`)[0]!.c;
       expect(c).toBe(96);
@@ -43,6 +52,9 @@ describe.skipIf(!reachable)("pipeline on the B§9 tables", () => {
       expect((await store.getFixture(F))!.status).toBe("final");
       const k = (await sql<{ k: number }[]>`select count(*)::int as k from ratings where result_id = ${F}`)[0]!.k;
       expect(k).toBe(2);
+      // a live result gets the next number when it is applied (N-127)
+      const seq = (await sql<{ s: string }[]>`select apply_seq::text as s from results where fixture_id = ${F}`)[0]!.s;
+      expect(Number(seq)).toBe(n.fixtures + 1);
     } finally {
       await sql.end();
     }

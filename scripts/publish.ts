@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { checkedFile, isToolName, lintText, readAllow, allowed, why } from "../tools/banned-words.ts";
@@ -21,6 +21,8 @@ import { checkedFile, isToolName, lintText, readAllow, allowed, why } from "../t
 
 const ROOT = resolve(import.meta.dir, "..");
 export const AUTHOR = "Cluboradev";
+/// The public README: exported as README.md in place of the private one.
+export const PUBLIC_README = "README.public.md";
 const sh = (cmd: string[], cwd = ROOT, env?: Record<string, string>) => {
   const r = Bun.spawnSync(cmd, { cwd, stdout: "pipe", stderr: "pipe", env: env ? { ...process.env, ...env } : undefined });
   if (r.exitCode !== 0) throw new Error(`${cmd.slice(0, 3).join(" ")} failed: ${r.stderr.toString().split("\n")[0]}`);
@@ -96,12 +98,15 @@ export function prepare(fromWorktree = false, root = ROOT, ref = "HEAD"): Prepar
   }
   for (const f of walk(dir)) if (excluded(f, rules)) rmSync(join(dir, f), { force: true });
   for (const r of rules) if (r.endsWith("/")) rmSync(join(dir, r), { recursive: true, force: true });
+  // the public repo has its own README: README.public.md in the private tree is exported as README.md (the private
+  // README.md stays private)
+  if (existsSync(join(dir, PUBLIC_README))) renameSync(join(dir, PUBLIC_README), join(dir, "README.md"));
   const submodules = sh(["git", "ls-tree", "-r", ref], root)
     .split("\n")
     .filter((l) => l.split(/\s+/)[1] === "commit")
     .map((l) => ({ sha: l.split(/\s+/)[2]!, path: l.split("\t")[1]! }));
   const files = walk(dir).sort();
-  const kept = tracked.filter((f) => excluded(f, rules)).sort();
+  const kept = tracked.filter((f) => excluded(f, rules) || (f === "README.md" && tracked.includes(PUBLIC_README))).sort();
   const problems: string[] = [];
   const allow = readAllow(root);
   for (const f of files) {
@@ -116,8 +121,10 @@ export function prepare(fromWorktree = false, root = ROOT, ref = "HEAD"): Prepar
 }
 
 /// Commits an export on the public repo's own history (a fresh clone of `url`; no private history, ever) and pushes
-/// its main branch, never forced. Returns the public commit, and whether anything was pushed.
-export function pushExport(p: Prepared, o: { url: string; message: string; name: string; email: string; env?: Record<string, string> }): { pushed: boolean; commit: string } {
+/// its main branch, never forced. With `tag` (the release tag at the private HEAD), the public commit gets the same
+/// annotated tag, pushed too; a tag already on the public repo is never moved. Returns the public commit, whether
+/// anything was pushed, and the tag pushed if any.
+export function pushExport(p: Prepared, o: { url: string; message: string; name: string; email: string; env?: Record<string, string>; tag?: string }): { pushed: boolean; commit: string; tagged?: string } {
   const env = { GIT_AUTHOR_NAME: o.name, GIT_AUTHOR_EMAIL: o.email, GIT_COMMITTER_NAME: o.name, GIT_COMMITTER_EMAIL: o.email, GIT_TERMINAL_PROMPT: "0", ...o.env };
   const work = mkdtempSync(join(tmpdir(), "clubora-public-"));
   try {
@@ -126,10 +133,21 @@ export function pushExport(p: Prepared, o: { url: string; message: string; name:
     cpSync(p.dir, work, { recursive: true });
     sh(["git", "add", "-A"], work);
     for (const s of p.submodules) sh(["git", "update-index", "--add", "--cacheinfo", `160000,${s.sha},${s.path}`], work);
-    if (!sh(["git", "status", "--porcelain"], work).trim()) return { pushed: false, commit: sh(["git", "rev-parse", "HEAD"], work).trim() || "(empty)" };
-    sh(["git", "commit", "--quiet", "-m", o.message], work, env);
-    sh(["git", "push", "--quiet", "origin", "HEAD:main"], work, env); // never forced
-    return { pushed: true, commit: sh(["git", "rev-parse", "HEAD"], work).trim() };
+    let pushed = false;
+    if (sh(["git", "status", "--porcelain"], work).trim()) {
+      sh(["git", "commit", "--quiet", "-m", o.message], work, env);
+      sh(["git", "push", "--quiet", "origin", "HEAD:main"], work, env); // never forced
+      pushed = true;
+    }
+    const commit = sh(["git", "rev-parse", "HEAD"], work).trim() || "(empty)";
+    if (o.tag && commit !== "(empty)") {
+      if (!/^v\d+\.\d+\.\d+[\w.-]*$/.test(o.tag)) throw new Error(`not a release tag: ${o.tag}`);
+      if (sh(["git", "ls-remote", "--tags", "origin", `refs/tags/${o.tag}`], work, env).trim()) return { pushed, commit };
+      sh(["git", "tag", "-a", o.tag, "-m", `${o.tag} (public export)`], work, env);
+      sh(["git", "push", "--quiet", "origin", `refs/tags/${o.tag}`], work, env); // a new tag only, never forced
+      return { pushed, commit, tagged: o.tag };
+    }
+    return { pushed, commit };
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
@@ -143,8 +161,12 @@ function push(p: Prepared): void {
   const email = sh(["git", "config", "user.email"]).trim();
   if (name !== AUTHOR) throw new Error(`the commit author must be ${AUTHOR} (git config user.name is "${name}")`);
   const when = new Date().toISOString().slice(0, 16).replace("T", " ");
-  const r = pushExport(p, { url, message: `Publish ${when} UTC`, name, email });
+  // the latest release tag in the private history (e.g. v0.1.0-testnet) goes on the public commit too, unless the
+  // public repo has it already (it is never moved)
+  const tag = Bun.spawnSync(["git", "describe", "--tags", "--abbrev=0", "--match", "v*", "HEAD"], { cwd: ROOT }).stdout.toString().trim() || undefined;
+  const r = pushExport(p, { url, message: `Publish ${when} UTC`, name, email, tag });
   console.log(r.pushed ? `pushed to ${url} (main)` : "nothing changed since the last publish: nothing pushed");
+  if (r.tagged) console.log(`tagged the public commit ${r.commit.slice(0, 7)} as ${r.tagged}`);
 }
 
 if (import.meta.main) {

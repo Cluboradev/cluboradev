@@ -69,6 +69,11 @@ describe.skipIf(!reachable)("api (B§10) and restart on the B§9 tables", () => 
     expect(r.body.clubs[0].formPrice).toBeCloseTo(164.872, 2);
     expect(r.body.notAffiliated).toBe(NOT_AFFILIATED);
     expect((await get("/v1/clubs")).body.clubs).toHaveLength(3);
+    // N-086: the sport's name works too; an unknown sport is refused
+    expect((await get("/v1/clubs?sport=football")).body.clubs.map((c: any) => c.ticker)).toEqual(["ARS", "CHE"]);
+    expect((await get("/v1/clubs?sport=Football")).status).toBe(200);
+    expect((await get("/v1/clubs?sport=golf")).status).toBe(400);
+    expect((await get("/v1/methodology/tennis")).status).toBe(200);
   });
 
   test("GET /v1/clubs/:id: Form Price, rating, next fixture, tier", async () => {
@@ -76,6 +81,16 @@ describe.skipIf(!reachable)("api (B§10) and restart on the B§9 tables", () => 
     expect(r.body).toMatchObject({ id: "fb:arsenal", tier: 1, rating: 1600 });
     expect(r.body.nextFixture.id).toBe(F);
     expect((await get("/v1/clubs/fb:nope")).status).toBe(404);
+  });
+
+  test("a market club with no rating rows yet is at the starting rating: price 100, and the pusher's truth has it (N-110)", async () => {
+    const r = await get("/v1/clubs/nba:lakers");
+    expect(r.body).toMatchObject({ id: "nba:lakers", rating: 1500, formPrice: 100, updatedAt: null });
+    expect((await get("/v1/clubs?sport=nba")).body.clubs[0]).toMatchObject({ id: "nba:lakers", rating: 1500, formPrice: 100 });
+    const truth = await new ApiData(db, SOURCES).truePrices();
+    expect([...truth.keys()].sort()).toEqual(["fb:arsenal", "fb:chelsea", "nba:lakers"]);
+    expect(truth.get("nba:lakers")).toBe(100);
+    expect(truth.get("fb:arsenal")).toBeCloseTo(164.872, 2);
   });
 
   test("results pipeline on the tables, then GET /v1/results/:fixtureId shows each source and the quorum", async () => {
@@ -132,6 +147,14 @@ describe.skipIf(!reachable)("api (B§10) and restart on the B§9 tables", () => 
     expect((await app.request("/v1/clubs", { method: "DELETE" })).status).toBe(404);
   });
 
+  test("GET /health gives the build commit (N-099); BUILD_SHA wins over git", async () => {
+    const { buildInfo } = await import("../src/infra/build.ts");
+    expect(buildInfo({ BUILD_SHA: "abc1234" })).toEqual({ sha: "abc1234", dirty: false });
+    expect(buildInfo({}).sha).toMatch(/^([0-9a-f]{40}|unknown)$/);
+    const a = createApp({ data: {} as never, kv: new MemoryKV(), scales: new ScaleSchedule(() => []), geoBlocked: [], orderEnv: { isMainnet: false, hcAssetIndex: () => undefined, elysium: { chainId: 99801 } }, build: { sha: "d08e828", dirty: false } }).app;
+    expect(await (await a.request("/health")).json()).toEqual({ ok: true, sha: "d08e828", dirty: false });
+  });
+
   test("B§8 app data over tRPC: club page with supporter leaderboard, geo list", async () => {
     const r = await app.request(`/trpc/app.clubPage?input=${encodeURIComponent(JSON.stringify({ id: "fb:arsenal", season: "2027" }))}`);
     const b = ((await r.json()) as any).result.data;
@@ -150,3 +173,31 @@ describe.skipIf(!reachable)("api (B§10) and restart on the B§9 tables", () => 
   });
 });
 
+
+describe("geo-block at the API (N-119)", () => {
+  const { createApp: make } = require("../src/api/app.ts");
+  const mk = (geoHeader?: string) =>
+    make({ data: {} as never, kv: new MemoryKV(), scales: new ScaleSchedule(() => []), geoBlocked: ["US", "GB", "IN"], geoHeader, orderEnv: { isMainnet: false, hcAssetIndex: () => undefined, elysium: { chainId: 99801 } } }).app;
+  const order = (app: { request: (u: string, i: RequestInit) => Promise<Response> }, country?: string) =>
+    app.request("/v1/orders", { method: "POST", headers: { "content-type": "application/json", ...(country ? { "cf-ipcountry": country } : {}) }, body: JSON.stringify({ tier: 2, clubId: "fb:arsenal", side: "long", user: "0x" + "11".repeat(20), amount: "1000000", leverage: 2 }) });
+  test("a blocked country from the trusted edge header gets 451 on POST /v1/orders and orders.build", async () => {
+    const app = mk("cf-ipcountry");
+    for (const c of ["US", "gb", "IN"]) expect((await order(app, c)).status).toBe(451);
+    const t = await app.request("/trpc/orders.build", { method: "POST", headers: { "content-type": "application/json", "cf-ipcountry": "US" }, body: "{}" });
+    expect(t.status).toBe(451);
+    expect((await order(app, "FR")).status).not.toBe(451);
+    const geo = await (await app.request("/trpc/app.geo", { headers: { "cf-ipcountry": "US" } })).json();
+    expect(geo.result.data).toMatchObject({ enforcedAt: "api", country: "US", allowed: false });
+  });
+  test("with the edge header configured, an order without it did not come through the edge: refused (N-130)", async () => {
+    const app = mk("cf-ipcountry");
+    expect((await order(app)).status).toBe(451);
+    const geo = await (await app.request("/trpc/app.geo")).json();
+    expect(geo.result.data).toMatchObject({ enforcedAt: "api", country: null, allowed: false });
+    expect((await order(app, "DE")).status).not.toBe(451);
+  });
+  test("without an edge header configured, the header is not trusted", async () => {
+    const app = mk(undefined);
+    expect((await order(app, "US")).status).not.toBe(451);
+  });
+});

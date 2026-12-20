@@ -53,6 +53,21 @@ export class HyperliquidClient {
   l2Book(coin: string) {
     return this.info<{ levels: [{ px: string; sz: string }[], { px: string; sz: string }[]] }>({ type: "l2Book", coin });
   }
+  metaAndAssetCtxs(dex: string) {
+    return this.info<[{ universe: { name: string; szDecimals: number; maxLeverage: number }[] }, { oraclePx: string; markPx: string; openInterest: string; dayNtlVlm: string }[]]>({ type: "metaAndAssetCtxs", dex });
+  }
+  clearinghouseState(user: string, dex = "") {
+    return this.info<{ marginSummary: { accountValue: string }; withdrawable: string; assetPositions: { position: { coin: string; szi: string; entryPx: string; positionValue: string; unrealizedPnl: string; marginUsed: string; liquidationPx: string | null; leverage: { type: string; value: number } } }[] }>({ type: "clearinghouseState", user, dex });
+  }
+  maxBuilderFee(user: string, builder: string) {
+    return this.info<number>({ type: "maxBuilderFee", user, builder });
+  }
+  spotMeta() {
+    return this.info<{ tokens: { name: string; index: number; tokenId: string }[] }>({ type: "spotMeta" });
+  }
+  userFills(user: string) {
+    return this.info<{ coin: string; px: string; sz: string; side: string; time: number; dir: string; closedPnl: string; fee: string; builderFee?: string; hash: string; oid: number }[]>({ type: "userFills", user });
+  }
   recentTrades(coin: string) {
     return this.info<{ coin: string; px: string; sz: string; time: number; users?: [string, string]; side: string }[]>({ type: "recentTrades", coin });
   }

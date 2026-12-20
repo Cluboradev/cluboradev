@@ -4,7 +4,9 @@ import type { SourceReport } from "./types.ts";
 /**
  * Maps a source report onto a fixture of the fixtures calendar (B§1 "fixtures calendar").
  * Both team names are resolved through the club directory; if only one side resolves, the
- * report still matches when that club has exactly one fixture in the window (N-019).
+ * report still matches when that club has exactly one fixture in the window (N-019). The same
+ * holds when both resolve but the pair is not in the calendar: an opponent outside the markets can
+ * carry two shadow ids in the history (e.g. "PSV" and "PSV Eindhoven"), N-088.
  */
 export interface ClubDirectory {
   resolve(sport: string, name: string): string | undefined; // → club id
@@ -27,10 +29,12 @@ export class FixtureMatcher {
     const h = this.dir.resolve(r.sport, r.homeName);
     const a = this.dir.resolve(r.sport, r.awayName);
     const near = this.calendar().filter((f) => f.sport === r.sport && Math.abs(f.startTs.getTime() - r.kickoff.getTime()) <= MATCH_WINDOW_MS);
-    if (h && a) return near.find((f) => f.home === h && f.away === a);
-    const one = h ?? a;
-    if (!one) return undefined;
-    const cands = near.filter((f) => (h ? f.home === h : f.away === a));
+    if (h && a) {
+      const exact = near.find((f) => f.home === h && f.away === a);
+      if (exact) return exact;
+    }
+    if (!h && !a) return undefined;
+    const cands = near.filter((f) => (h && f.home === h) || (a && f.away === a));
     return cands.length === 1 ? cands[0] : undefined;
   }
 

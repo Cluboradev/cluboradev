@@ -21,6 +21,15 @@ for (const m of ddl.matchAll(/create table (\w+) \((.*)\);/g)) {
   }));
 }
 
+/**
+ * Additive columns the owner approved on top of the spec DDL, each with its note. Only these may be
+ * added, only after the spec's columns, and never a new table.
+ */
+const ADDITIVE: Record<string, SpecCol[]> = {
+  results: [{ name: "apply_seq", type: "bigint", pk: false }], // N-127 (owner, 2026-12-12): apply order, for exact replays
+};
+const withAdditive = (t: string) => [...specTables.get(t)!, ...(ADDITIVE[t] ?? [])];
+
 const url = process.env.TEST_DATABASE_URL ?? "postgres://localhost:5432/clubora_test";
 let reachable = true;
 try {
@@ -37,13 +46,13 @@ describe("B§9 schema", () => {
     expect([...specTables.keys()].sort()).toEqual(["clubs", "fixtures", "promotions", "pushes", "ratings", "result_obs", "results"]);
   });
 
-  test.skipIf(!HAVE_SPEC)("Drizzle schema matches the spec DDL column for column", () => {
+  test.skipIf(!HAVE_SPEC)("Drizzle schema matches the spec DDL column for column, plus only the approved additive columns", () => {
     expect(Object.keys(ALL_TABLES).sort()).toEqual([...specTables.keys()].sort());
     for (const [name, table] of Object.entries(ALL_TABLES)) {
       const cfg = getTableConfig(table);
       expect(cfg.name).toBe(name);
       const cols = cfg.columns.map((c) => ({ name: c.name, type: c.getSQLType(), pk: c.primary }));
-      expect(cols).toEqual(specTables.get(name)!);
+      expect(cols).toEqual(withAdditive(name));
     }
   });
 
@@ -57,9 +66,9 @@ describe("B§9 schema", () => {
       select table_name, column_name, data_type from information_schema.columns
       where table_schema = 'public' order by table_name, ordinal_position`;
     await s.end();
-    for (const [t, cols] of specTables) {
+    for (const t of specTables.keys()) {
       const got = rows.filter((r) => r.table_name === t).map((r) => ({ name: r.column_name, type: r.data_type }));
-      expect(got).toEqual(cols.map((c) => ({ name: c.name, type: c.type })));
+      expect(got).toEqual(withAdditive(t).map((c) => ({ name: c.name, type: c.type })));
     }
   });
 });

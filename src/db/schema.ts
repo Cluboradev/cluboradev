@@ -1,4 +1,4 @@
-import { pgTable, text, integer, boolean, timestamp, numeric } from "drizzle-orm/pg-core";
+import { pgTable, text, integer, boolean, timestamp, numeric, bigint, index } from "drizzle-orm/pg-core";
 
 /**
  * B§9 tables, exactly as specified. Tables without a primary key in the spec have none here.
@@ -46,6 +46,9 @@ export const results = pgTable("results", {
   quorumAt: timestamp("quorum_at", { withTimezone: true }),
   appliedAt: timestamp("applied_at", { withTimezone: true }),
   note: text("note"),
+  // N-127 (owner, 2026-12-12): additive column, the order results were applied in, so replays of
+  // results with the same applied_at are exact (B§12 recompute). Set when a result is applied.
+  applySeq: bigint("apply_seq", { mode: "number" }),
 });
 
 // create table ratings (club_id text, ts timestamptz, rating numeric, form_price numeric, result_id text);
@@ -55,7 +58,7 @@ export const ratings = pgTable("ratings", {
   rating: numeric("rating"),
   formPrice: numeric("form_price"),
   resultId: text("result_id"),
-});
+}, (t) => [index("ratings_club_ts_idx").on(t.clubId, t.ts.desc())]);
 
 // create table pushes (ts timestamptz, venue text, club_id text, px numeric, status text);
 export const pushes = pgTable("pushes", {

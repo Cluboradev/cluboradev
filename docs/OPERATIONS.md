@@ -6,9 +6,27 @@
 |---|---|---|
 | api | `bun run api` | Hono REST (B§10) + tRPC (`/trpc`, B§8 data) |
 | worker | `bun run worker` | results-ingest-{fb,nfl,nba,ten,cri}, quorum, confirm-window, match-state, regression, oracle-pusher-ely, window keeper, indexer (Elysium), liquidator keeper |
-| hc | `bun src/services/hc.ts` (M5) | oracle-pusher-hc every 3 s, halt-guard, indexer (HyperCore) |
+| hc (in the worker; V2 only, off in V1, N-129) | `bun run worker` with `HIP3_ROUTE` and `HL_DEX` set (docs/HIP3.md) | parts "hc pusher" (setOracle every 3 s) and "hc indexer"; halt-guard is `scripts/hc-halt.ts` |
 
 All services default to `DRY_RUN=1`, which signs but never sends. Set `DRY_RUN=0` only when going live.
+
+## Clubs with a market: never set inactive by hand
+
+ClubOracle and PerpEngine have no delisting (the spec has no delisting rule). The worker prices,
+locks and opens result windows only for clubs marked active in the database, so a club set inactive
+while its market still holds positions would get no new prices, no match lock and no LP result
+window. Leave every club with an on-chain market active; a delisting would need an owner decision
+and a spec rule first.
+
+## Local setup (Mac)
+
+- Postgres 17 (Homebrew service) on localhost:5432; database `clubora`:
+  `createdb clubora && bun run db:migrate && bun run seed -- --write` (all five sports: clubs,
+  fixtures, results, ratings). Timescale is optional; the migration skips hypertables without it.
+- Redis on 127.0.0.1:6379: `~/.local/bin/redis-server`, started at login by the LaunchAgent
+  `~/Library/LaunchAgents/local.redis.plist` (`launchctl print gui/$(id -u)/local.redis` shows it).
+- After a reboot, if Postgres does not start, check its log for a stale `postmaster.pid` (a lock left
+  by the previous boot) and move that file aside only after confirming no postgres process runs.
 
 ## Env (the operator fills `.env`; never paste keys in chat)
 

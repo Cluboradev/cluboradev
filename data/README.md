@@ -1,7 +1,7 @@
 # Seeding data (B§4 "Seeding")
 
-Final results only. No odds, no play-by-play, no ball-by-ball data. Each source's terms need the
-legal review the spec requires before launch (B§12).
+Final results only. No odds, no play-by-play, no ball-by-ball data. Every source is used within its
+terms (owner, N-131; B§12).
 
 | Path | Source | Content |
 |---|---|---|

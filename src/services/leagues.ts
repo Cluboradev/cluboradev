@@ -8,7 +8,7 @@ import { K } from "../indexer/elysium.ts";
  */
 export const fanLeaguesAbi = parseAbi([
   "function leagueCount() view returns (uint256)",
-  "function leagues(uint256) view returns (address creator, string name, bytes32 season, bytes32 inviteHash, uint32 members)",
+  "function leagues(uint256) view returns (address creator, string name, bytes32 season, address inviteSigner, uint32 members)",
   "event Joined(uint256 indexed id, address indexed member)",
   "event Left(uint256 indexed id, address indexed member)",
 ]);

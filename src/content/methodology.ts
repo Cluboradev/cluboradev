@@ -13,10 +13,28 @@ export interface Methodology {
   scale: number;
   scheduledScaleChanges: { scale: number; effectiveAt: string; announcedAt: string }[];
   clamp: string;
+  /** what the Tier 2 contracts enforce themselves (owner-approved, SPEC_NOTES N-091, N-092) */
+  onChain: string[];
   results: string[];
   statusRules: string[];
+  honestLimits: string[];
   notAffiliated: string;
 }
+
+/** The spec's honest limits (B§12, Overview) plus those of this build (SPEC_NOTES N-091 to N-100). */
+export const HONEST_LIMITS: string[] = [
+  "Internal review only, not independently audited. The contracts and services have had an internal review, not an audit by an independent firm.",
+  "The oracle is trusted, not trustless. Every price post, HOLD and match lock needs two signatures from keys kept on separate machines. Public result logs and ratings anyone can recompute make it transparent, not cryptographically proven. If both keys were taken, the contract still limits each club to one post per 10 minutes, each at most 15% from the last.",
+  "Match locks follow the published kick-off times. A match moved at short notice, or a result not applied within 6 days of the lock starting, can leave a gap: the lock lapses and opens resume at the last posted price.",
+  "Tier 1 (the HIP-3 order book) stays open during a match, with the price frozen until full time, as the spec says. Only Tier 2 stops new positions during the match lock.",
+  "Pool risk. Liquidity providers are the counterparty on Tier 2. A season where favourites keep winning can cost the pool. Exposure caps bound this but do not remove it.",
+  "Results data is public fact. Every source is read within its terms, final scores only.",
+  "$CLBR gives access (fee cuts, promotion votes, fan leagues). A share of trading fees is returned to stakers as a USDC rebate. Not an investment, no promised return.",
+  "On the test chain the timelock delay is 0 seconds so changes can be tried quickly. On mainnet it is 48 hours, enforced by the deploy script.",
+  "Regulation. Sports-linked derivatives are treated like gambling in many places. The frontend geo-blocks the US, the UK, India and other listed jurisdictions; HyperCore itself is permissionless.",
+  "Ratings, not money. A Form Price tracks results, not a club's revenue or share price.",
+  "Integrity. Anyone who can affect a result could trade it. Open-interest caps per club and results-only pricing reduce this but cannot remove it.",
+];
 
 const NAMES: Record<Sport, string> = { fb: "Football", nfl: "American football (NFL)", nba: "Basketball (NBA)", ten: "Tennis", cri: "Cricket" };
 
@@ -81,12 +99,18 @@ export function methodology(sport: Sport, scheduled: ScaleChange[] = []): Method
       .filter((c) => c.sport === sport)
       .map((c) => ({ scale: c.scale, effectiveAt: c.effectiveAt.toISOString(), announcedAt: c.announcedAt.toISOString() })),
     clamp: `Each published update moves at most ${PRICE.perUpdateClamp * 100}% from the last published price; larger moves are applied over several pushes and always reach the computed value. S changes only at season boundaries with ${PRICE.scaleChangeNoticeDays} days' notice.`,
+    onChain: [
+      "ClubOracle refuses a post more than 15% from the club's last on-chain price, and a second post for the same club within 10 minutes on mainnet (a shorter interval, 30 seconds by default, on test chains).",
+      "From scheduled kick-off until the result is applied and the posted price has reached the computed value, the club is locked on Tier 2: no new positions; a close asked for in that time is queued and settles after the lock at the post-result price. Liquidations keep working. A lock lasts at most 6 days.",
+      "Liquidity withdrawals follow the result-window rule: a request inside the window of at most 15 minutes settles right after the result posts.",
+    ],
     results: [
       `At least ${RESULTS.minSourcesPerSport} independent public sources; final scores only.`,
       `A result is accepted when final score and status match in ${RESULTS.quorumAgree} of ${RESULTS.quorumOf} sources; a disagreement holds the club's market.`,
       `Accepted results apply ${RESULTS.confirmWindowMs / 60000} minutes after quorum. Later official changes apply as a normal update with an audit note.`,
     ],
     statusRules: t.status,
+    honestLimits: HONEST_LIMITS,
     notAffiliated: NOT_AFFILIATED,
   };
 }

@@ -1,6 +1,6 @@
 import type { Sport } from "../../spec/params.ts";
 import type { ResultStatus } from "../../domain/types.ts";
-import { getJson, type SourceAdapter, type SourceReport } from "../types.ts";
+import { getJson, type ScheduleEntry, type ScheduleSource, type SourceAdapter, type SourceReport, espnStarted } from "../types.ts";
 
 /**
  * ESPN public scoreboard JSON (broadcaster score page, B§3 "major broadcaster score pages").
@@ -16,7 +16,8 @@ export interface EspnCompetitor {
 interface EspnEvent {
   id: string;
   date: string;
-  competitions: { status: { type: { name: string; completed?: boolean }; period?: number }; competitors: EspnCompetitor[] }[];
+  season?: { type?: number };
+  competitions: { status: { type: { name: string; completed?: boolean; state?: string }; period?: number }; competitors: EspnCompetitor[] }[];
 }
 
 export type EspnStatusMap = (name: string, home: EspnCompetitor, away: EspnCompetitor, period?: number) => ResultStatus | null;
@@ -55,7 +56,7 @@ export function espnStatus(name: string, home: EspnCompetitor, away: EspnCompeti
   }
 }
 
-export class EspnAdapter implements SourceAdapter {
+export class EspnAdapter implements SourceAdapter, ScheduleSource {
   readonly source = "espn";
   constructor(
     readonly sport: Sport,
@@ -88,6 +89,30 @@ export class EspnAdapter implements SourceAdapter {
         sourceEventId: e.id,
       });
     }
+    return out;
+  }
+
+  /**
+   * Every event of the scoreboard, any status, for the fixtures calendar (N-088). NFL and NBA take
+   * "post" for the postseason (ESPN season type 3) and "reg" otherwise, as in the seeded history.
+   */
+  schedule(payload: unknown, comp: string): ScheduleEntry[] {
+    const out: ScheduleEntry[] = [];
+    for (const e of ((payload as { events?: EspnEvent[] }).events ?? []) as EspnEvent[]) {
+      const c = e.competitions?.[0];
+      const home = c?.competitors.find((x) => x.homeAway === "home");
+      const away = c?.competitors.find((x) => x.homeAway === "away");
+      if (!home || !away) continue;
+      const us = this.sport === "nfl" || this.sport === "nba";
+      out.push({ sport: this.sport, comp: us ? (e.season?.type === 3 ? "post" : "reg") : comp, homeName: home.team.displayName, awayName: away.team.displayName, kickoff: new Date(e.date), sourceEventId: e.id, started: espnStarted(c?.status?.type) });
+    }
+    return out;
+  }
+
+  async fetchSchedule(date: string, fetcher: typeof fetch = fetch): Promise<ScheduleEntry[]> {
+    const ymd = date.replaceAll("-", "");
+    const out: ScheduleEntry[] = [];
+    for (const [comp, path] of Object.entries(this.leagues)) out.push(...this.schedule(await getJson(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${ymd}`, fetcher), comp));
     return out;
   }
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {Base} from "./Base.t.sol";
 import {ClubOracle} from "../src/ClubOracle.sol";
@@ -9,14 +9,15 @@ import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/U
 
 contract OracleTest is Base {
     function test_post_requires_both_signers() public {
-        bytes32 d = oracle.postDigest(ARS, 120e8, 2);
+        vm.warp(block.timestamp + 10 minutes); // the 10-minute post interval (N-092)
+        bytes32 d = oracle.postDigest(ARS, 115e8, 2);
         (bytes memory a,) = sigs(d);
         vm.expectRevert(ClubOracle.BadSignature.selector);
-        oracle.post(ARS, 120e8, 2, a, a);
+        oracle.post(ARS, 115e8, 2, a, a);
         (bytes memory a2, bytes memory b2) = sigs(d);
-        oracle.post(ARS, 120e8, 2, a2, b2);
+        oracle.post(ARS, 115e8, 2, a2, b2);
         (uint256 px, uint64 at, bool held) = oracle.priceOf(ARS);
-        assertEq(px, 120e8);
+        assertEq(px, 115e8);
         assertEq(at, block.timestamp);
         assertFalse(held);
     }
@@ -28,6 +29,7 @@ contract OracleTest is Base {
     }
 
     function test_signature_bound_to_price_and_club() public {
+        vm.warp(block.timestamp + 10 minutes);
         (bytes memory a, bytes memory b) = sigs(oracle.postDigest(ARS, 90e8, 5));
         vm.expectRevert(ClubOracle.BadSignature.selector);
         oracle.post(LIV, 90e8, 5, a, b);
@@ -119,6 +121,7 @@ contract EngineTest is Base {
     }
 
     function test_close_profit_paid_by_pool() public {
+        vm.warp(block.timestamp + 10 minutes); // so the post needs no wait (no funding accrues)
         uint256 id = openAs(alice, ARS, true, 1_000e6, 200);
         post(ARS, 110e8); // +10% → +10% of notional (1,996.8) = +199.68
         uint256 before = usdc.balanceOf(alice);
@@ -135,9 +138,10 @@ contract EngineTest is Base {
         uint256 poolBefore = usdc.balanceOf(address(pool));
         vm.prank(kpr);
         engine.liquidate(id);
-        assertApproxEqAbs(usdc.balanceOf(kpr), 0.9984e6, 1);
-        assertApproxEqAbs(usdc.balanceOf(alice), 99.84e6 - 0.9984e6, 1);
-        assertApproxEqAbs(usdc.balanceOf(address(pool)) - poolBefore, 898.56e6, 1);
+        // 100 → 55 takes four posts 10 minutes apart (N-092); longs pay ~0.03 USDC of funding meanwhile
+        assertApproxEqAbs(usdc.balanceOf(kpr), 0.9984e6, 1e3);
+        assertApproxEqAbs(usdc.balanceOf(alice), 99.84e6 - 0.9984e6, 0.05e6);
+        assertApproxEqAbs(usdc.balanceOf(address(pool)) - poolBefore, 898.56e6, 0.05e6);
     }
 
     function test_liquidation_callable_during_hold_and_by_anyone() public {

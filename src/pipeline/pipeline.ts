@@ -32,13 +32,30 @@ export function isPriceSeries(series: string): boolean {
 export class ResultsPipeline {
   constructor(private d: PipelineDeps) {}
 
+  /**
+   * Evaluations run one at a time (the worker runs jobs side by side): the confirm tick and an
+   * ingest can never apply the same result twice, and the rating book changes in order.
+   */
+  private queue: Promise<unknown> = Promise.resolve();
+  private serial<T>(fn: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(fn, fn);
+    this.queue = run.catch(() => undefined);
+    return run;
+  }
+
   async observe(o: Observation, now = o.seenAt): Promise<string> {
-    await this.d.store.addObservation(o);
-    return this.evaluate(o.fixtureId, now);
+    return this.serial(async () => {
+      await this.d.store.addObservation(o);
+      return this.evaluateNow(o.fixtureId, now);
+    });
   }
 
   /** Re-evaluates one fixture; returns the action taken (for logs/tests). */
   async evaluate(fixtureId: string, now: Date): Promise<string> {
+    return this.serial(() => this.evaluateNow(fixtureId, now));
+  }
+
+  private async evaluateNow(fixtureId: string, now: Date): Promise<string> {
     const fx = parseFixtureId(fixtureId);
     const clubs = [clubId(fx.sport, fx.home), clubId(fx.sport, fx.away)];
     const q = evaluateQuorum(await this.d.store.observations(fixtureId), this.d.sources[fx.sport]);

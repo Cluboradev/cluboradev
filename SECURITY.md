@@ -1,5 +1,9 @@
 # Security
 
+**Internal review only, not independently audited.** The contracts and services have had an
+internal review (findings and fixes in docs/SPEC_NOTES.md N-091 to N-101), not an audit by an
+independent firm. Treat them as such until one is published.
+
 ## Reporting a problem
 
 Please report security problems privately to **clubora55@gmail.com**, or through a private GitHub
@@ -8,22 +12,126 @@ to every report.
 
 ## Scope
 
-- Contracts in `contracts/src`: ClubOracle, PerpEngine (upgradeable through a 48-hour timelock),
+- Contracts in `contracts/src`: ClubOracle, PerpEngine (upgradeable through a timelock),
   LiquidityPool, CLBRToken, CLBRStaking, FeeRouter, BuybackBurn, PromotionVotes, FanLeagues.
-- The services in `src/`: results ingestion and quorum, rating and price pushes, keepers, API.
+- The services in `src/`: results ingestion and quorum, rating and price pushes, match locks,
+  keepers, the signer B service, API.
 
-## Roles
+## Roles and limits
 
-- Two oracle signers sign every price post and HOLD; one key alone cannot set a price.
-- The PerpEngine owner is a 48-hour TimelockController; only the timelock proposer can schedule
-  a change.
-- The window keeper opens the liquidity pool's result window (at most 15 minutes).
-- Liquidation is open to anyone; the keeper service is one such caller.
+- **Oracle signers.** Every price post, HOLD and match lock needs two signatures. Signer A is a
+  keystore in the worker. Signer B is its own service on a separate machine with its own keystore,
+  reached over an SSH tunnel with an authenticated request. It checks each request against the
+  chain before signing. Each key is held on one machine only.
+- **On-chain limits** apply whoever signs. ClubOracle refuses a post more than 15% from the club's
+  last price, or within its post interval of the last post for that club. So on mainnet even both
+  keys together move a club at most 15% per 10 minutes.
+- **Match lock.** From scheduled kick-off until the result is applied and the price has converged,
+  PerpEngine opens no new positions on the club. Closes asked for in that time are queued and
+  settle at the post-result price. Liquidations keep working. A lock lasts at most 6 days. Locks
+  fail closed: each is set to the 6-day cap and released by the worker once the price has
+  converged, never by time, so an outage of the worker or signer B keeps the club locked rather
+  than reopening it at the old price (N-111).
+- **Timelock.** The PerpEngine owner is a TimelockController; only the timelock proposer can
+  schedule a change. The delay is **48 hours on mainnet**, enforced by the deploy script. On the
+  test chain (46630) it is **0 seconds**, so changes can be tried quickly.
+- **Post interval.** ClubOracle's minimum time between posts for one club is set at deployment:
+  **exactly 10 minutes on mainnet**, enforced by the deploy script, and **30 seconds on the test
+  chains** (46630, 99801), so test runs finish in minutes. The test chain has no
+  multisig wallet contracts, so its proposer is a keystore; on mainnet it will be a multisig.
+- **Lock gap.** ClubOracle's least time between the end of one match lock and the start of the
+  next for a club is also set at deployment: **exactly 1 hour on mainnet**, enforced by the deploy
+  script and checked by check-deploy, and **60 seconds on the test chains**, so a test run never
+  waits for it (N-109). The gap keeps the two signers from holding a market locked forever.
+- **Parameter bounds.** `setParams` refuses a maintenance margin outside 2%-25%, or a perp rate
+  between longs and shorts above 1% per day.
+- **Window keeper.** It opens the liquidity pool's result window (at most 15 minutes each). A
+  window stays open while the lock that began before its end holds (N-111). A queued LP withdrawal
+  waits for every window open when it was made, on clubs where the pool holds exposure, so it
+  settles at the fully priced NAV (N-113); the club's next match does not reopen a closed window.
+  The pool tracks at most **128 windows** at once (open, or closed and not yet pruned). Each
+  `openWindow` prunes up to 8 closed ones, anyone can call `prune(n)`, and a 129th window is
+  refused until some close (`TooManyWindows`; the keeper then sends `prune`). So a withdrawal never
+  scans more than 128 windows, however long the pool sits idle: about 0.19M gas after 3,000 idle
+  windows and under 2M in the worst case (128 windows held open), against a 32M per-transaction
+  cap (N-114, `test/WindowBounds.t.sol`). If signer B is down for days, locks are not released and
+  windows stay open: at about 28 a day the list fills in about 4.6 days, after which new windows
+  are refused (and a withdrawal request does not wait for them) until locks are released; part of
+  the outage cost below.
+- **Deposit floor (N-115).** LiquidityPool refuses deposits once a share is worth less than 1e-12
+  USDC units (a millionth of the first deposit's price): the pool's cash is then almost all owed to
+  traders, so a deposit would only back their claims and take over the pool's shares, and share
+  counts would grow until a withdrawal overflowed. Share maths is full precision (`Math.mulDiv`).
+  Found by the deep invariant run on CI (`test/SharePrice.t.sol` replays it).
+- **Signer B lock rules (N-114).** Signer B signs a new or moved lock only for the full 6 days
+  (end = start + 6 days, start at most 2 minutes in the past). It keeps the start of a lock in
+  effect and never signs an earlier end. It still signs a release, since releasing after the
+  result and the converged price is the worker's job (oracle trust, below). The rule holds when it
+  signs: lock signatures carry no expiry, so a compromised worker could hold a signed lock (with a
+  higher nonce) and send it later, when ClubOracle moves its start up to the block time. That adds
+  nothing to what a release signature already allows; it stays under oracle trust (I-5).
+- **$CLBR owners.** CLBRStaking (fee tiers, at most 8) and PromotionVotes (opening a vote) are
+  owned by the TimelockController, like PerpEngine: every change waits the timelock delay (48 hours
+  on mainnet). The deploy record lists every role holder; check-deploy compares them with the chain.
+- **Order building** (POST /v1/orders, orders.build) is limited to 20 requests a minute per client:
+  an IPv4 address, or an IPv6 /64 (one home or server usually holds a whole /64; N-114).
+- **API errors** carry no stack trace and no internal message: an internal error answers
+  `internal error` (the server log keeps the detail), whatever NODE_ENV is set to (N-114).
+- **Buy-and-burn keeper.** It can only trigger a swap of USDC for $CLBR through the router fixed at
+  deployment, to the contract itself: at most 10% of the balance, once an hour, with a minimum
+  output. Everything bought is burned.
+- **Liquidation and settling** queued closes are open to anyone; the keeper service is one caller.
+
+## $CLBR
+
+$CLBR gives access: fee cuts, promotion votes and fan leagues. A share of trading fees is returned
+to stakers as a USDC rebate (5% of net fees). Not an investment, no promised return. Stake is locked
+for 7 days after each stake. Vesting is by OpenZeppelin `VestingWallet`, with no admin (N-131).
 
 ## Keys
 
 Every signing key is an encrypted keystore, unlocked at a hidden prompt when a service starts. No
-key, password or `.env` file is ever committed; the publish step refuses any secret pattern.
+key, password, secret file or `.env` file is ever committed; the publish step refuses any secret
+pattern.
+
+## Known and accepted
+
+- **L-4.** The LP result window starts when full time is detected (one ingest poll after full
+  time), not at full time itself. Kept: the owner kept the spec's result-window rule, and exposure
+  caps bound what one match can move the pool.
+- **L-10.** The window keeper can open windows back to back, each at most 15 minutes. Kept: a
+  cooldown would let an LP leave between two closely spaced results, which is what the window
+  prevents. The keeper key is a separate wallet.
+- **Outage cost (N-111).** If the worker is down after kick-off, the club stays locked until it is
+  back (at most 6 days): no new positions on it and its LP withdrawals queue. Closes queue and
+  liquidations keep working. This is the price of failing closed.
+- **Oracle trust.** The oracle is trusted, not trustless. The limits above bound the damage from
+  stolen keys but do not remove it.
+
+## Static analysis (Slither triage, N-113)
+
+CI runs Slither on every push and fails on any Medium or High finding. Every detector is on. Each
+finding reviewed and judged not a defect is marked at its exact statement with
+`// slither-disable-next-line <detector> -- <reason>`, so a new finding of the same type anywhere
+else still fails the build (checked with a probe contract). The marked statements (28):
+
+| Contract, function | Detector | Why it is not a defect |
+|---|---|---|
+| PerpEngine `openingFee` (2), `open` (2), `_liquidatable` (2), `_pendingFunding` (3) | divide-before-multiply | rounding of at most a few base units (micro-USDC, or a 1e18-scaled rate); covered by the fuzz tests (unchanged price round trip, long/short symmetry, fee bound) |
+| FeeRouter `distribute` (`total == 0`), LiquidityPool `deposit` (`shares == 0`) | incorrect-equality | intended zero checks, not a balance an attacker can steer to equality |
+| BuybackBurn `buyAndBurn` (the swap) | reentrancy-balance | the amount bought is the balance difference around the Permit2 approvals and the Universal Router swap (N-131); the router and Permit2 are fixed at deployment, the function is keeper-only and `nonReentrant` |
+| PerpEngine `open`, `_close`, `liquidate`, `fundingIndex`, `equityOf`, `isLiquidatable`, `netExposure`, `traderClaim`, `_sportNet` (`priceOf`) | unused-return | the price's update time is not needed: prices change only on results, and the match lock covers the time a price is stale |
+| ClubOracle `_check` (2), FanLeagues `join` (`tryRecover`) | unused-return | the third value (the error argument) is not needed; the error code is checked |
+| CLBRStaking `_checkpoint` (`history.push`) | unused-return | the returned previous and new values are not needed |
+| LiquidityPool `windowClosed` (`lockOf`) | unused-return | only the lock's start is needed |
+
+test/slither-triage.test.ts keeps this list and the marks in the contracts in step.
+
+## Build
+
+`GET /health` on the API gives the commit it runs. The contracts build with solc 0.8.28 and
+explicit remappings, so the bytecode does not depend on the checkout path. `scripts/check-deploy.ts`
+compares live code with the build.
 
 ## Not covered
 

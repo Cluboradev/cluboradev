@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { excluded, excludes, secretFindings, wordFindings, prepare } from "../scripts/publish.ts";
+import { excluded, excludes, secretFindings, wordFindings, prepare, pushExport } from "../scripts/publish.ts";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { checkFiles } from "../tools/banned-words.ts";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -47,8 +49,37 @@ describe.skipIf(!PRIVATE)("publish", () => {
       expect(p.files.some((f) => excluded(f, rules))).toBe(false);
       expect(p.files).toContain("LICENSE");
       expect(p.files.some((f) => f.startsWith("docs/spec/"))).toBe(false);
+      // the public README replaces the private one
+      expect(p.files).toContain("README.md");
+      expect(p.files).not.toContain("README.public.md");
+      expect(readFileSync(join(p.dir, "README.md"), "utf8")).toBe(readFileSync(join(ROOT, "README.public.md"), "utf8"));
     } finally {
       rmSync(p.dir, { recursive: true, force: true });
+    }
+  });
+
+  test("--push puts the private release tag on the public commit, once, never moved (N-111)", () => {
+    const base = mkdtempSync(join(tmpdir(), "clubora-pub-test-"));
+    try {
+      const remote = join(base, "public.git");
+      Bun.spawnSync(["git", "init", "--quiet", "--bare", "-b", "main", remote]);
+      const dir = join(base, "export");
+      mkdirSync(dir);
+      writeFileSync(join(dir, "README.md"), "one\n");
+      const p = { dir, submodules: [] } as unknown as Parameters<typeof pushExport>[0];
+      const o = { url: remote, message: "Publish", name: "Cluboradev", email: "cluboradev@users.noreply.github.com" };
+      const a = pushExport(p, { ...o, tag: "v0.1.0-testnet" });
+      expect(a.pushed).toBe(true);
+      expect(a.tagged).toBe("v0.1.0-testnet");
+      const at = (t: string) => Bun.spawnSync(["git", "--git-dir", remote, "rev-parse", `${t}^{commit}`]).stdout.toString().trim();
+      expect(at("v0.1.0-testnet")).toBe(a.commit);
+      writeFileSync(join(dir, "README.md"), "two\n");
+      const b = pushExport(p, { ...o, tag: "v0.1.0-testnet" });
+      expect(b.tagged).toBeUndefined(); // already there: not moved
+      expect(at("v0.1.0-testnet")).toBe(a.commit);
+      expect(() => pushExport(p, { ...o, tag: "main" })).toThrow("not a release tag");
+    } finally {
+      rmSync(base, { recursive: true, force: true });
     }
   });
 });

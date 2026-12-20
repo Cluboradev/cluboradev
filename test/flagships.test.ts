@@ -25,9 +25,11 @@ describe("Tier 1 flagship board", () => {
     expect(t1).toEqual([...TIER1_BOARD.slice(0, 14)].sort());
     expect(markets.filter((m) => m.sport === "ten" && m.tier === 1)).toEqual([]); // tennis slot filled after 30 days
   });
-  test("the HIP-3 deploy plan lists the same 14 clubs (Patriots included)", () => {
-    const plan = buildPlan({ route: "own", dex: "clb", updater: "0x0000000000000000000000000000000000000001", truePx: new Map(markets.map((m) => [m.clubId, 100])) });
-    expect(plan.assets.map((a) => a.clubId).sort()).toEqual([...TIER1_BOARD.slice(0, 14)].sort());
+  test("the HIP-3 deploy plan lists the same 14 clubs (Patriots included) and the tennis slot", () => {
+    const plan = buildPlan({ route: "sub", dex: "clb", updater: "0x0000000000000000000000000000000000000001", truePx: new Map(markets.map((m) => [m.clubId, 100])) });
+    expect(plan.assets).toHaveLength(15);
+    expect(plan.assets.slice(0, 14).map((a) => a.clubId).sort()).toEqual([...TIER1_BOARD.slice(0, 14)].sort());
+    expect(plan.assets[14]!.clubId.startsWith("ten:")).toBe(true);
     expect(plan.assets.find((a) => a.clubId === "nfl:patriots")?.coin).toBe("NE");
   });
 });

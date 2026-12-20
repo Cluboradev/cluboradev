@@ -1,5 +1,5 @@
 import type { ResultStatus } from "../../domain/types.ts";
-import { getJson, type SourceAdapter, type SourceReport } from "../types.ts";
+import { getJson, cachedDownload, espnStarted, type ScheduleEntry, type ScheduleSource, type SourceAdapter, type SourceReport } from "../types.ts";
 import { tennisStatus } from "../../history/sports.ts";
 import { readXlsx, excelDate } from "../common/xlsx.ts";
 import { tmpdir } from "node:os";
@@ -15,7 +15,7 @@ interface EspnLine { value?: number; winner?: boolean }
 interface EspnTennisComp {
   id: string;
   date: string;
-  status: { type: { name: string } };
+  status: { type: { name: string; state?: string; completed?: boolean } };
   competitors: { homeAway: string; order?: number; winner?: boolean; athlete?: { displayName: string }; linescores?: EspnLine[] }[];
 }
 
@@ -32,9 +32,34 @@ export function setsWon(lines: EspnLine[] = [], opp: EspnLine[] = []): number {
   return n;
 }
 
-export class EspnTennisAdapter implements SourceAdapter {
+export class EspnTennisAdapter implements SourceAdapter, ScheduleSource {
   readonly source = "espn";
   readonly sport = "ten" as const;
+
+  /** Every singles match of the day, any status, for the fixtures calendar (N-088). */
+  schedule(payload: unknown): ScheduleEntry[] {
+    const out: ScheduleEntry[] = [];
+    for (const ev of ((payload as { events?: any[] }).events ?? [])) {
+      for (const g of ev.groupings ?? []) {
+        const name: string = g.grouping?.displayName ?? "";
+        if (!/Singles/i.test(name)) continue;
+        const tour = /Women/i.test(name) ? "wta" : "atp";
+        for (const c of (g.competitions ?? []) as EspnTennisComp[]) {
+          const [p1, p2] = [...c.competitors].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+          if (!p1?.athlete || !p2?.athlete) continue;
+          out.push({ sport: "ten", comp: `${tour}-${(ev.surface ?? "hard").toLowerCase()}`, homeName: `${tour}|${p1.athlete.displayName}`, awayName: `${tour}|${p2.athlete.displayName}`, kickoff: new Date(c.date), sourceEventId: c.id, started: espnStarted(c.status?.type) });
+        }
+      }
+    }
+    return out;
+  }
+
+  async fetchSchedule(date: string, fetcher: typeof fetch = fetch): Promise<ScheduleEntry[]> {
+    const ymd = date.replaceAll("-", "");
+    const out: ScheduleEntry[] = [];
+    for (const tour of ["atp", "wta"]) out.push(...this.schedule(await getJson(`https://site.api.espn.com/apis/site/v2/sports/tennis/${tour}/scoreboard?dates=${ymd}`, fetcher)));
+    return out;
+  }
 
   parse(payload: unknown): SourceReport[] {
     const out: SourceReport[] = [];
@@ -128,10 +153,14 @@ export class TennisDataAdapter implements SourceAdapter {
     const y = date.slice(0, 4);
     const out: SourceReport[] = [];
     for (const [tour, dir] of [["atp", y], ["wta", `${y}w`]] as const) {
-      const res = await fetcher(`http://www.tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/${dir}/${y}.xlsx`);
-      if (!res.ok) continue;
+      let body: ArrayBuffer;
+      try {
+        body = await cachedDownload(`http://www.tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/${dir}/${y}.xlsx`, fetcher);
+      } catch {
+        continue; // the year's workbook is not up yet
+      }
       const p = join(tmpdir(), `clubora-tennis-${tour}-${y}.xlsx`);
-      await Bun.write(p, await res.arrayBuffer());
+      await Bun.write(p, body);
       out.push(...this.parse(TennisDataAdapter.rows(p).filter((r) => r.date === date), tour));
     }
     return out;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.24;
+pragma solidity 0.8.28;
 
 import {Test} from "forge-std/Test.sol";
 import {StdInvariant} from "forge-std/StdInvariant.sol";
@@ -8,7 +8,7 @@ import {ClubOracle} from "../src/ClubOracle.sol";
 import {PerpEngine} from "../src/PerpEngine.sol";
 import {LiquidityPool} from "../src/LiquidityPool.sol";
 
-/// @dev Random sequences of LP, trader, oracle, HOLD, window and keeper actions.
+/// @dev Random sequences of LP, trader, oracle, HOLD, match-lock, window and keeper actions.
 contract Handler is Test {
     MockUSDC usdc;
     ClubOracle oracle;
@@ -29,6 +29,10 @@ contract Handler is Test {
     uint256 public closed;
     uint256 public liquidated;
     uint256 public queued;
+    uint256 public closesQueued;
+    uint256 public settled;
+    uint256 public failedSettles;
+    uint256 public opensWhileLocked;
 
     struct Config {
         MockUSDC usdc;
@@ -110,24 +114,64 @@ contract Handler is Test {
         col = bound(col, 10e6, 50_000e6);
         lev = bound(lev, 1, 200);
         _mint(x, col);
+        bool wasLocked = oracle.locked(clubs[c % 3]);
         vm.prank(x);
         try engine.open(clubs[c % 3], long, col, lev) returns (uint256 id) {
             posIds.push(id);
             opened++;
+            if (wasLocked) opensWhileLocked++;
         } catch {}
     }
 
     function close(uint256 i) external {
         if (posIds.length == 0) return;
         uint256 id = posIds[i % posIds.length];
-        (address owner,,,,,,) = engine.positions(id);
-        if (owner == address(0)) return;
+        (address owner, bytes32 club,,,,,) = engine.positions(id);
+        if (owner == address(0) || engine.closeQueued(id)) return;
+        bool wasLocked = oracle.locked(club);
         vm.prank(owner);
         try engine.close(id) {
-            closed++;
+            if (wasLocked) closesQueued++;
+            else closed++;
         } catch {
             failedCloses++;
         }
+    }
+
+    /// @dev keepers settle queued closes once the club's lock is over (N-091)
+    function settle(uint256 i) external {
+        uint256[] memory q = engine.pendingCloses();
+        if (q.length == 0) return;
+        uint256 id = q[i % q.length];
+        (, bytes32 club,,,,,) = engine.positions(id);
+        if (oracle.locked(club)) return;
+        try engine.settle(id) {
+            settled++;
+        } catch {
+            failedSettles++;
+        }
+    }
+
+    /// @dev a match lock from now (kickoff) for up to 6 days; refused inside the 1-hour gap
+    function lock(uint256 c, uint256 dur) external {
+        bytes32 club = clubs[c % 3];
+        dur = bound(dur, 1 minutes, 6 days);
+        (,, uint64 n,) = oracle.lockOf(club);
+        uint64 st = uint64(block.timestamp);
+        uint64 en = uint64(block.timestamp + dur);
+        bytes32 d = oracle.lockDigest(club, st, en, n + 1);
+        (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(keyA, d);
+        (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(keyB, d);
+        try oracle.setLock(club, st, en, n + 1, abi.encodePacked(r1, s1, v1), abi.encodePacked(r2, s2, v2)) {} catch {}
+    }
+
+    function release(uint256 c) external {
+        bytes32 club = clubs[c % 3];
+        (,, uint64 n,) = oracle.lockOf(club);
+        bytes32 d = oracle.lockDigest(club, 0, 0, n + 1);
+        (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(keyA, d);
+        (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(keyB, d);
+        oracle.setLock(club, 0, 0, n + 1, abi.encodePacked(r1, s1, v1), abi.encodePacked(r2, s2, v2));
     }
 
     function liquidate(uint256 i) external {
@@ -141,12 +185,15 @@ contract Handler is Test {
         }
     }
 
-    /// @dev oracle moves are bounded by the ±15% per-push clamp (B§5)
+    /// @dev oracle moves are bounded by the ±15% per-push clamp (B§5), at most one post per club
+    ///      per 10 minutes (N-092): time moves forward as needed
     function post(uint256 c, uint256 moveBps, bool up) external {
         bytes32 club = clubs[c % 3];
-        (uint256 px,,) = oracle.priceOf(club);
+        (uint256 px, uint64 at,) = oracle.priceOf(club);
+        if (block.timestamp < uint256(at) + 10 minutes) vm.warp(uint256(at) + 10 minutes);
         moveBps = bound(moveBps, 0, 1_500);
         uint256 next = up ? px * (10_000 + moveBps) / 10_000 : px * (10_000 - moveBps) / 10_000;
+        if (next * 100 < px * 85) next = (px * 85 + 99) / 100;
         if (next == 0) next = 1;
         uint64 id = ++rid[club];
         bytes32 d = oracle.postDigest(club, next, id);
@@ -216,9 +263,25 @@ contract Tier2Invariants is StdInvariant, Base {
         assertEq(s, pool.totalShares());
     }
 
-    /// Closes are never paused or blocked.
+    /// Closes are never refused: outside a lock they settle at once, inside one they are queued.
     function invariant_closes_never_fail() public view {
         assertEq(h.failedCloses(), 0);
+    }
+
+    /// N-091: no position is opened on a locked club, and a queued close always settles once the
+    /// lock is over.
+    function invariant_no_opens_while_locked() public view {
+        assertEq(h.opensWhileLocked(), 0);
+    }
+
+    function invariant_queued_closes_settle_after_the_lock() public {
+        assertEq(h.failedSettles(), 0);
+        uint256 snap = vm.snapshotState();
+        vm.warp(block.timestamp + 6 days + 1); // every lock has ended by now
+        uint256[] memory q = engine.pendingCloses();
+        for (uint256 i; i < q.length; ++i) engine.settle(q[i]); // reverts → invariant failure
+        assertEq(engine.pendingCloses().length, 0);
+        vm.revertToState(snap);
     }
 
     /// Liquidations always callable (M3): every liquidatable position can be liquidated now,
@@ -235,11 +298,19 @@ contract Tier2Invariants is StdInvariant, Base {
         vm.revertToState(snap);
     }
 
-    /// Withdrawals never permanently blocked (M3): within 15 minutes every queued request settles
-    /// and every LP can take out all of its shares.
+    /// Withdrawals never permanently blocked (M3): every queued request settles and every LP can
+    /// take out all of its shares within 15 minutes, or once the clubs' match locks end, which is
+    /// never more than 6 days away (a window stays open while its club is locked, N-111).
     function invariant_withdrawals_never_permanently_blocked() public {
         uint256 snap = vm.snapshotState();
-        vm.warp(block.timestamp + 15 minutes);
+        uint256 t = block.timestamp + 15 minutes;
+        bytes32[3] memory ids = [ARS, LIV, LAL];
+        for (uint256 i; i < 3; ++i) {
+            (uint64 st, uint64 en,,) = oracle.lockOf(ids[i]);
+            if (st != 0 && en > t) t = en;
+        }
+        assertLe(t, block.timestamp + 6 days + 15 minutes);
+        vm.warp(t);
         for (uint256 r; r < pool.requestCount(); ++r) {
             (,,, bool done) = pool.requests(r);
             if (!done) pool.processWithdraw(r);
