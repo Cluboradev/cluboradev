@@ -169,10 +169,10 @@ export async function record(chainId: number, log = console.log): Promise<void> 
     rec.commitFull = full;
     // sourceTag stays: the kept test USDC and $CLBR suite were built from it (metadata-only difference); the new
     // Tier 2 is built from this commit and must match exactly
-    rec.sourceNote = `Tier 2 (ClubOracle, PerpEngine, LiquidityPool, timelock) built from commit ${full.slice(0, 7)} with the pool fixes of the 2026-12-21 reviews (N-133, N-135); the test USDC and the $CLBR suite are from tag v0.4.0-testnet and the 2026-12-12 buyback redeploy (retired list)`;
+    rec.sourceNote = `Tier 2 (ClubOracle, PerpEngine, LiquidityPool, timelock) built from commit ${full.slice(0, 7)} with the pool fixes of the 2026-12-21 reviews (N-133, N-135, N-136); the test USDC and the $CLBR suite are from tag v0.4.0-testnet and the 2026-12-12 buyback redeploy (retired list)`;
     rec.deployedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
     rec.sourceVerified = false;
-    for (const note of ["N-133 (deposits at the marked value, refused while a result is public but not priced) and N-134 (pool position lock)", "N-135 (withdrawals queue during a match lock, a 0.1% exposure floor, 15% maintenance margin)"])
+    for (const note of ["N-133 (deposits at the marked value, refused while a result is public but not priced) and N-134 (pool position lock)", "N-135 (withdrawals queue during a match lock, a 0.1% exposure floor, 15% maintenance margin)", "N-136 (a queued withdrawal is paid only when one made then would be paid at once)"])
       if (!String(rec.ownerApprovedChanges).includes(note)) rec.ownerApprovedChanges = `${rec.ownerApprovedChanges}; ${note}`;
     rec.timelockCalls = `${rec.timelockCalls}; ${day}: engine.setStaking through the new timelock, CLBRStaking and PromotionVotes ownership moved from the old timelock to the new one (scripts/testnet-redeploy.ts wire)`;
   }

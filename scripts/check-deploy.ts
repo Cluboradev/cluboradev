@@ -138,6 +138,8 @@ const abi = parseAbi([
   "function STAKE_LOCK() view returns (uint256)",
   "function MAX_TRACKED_WINDOWS() view returns (uint256)",
   "function MIN_NAV_PER_SHARE_INV() view returns (uint256)",
+  "function maintenanceBps() view returns (uint256)",
+  "function EXPOSURE_FLOOR_BPS() view returns (uint256)",
   "function trackedWindows() view returns (uint256)",
   "function depositNav() view returns (uint256)",
   "function nav() view returns (uint256)",
@@ -327,6 +329,14 @@ export async function checkDeploy(i: CheckInput): Promise<Line[]> {
   // deposits priced at the marked value and refused while a result is public but not priced (N-133)
   const dn = await attempt(async () => [(await r.read(c.liquidityPool, "depositNav")) as bigint, (await r.read(c.liquidityPool, "nav")) as bigint]);
   add(Array.isArray(dn) && dn[0]! >= dn[1]!, "LP deposits at the marked value", Array.isArray(dn) ? `depositNav ${dn[0]} >= nav ${dn[1]} (N-133)` : `not readable (deployed before N-133?): ${dn.message.split("\n")[0]}`);
+
+  // maintenance margin at least the oracle's largest move per post, so one post leaves no bad debt;
+  // below it the pool refuses deposits (N-135, review I-41)
+  const mm = await attempt(async () => [(await r.read(c.perpEngine, "maintenanceBps")) as bigint, (await r.read(c.clubOracle, "MAX_MOVE_PCT")) as bigint]);
+  add(Array.isArray(mm) && mm[0]! >= mm[1]! * 100n, "maintenance margin", Array.isArray(mm) ? `${mm[0]} bps (at least the oracle's ${mm[1]}% move per post = ${mm[1]! * 100n} bps; N-135)` : `not readable: ${mm.message.split("\n")[0]}`);
+  // locked exposure under 0.1% of the pool's cash holds nothing (N-135, review I-41)
+  const ef = await attempt(async () => (await r.read(c.liquidityPool, "EXPOSURE_FLOOR_BPS")) as bigint);
+  add(ef === 10n, "LP exposure floor", typeof ef === "bigint" ? `${ef} bps of the pool's cash (must be 10; N-135)` : `not readable (deployed before N-135?): ${ef.message.split("\n")[0]}`);
 
   // the pool position held for good by PositionLock (N-134)
   const lock = (i.record as { positionLock?: PositionLockRecord }).positionLock;

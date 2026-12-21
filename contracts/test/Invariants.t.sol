@@ -35,6 +35,9 @@ contract Handler is Test {
     uint256 public opensWhileLocked;
     uint256 public depositsWhileLocked;
     uint256 public redeemedWhileLocked;
+    uint256 public paidWhileLocked; // queued requests paid while a lock with exposure held (N-136)
+    uint256 public processed;
+    uint256 public readyMismatch; // withdrawReady said one thing, processWithdraw did the other
 
     struct Config {
         MockUSDC usdc;
@@ -124,8 +127,16 @@ contract Handler is Test {
         r = r % n;
         (,,, bool done,) = pool.requests(r);
         if (done) return;
-        if (!pool.withdrawReady(r)) return;
-        pool.processWithdraw(r);
+        bool ready = pool.withdrawReady(r);
+        bool lockedExposure = _lockedAboveFloor();
+        // tried whether ready or not: a payment while a lock with exposure holds is what must never happen
+        try pool.processWithdraw(r) {
+            processed++;
+            if (lockedExposure) paidWhileLocked++;
+            if (!ready) readyMismatch++;
+        } catch {
+            if (ready) readyMismatch++;
+        }
     }
 
     function open(uint256 a, uint256 c, bool long, uint256 col, uint256 lev) external {
@@ -182,6 +193,21 @@ contract Handler is Test {
         (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(keyA, d);
         (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(keyB, d);
         try oracle.setLock(club, st, en, n + 1, abi.encodePacked(r1, s1, v1), abi.encodePacked(r2, s2, v2)) {} catch {}
+    }
+
+    /// M-4's order in one step, so the fuzzer reaches it (N-136): a request queued during one club's
+    /// lock, that lock ends, another club with pool exposure kicks off, then every open request is tried
+    function ticketAcrossMatches(uint256 a, uint256 c, uint256 col, uint256 gap) external {
+        uint256 c2 = c + 1;
+        this.open(a, c, true, col, 100);
+        this.open(a + 1, c2, true, col, 200);
+        this.lock(c, 3 hours);
+        this.requestWithdraw(a + 2, 100);
+        try this.release(c) {} catch {}
+        vm.warp(block.timestamp + bound(gap, 1 hours + 1, 3 days));
+        this.lock(c2, 6 hours);
+        vm.warp(block.timestamp + 85 minutes);
+        for (uint256 r; r < pool.requestCount(); ++r) this.processWithdraw(r);
     }
 
     function release(uint256 c) external {
@@ -327,6 +353,13 @@ contract Tier2Invariants is StdInvariant, Base {
     /// on is under its match lock; it is queued and settles after the lock.
     function invariant_no_immediate_redemption_while_locked_with_exposure() public view {
         assertEq(h.redeemedWhileLocked(), 0);
+    }
+
+    /// N-136 (M-4 of the 5f2d3e5 review): a queued request is never paid while a match lock holds on a
+    /// club where the pool has exposure above the floor, however long ago it was made.
+    function invariant_no_queued_payment_while_locked_with_exposure() public view {
+        assertEq(h.paidWhileLocked(), 0);
+        assertEq(h.readyMismatch(), 0);
     }
 
     /// N-133 (LP fairness): a deposit followed in the same block by realising every loss that can be

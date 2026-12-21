@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { createPublicClient, http, type Address } from "viem";
+import { createPublicClient, http, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -118,6 +118,30 @@ describe.skipIf(!have)("e2e script on a local 46630 chain", () => {
     expect(res.filter((r) => !r.pass)).toEqual([]);
     expect(logs.find((l) => l.includes("liquidating price"))).toContain(`a keeper already took it (${signerB!.address}`);
     expect(logs.find((l) => l.includes("keeper liquidation"))).toContain(`liquidated by ${signerB!.address}`);
+  }, 240_000);
+
+  test("I-36: a liquidation that left nothing (bad debt) fails the step, never passes as taken", async () => {
+    // two adverse posts with no keeper in between: the only way past zero equity at 15% maintenance
+    const { createWalletClient, parseAbi } = await import("viem");
+    const { perpEngineAbi, clubOracleAbi } = await import("../src/chain/abi.ts");
+    const other = createWalletClient({ account: signerB!, transport: http(RPC) });
+    const oracleAbi = parseAbi(["function postDigest(bytes32,uint256,uint64) view returns (bytes32)", "function post(bytes32,uint256,uint64,bytes,bytes)", "function MIN_POST_INTERVAL() view returns (uint256)"]);
+    const lateCrash = async (id: bigint) => {
+      const p = (await pub.readContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "positions", args: [id] })) as unknown as readonly [Address, Hex];
+      const [px] = (await pub.readContract({ address: addrs.oracle, abi: clubOracleAbi, functionName: "priceOf", args: [p[1]] })) as unknown as readonly [bigint];
+      const rid = (await pub.readContract({ address: addrs.oracle, abi: clubOracleAbi, functionName: "lastResultId", args: [p[1]] })) as bigint;
+      await advance(Number(await pub.readContract({ address: addrs.oracle, abi: oracleAbi, functionName: "MIN_POST_INTERVAL" })) + 1);
+      const next = (px * 85n) / 100n;
+      const digest = (await pub.readContract({ address: addrs.oracle, abi: oracleAbi, functionName: "postDigest", args: [p[1], next, rid + 1n] })) as Hex;
+      const [sa, sb] = [await signerA!.sign({ hash: digest }), await signerB!.sign({ hash: digest })];
+      await pub.waitForTransactionReceipt({ hash: await other.writeContract({ address: addrs.oracle, abi: oracleAbi, functionName: "post", args: [p[1], next, rid + 1n, sa, sb], chain: null }) });
+      await pub.waitForTransactionReceipt({ hash: await other.writeContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "liquidate", args: [id], chain: null }) });
+    };
+    const logs: string[] = [];
+    const res = await runE2E(deps(logs, { beforeLiquidationRead: lateCrash }));
+    const step = res.find((r) => r.step === "liquidating price")!;
+    expect(step.pass).toBe(false);
+    expect(step.detail).toContain("nothing left (bad debt)");
   }, 240_000);
 
   test("oracle client: 30 live posts in one pass go out back to back and all land; the next pass reads nothing", async () => {

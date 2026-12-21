@@ -368,14 +368,22 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
       await d.afterCrashPost?.();
     }
     const how = refused ? `stepped ${resultPx} → ${px} in 15% steps ${INTERVAL_S} s apart; a 16% step refused (MoveTooLarge)` : `liquidatable at the result price ${resultPx} (no step needed)`;
-    const tookIt = (ev: NonNullable<Awaited<ReturnType<typeof liquidatedEv>>>) => `${how}; position ${pos.liquidated} became liquidatable and a keeper already took it (${getAddress(ev.args.keeper)}, remaining ${fmt(ev.args.remaining)} tUSDC)`;
+    // with 15% maintenance one post never takes a position past zero (N-135): a liquidation that left
+    // nothing (bad debt) is a failure, not a pass (review I-36)
+    const tookIt = (ev: NonNullable<Awaited<ReturnType<typeof liquidatedEv>>>) => {
+      if (ev.args.remaining === 0n) throw new Error(`position ${pos.liquidated} was liquidated with nothing left (bad debt), by ${getAddress(ev.args.keeper)}`);
+      return `${how}; position ${pos.liquidated} became liquidatable and a keeper already took it (${getAddress(ev.args.keeper)}, remaining ${fmt(ev.args.remaining)} tUSDC)`;
+    };
     const taken = await liquidatedEv();
     if (taken) return tookIt(taken);
     await d.beforeLiquidationRead?.(pos.liquidated);
     // a keeper can take it between any two reads (2026-12-21, twice on 46630): the position is then deleted,
     // so isLiquidatable is false and equityOf 0; only a Liquidated event for it makes that a pass
     const eq = await equityOf(pos.liquidated);
-    if (await pub.readContract({ address: d.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [pos.liquidated] })) return `${how}; position ${pos.liquidated} equity ${fmt(eq)} tUSDC, liquidatable`;
+    if (await pub.readContract({ address: d.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [pos.liquidated] })) {
+      if (eq <= 0n) throw new Error(`position ${pos.liquidated} is past zero equity (${fmt(eq)} tUSDC): bad debt after one post`);
+      return `${how}; position ${pos.liquidated} equity ${fmt(eq)} tUSDC, liquidatable`;
+    }
     if (await gone(pos.liquidated)) {
       const ev = await liquidatedEvWithin(60_000);
       if (ev) return tookIt(ev);
@@ -391,7 +399,10 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
       const until = Date.now() + P.keeperWaitMs;
       while (Date.now() < until) {
         const ev = await liquidatedEv();
-        if (ev) return `position ${pos.liquidated} liquidated by ${getAddress(ev.args.keeper) === getAddress(liq.address) ? "clubora-liquidator" : ev.args.keeper}: remaining ${fmt(ev.args.remaining)}, bounty ${fmt(ev.args.bounty)} tUSDC`;
+        if (ev) {
+          if (ev.args.remaining === 0n) throw new Error(`position ${pos.liquidated} was liquidated with nothing left (bad debt)`);
+          return `position ${pos.liquidated} liquidated by ${getAddress(ev.args.keeper) === getAddress(liq.address) ? "clubora-liquidator" : ev.args.keeper}: remaining ${fmt(ev.args.remaining)}, bounty ${fmt(ev.args.bounty)} tUSDC`;
+        }
         await idx.sync();
         const r = await liquidationPass({ indexer: idx, publicClient: pub, sender: liqSender, engine: d.engine, dryRun: false });
         if (!r.liquidated.length) await Bun.sleep(2_000);
@@ -399,7 +410,8 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
       throw new Error(`position ${pos.liquidated} not liquidated within ${P.keeperWaitMs / 1000} s`);
     });
 
-  // 10. LP withdraw (queued behind a live-result window or a match lock on a club the pool is exposed to)
+  // 10. LP withdraw (queued behind a live-result window or a match lock on a club the pool is exposed to;
+  // paid by this run or by the worker's keeper, whichever comes first)
   await step("LP withdraw", async () => {
     const before = (await pub.readContract({ address: d.usdc, abi: usdcAbi, functionName: "balanceOf", args: [trader.address] })) as bigint;
     const rc = await send(d.pool, liquidityPoolAbi, "requestWithdraw", [shares]);
@@ -407,12 +419,22 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
     if (q) {
       log(`  withdraw queued behind the windows and match locks open now (windows before #${q.args.windowCount}); waiting for them to end`);
       const until = Date.now() + P.windowWaitMs;
-      // every window open and every match lock started when the request was made must end (N-113, N-135)
-      while (!(await pub.readContract({ address: d.pool, abi: extraAbi, functionName: "withdrawReady", args: [q.args.requestId] }))) {
-        if (Date.now() > until) throw new Error(`windows or locks from before the request still open after ${P.windowWaitMs / 60_000} minutes; run processWithdraw(${q.args.requestId}) later`);
-        await Bun.sleep(10_000);
+      const id = q.args.requestId;
+      const done = async () => ((await pub.readContract({ address: d.pool, abi: liquidityPoolAbi, functionName: "requests", args: [id] })) as unknown as readonly unknown[])[3] === true;
+      // paid only while no window and no match lock with exposure holds, checked at payment (N-136); the
+      // worker's keeper may pay it first, and a new lock may make it wait again
+      while (!(await done())) {
+        if (Date.now() > until) throw new Error(`a window or match lock with exposure still holds after ${P.windowWaitMs / 60_000} minutes; run processWithdraw(${id}) later`);
+        if (!(await pub.readContract({ address: d.pool, abi: extraAbi, functionName: "withdrawReady", args: [id] }))) {
+          await Bun.sleep(10_000);
+          continue;
+        }
+        try {
+          await send(d.pool, liquidityPoolAbi, "processWithdraw", [id]);
+        } catch (e) {
+          if (!(await done())) log(`  processWithdraw(${id}) refused (${(e as Error).message.split("\n")[0]}); waiting again`);
+        }
       }
-      await send(d.pool, liquidityPoolAbi, "processWithdraw", [q.args.requestId]);
     }
     const after = (await pub.readContract({ address: d.usdc, abi: usdcAbi, functionName: "balanceOf", args: [trader.address] })) as bigint;
     const left = (await pub.readContract({ address: d.pool, abi: extraAbi, functionName: "sharesOf", args: [trader.address] })) as bigint;

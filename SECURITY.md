@@ -58,15 +58,16 @@ to every report.
   between longs and shorts above 1% per day.
 - **Window keeper.** It opens the liquidity pool's result window (at most 15 minutes each). A
   window stays open while the lock that began before its end holds (N-111). A queued LP withdrawal
-  waits for every window open when it was made, on clubs where the pool holds exposure, so it
-  settles at the fully priced NAV (N-113); the club's next match does not reopen a closed window.
+  settles only while no window is open on a club where the pool holds exposure, so it settles at the
+  fully priced NAV (N-113, N-136); the club's next match does not reopen a closed window.
   The pool tracks at most **128 windows** at once (open, or closed and not yet pruned). Each
   `openWindow` prunes up to 8 closed ones, anyone can call `prune(n)`, and a 129th window is
   refused until some close (`TooManyWindows`; the keeper then sends `prune`). So a withdrawal never
   scans more than 128 windows, however long the pool sits idle: about 0.19M gas after 3,000 idle
-  windows. The worst case is 128 windows held open on 128 different clubs: `requestWithdraw` about
-  3.18M gas, `processWithdraw` about 5.23M and `prune(128)` about 1.90M, all under a sixth of the 32M
-  per-transaction cap (N-114, `test/WindowBounds.t.sol`). If signer B is down for days, locks are not released and
+  windows. With 128 windows held open on 128 different clubs, `prune(128)` costs about 1.90M gas
+  (N-114, `test/WindowBounds.t.sol`). Measured with all 330 markets active, 330 locked clubs and 128
+  windows: `deposit` about 12.6M gas, `requestWithdraw` about 3.2M and `processWithdraw` about 12.7M,
+  all under 40% of the 32M per-transaction cap; the cost grows with active markets, not with time. If signer B is down for days, locks are not released and
   windows stay open: at about 28 a day the list fills in about 4.6 days, after which new windows
   are refused (and a withdrawal request does not wait for them) until locks are released; part of
   the outage cost below.
@@ -77,12 +78,19 @@ to every report.
   on is under its match lock (the result may already be public but not yet priced). Withdrawals
   keep their own rules. Each test that bought shares before a known price move now ends with no gain
   (`test/DepositPricing.t.sol`, two invariants in `test/Invariants.t.sol`).
-- **Withdrawals during a match lock (N-135).** A withdrawal requested while a club the pool holds
-  exposure on is under its match lock is queued, like one made in a result window, and settles once
-  every lock that had started by then has ended (at most 6 days), at the NAV then. The score is
-  public during the match, so leaving at minute 85 at the pre-result NAV would push the loss onto the
-  LPs who stay. Locked exposure under **0.1% of the pool's cash** holds neither deposits nor
-  withdrawals, so a dust position cannot block the pool (`test/LockedExposure.t.sol`, an invariant).
+- **Withdrawals during a match lock (N-135, N-136).** A withdrawal requested while a club the pool holds
+  exposure on is under its match lock is queued, like one made in a result window. A queued withdrawal is
+  paid only when a withdrawal made at that moment would be paid at once: no result window open and no
+  match lock held on a club where the pool has exposure, checked when it is paid, at the NAV then. The
+  score is public during the match, so leaving at minute 85 at the pre-result NAV would push the loss onto
+  the LPs who stay; a request kept from an earlier match cannot be cashed during a later one either.
+  Locked exposure under **0.1% of the pool's cash** holds neither deposits nor withdrawals, so a dust
+  position cannot block the pool (`test/LockedExposure.t.sol`, two invariants).
+- **How long a queued withdrawal waits (N-136).** As long as any club the pool has exposure on (above
+  the floor) is locked or in its result window. Each lock lasts at most 6 days and a club needs a 1-hour
+  gap before its next lock, but matches on different clubs can overlap, so on a busy weekend a queued
+  withdrawal can wait until the last exposed match is priced. Deposits wait under the same rule (N-133).
+  Anyone can pay a ready request (`processWithdraw`), and the worker does it on its next pass.
 - **No bad debt in the deposit price (N-135).** A position past zero equity can repay only its margin,
   so the marked value counts what traders owe as collectable only because no position can be past zero:
   the maintenance margin is **15%**, the oracle's largest move per post, so one post cannot take a
@@ -152,7 +160,7 @@ pattern.
 CI runs Slither on every push and fails on any Medium or High finding. Every detector is on. Each
 finding reviewed and judged not a defect is marked at its exact statement with
 `// slither-disable-next-line <detector> -- <reason>`, so a new finding of the same type anywhere
-else still fails the build (checked with a probe contract). The marked statements (30):
+else still fails the build (checked with a probe contract). The marked statements (29):
 
 | Contract, function | Detector | Why it is not a defect |
 |---|---|---|
@@ -162,7 +170,7 @@ else still fails the build (checked with a probe contract). The marked statement
 | PerpEngine `open`, `_close`, `liquidate`, `fundingIndex`, `equityOf`, `isLiquidatable`, `netExposure`, `traderClaim`, `_sportNet` (`priceOf`) | unused-return | the price's update time is not needed: prices change only on results, and the match lock covers the time a price is stale |
 | ClubOracle `_check` (2), FanLeagues `join` (`tryRecover`) | unused-return | the third value (the error argument) is not needed; the error code is checked |
 | CLBRStaking `_checkpoint` (`history.push`) | unused-return | the returned previous and new values are not needed |
-| LiquidityPool `windowClosed`, `_lockedExposure` (`lockOf`) | unused-return | only the lock's start is needed |
+| LiquidityPool `windowClosed` (`lockOf`) | unused-return | only the lock's start is needed |
 
 test/slither-triage.test.ts keeps this list and the marks in the contracts in step.
 

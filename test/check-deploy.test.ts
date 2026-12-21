@@ -15,7 +15,7 @@ const signers = { signerA: a(901), signerB: a(902), windowKeeper: a(903), propos
 const ROLE = { admin: "0x00", proposer: "0x01", executor: "0x02" };
 
 /** a chain that matches the record, with overrides to break one thing at a time */
-function chain(over: { code?: Partial<Record<string, Hex>>; wire?: Record<string, string>; delay?: bigint; listed?: boolean; stakeLock?: bigint; interval?: bigint; gap?: bigint } = {}): Reader {
+function chain(over: { code?: Partial<Record<string, Hex>>; wire?: Record<string, string>; delay?: bigint; listed?: boolean; stakeLock?: bigint; interval?: bigint; gap?: bigint; maintenance?: bigint; floor?: bigint } = {}): Reader {
   const c = contracts;
   const byAddr = new Map(keys.map((k) => [c[k].toLowerCase(), k]));
   const wires: Record<string, string> = {
@@ -52,6 +52,8 @@ function chain(over: { code?: Partial<Record<string, Hex>>; wire?: Record<string
       if (fn === "STAKE_LOCK") return over.stakeLock ?? 604_800n;
       if (fn === "MAX_TRACKED_WINDOWS") return 128n;
       if (fn === "MIN_NAV_PER_SHARE_INV") return 1_000_000_000_000n;
+      if (fn === "maintenanceBps") return over.maintenance ?? 1500n;
+      if (fn === "EXPOSURE_FLOOR_BPS") return over.floor ?? 10n;
       if (fn === "depositNav") return 1_000_000n;
       if (fn === "nav") return 1_000_000n;
       if (fn === "trackedWindows") return 3n;
@@ -116,6 +118,14 @@ describe("check-deploy", () => {
     expect(await fails(chain({ gap: 60n }))).toEqual(["lock gap"]);
     expect(await fails(chain({ gap: 60n }), { ...record, minUnlockedGapSeconds: 60 })).toEqual([]);
     expect(await fails(chain(), { ...record, chainId: 99901 })).toEqual(["chain"]);
+  });
+  test("I-41: the maintenance margin must be at least the oracle's move per post, and the exposure floor 10 bps", async () => {
+    expect(await fails(chain({ maintenance: 1000n }))).toEqual(["maintenance margin"]);
+    expect(await fails(chain({ maintenance: 1500n }))).toEqual([]);
+    expect(await fails(chain({ maintenance: 2500n }))).toEqual([]);
+    expect(await fails(chain({ floor: 50n }))).toEqual(["LP exposure floor"]);
+    const ok = (await run(chain())).find((l) => l.what === "maintenance margin");
+    expect(ok?.detail).toContain("1500 bps");
   });
   test("a mainnet record must say 48 hours", async () => {
     const r = { ...chain({ delay: 0n }), chainId: async () => 99901 };

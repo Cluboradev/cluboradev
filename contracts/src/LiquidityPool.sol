@@ -83,9 +83,9 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     struct Request {
         address owner;
         uint256 shares;
-        uint256 windowCount; // windows made before the request: it waits for every one of them still open (N-113)
+        uint256 windowCount; // windows made before the request (a record; settling checks the state at payment, N-136)
         bool done;
-        uint64 madeAt; // it also waits for every match lock (on an exposed club) that had started by then (N-135)
+        uint64 madeAt; // when it was made (a record; settling checks the state at payment, N-136)
     }
     Request[] public requests;
 
@@ -105,6 +105,7 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     error MaintenanceBelowMove();
     error Shares();
     error Done();
+    error NoRequest();
 
     constructor(address _usdc, address _engine, address _oracle, address _windowKeeper) {
         require(_usdc != address(0) && _engine != address(0) && _oracle != address(0) && _windowKeeper != address(0), "zero");
@@ -145,7 +146,7 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     ///      marked value would count as collectable (N-135).
     function deposit(uint256 amount) external nonReentrant returns (uint256 shares) {
         if (_blockingWindow()) revert WindowOpen();
-        if (_material(_lockedExposure(type(uint64).max))) revert MatchLocked();
+        if (_material(_lockedExposure())) revert MatchLocked();
         if (engine.maintenanceBps() < oracle.MAX_MOVE_PCT() * 100) revert MaintenanceBelowMove();
         uint256 n = depositNav();
         if (totalShares > 0 && n * MIN_NAV_PER_SHARE_INV < totalShares) revert SharePriceTooLow();
@@ -168,25 +169,29 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
         if (shares == 0 || sharesOf[msg.sender] < shares) revert Shares();
         bool window = _blockingWindow();
         if (!window) {
-            if (!_material(_lockedExposure(type(uint64).max))) {
+            if (!_material(_lockedExposure())) {
                 _redeem(msg.sender, shares, false);
                 return;
             }
         }
-        // waits for every window made before now (N-113) and every lock started by now (N-135)
+        // settles when a withdrawal made then would be paid at once (N-113, N-135, N-136)
         sharesOf[msg.sender] -= shares;
         escrowedShares += shares;
         requests.push(Request(msg.sender, shares, windows.length, false, uint64(block.timestamp)));
         emit WithdrawQueued(requests.length - 1, msg.sender, shares, windows.length);
     }
 
-    /// @notice Settles a queued request once every window open when it was made has closed, and every
-    ///         match lock that had started by then has ended (on the clubs where the pool still holds
-    ///         exposure). Callable by anyone.
+    /// @notice Settles a queued request when a withdrawal requested at that moment would be paid at
+    ///         once: no result window open and no match lock holding on a club where the pool has
+    ///         exposure (above the floor). The state at payment counts, not the state when it was
+    ///         requested, so a ready request cannot be kept and cashed during a later match (N-136).
+    ///         Callable by anyone.
     function processWithdraw(uint256 requestId) external nonReentrant {
+        if (requestId >= requests.length) revert NoRequest();
         Request storage r = requests[requestId];
         if (r.done) revert Done();
-        if (!withdrawReady(requestId)) revert WindowOpen();
+        if (_blockingWindow()) revert WindowOpen();
+        if (_material(_lockedExposure())) revert MatchLocked();
         r.done = true;
         escrowedShares -= r.shares;
         sharesOf[r.owner] += r.shares;
@@ -219,18 +224,19 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
         return block.timestamp >= w.endsAt || oracle.lastResultId(w.clubId) > w.resultIdAtOpen;
     }
 
-    /// @notice Whether a queued request can settle: no window up to its last window is still open
-    ///         on a club where the pool holds exposure (N-113), and no match lock that had started when
-    ///         it was made still holds on such clubs (above the exposure floor; N-135). A lock lasts at
-    ///         most 6 days, so a request never waits longer than that for its locks.
+    /// @notice Whether a queued request can settle now: the same test as an immediate withdrawal (no
+    ///         result window open and no match lock above the floor on a club where the pool has
+    ///         exposure; N-113, N-135, N-136). It is the same for every open request, and it holds for
+    ///         as long as one of those clubs is locked or in its window.
     function withdrawReady(uint256 requestId) public view returns (bool) {
-        Request memory r = requests[requestId];
+        if (requestId >= requests.length) revert NoRequest();
+        if (requests[requestId].done) return false;
         for (uint256 i; i < openWindows.length; ++i) {
             uint256 id = openWindows[i];
-            if (id >= r.windowCount || windowClosed(id)) continue;
+            if (windowClosed(id)) continue;
             if (engine.netExposure(windows[id].clubId) != 0) return false;
         }
-        return !_material(_lockedExposure(r.madeAt));
+        return !_material(_lockedExposure());
     }
 
     /// @notice Removes closed windows from the tracked list, checking at most `maxChecks` entries
@@ -291,17 +297,14 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
         pruneCursor = i;
     }
 
-    /// @dev the pool's exposure (absolute USDC value) on clubs under a match lock that started at or
-    ///      before `lockedSince` (N-133, N-135). Bounded by the engine's active clubs (clubs with open
-    ///      positions), which traderClaim() already walks.
-    function _lockedExposure(uint64 lockedSince) internal view returns (uint256 sum) {
+    /// @dev the pool's exposure (absolute USDC value) on clubs under a match lock (N-133, N-135).
+    ///      Bounded by the engine's active clubs (clubs with open positions), which traderClaim()
+    ///      already walks.
+    function _lockedExposure() internal view returns (uint256 sum) {
         bytes32[] memory clubs = engine.activeClubs();
         for (uint256 i; i < clubs.length; ++i) {
             bytes32 c = clubs[i];
             if (!oracle.locked(c)) continue;
-            // slither-disable-next-line unused-return -- unneeded return values, reviewed (SECURITY.md, Slither triage)
-            (uint64 start,,,) = oracle.lockOf(c);
-            if (start > lockedSince) continue;
             int256 e = engine.netExposure(c);
             sum += e < 0 ? uint256(-e) : uint256(e);
         }

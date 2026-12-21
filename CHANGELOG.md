@@ -4,6 +4,17 @@ All notable changes to this project are documented here (Keep a Changelog format
 
 ## Unreleased
 
+### Review fixes of 2026-12-21, third review (SPEC_NOTES N-136)
+- **Queued withdrawals (M-4).** A queued pool withdrawal is paid only when one requested at that moment would
+  be paid at once (no result window and no match lock on a club the pool has exposure on), so a request kept
+  from an earlier match cannot be cashed at minute 85 of a later one. A queued withdrawal can therefore wait
+  while overlapping matches are played.
+- **Withdrawal keeper (L-33).** Each queued withdrawal is sent on its own, and the keeper reads past those not
+  yet ready, so one that cannot be paid no longer stops the others.
+- **Checks.** check-deploy reads the maintenance margin and the pool's exposure floor (I-41); the testnet
+  end-to-end run fails a liquidation that left bad debt (I-36); launch-day Box 6b has a STOP case for a pool
+  set up during the launch run (L-15). Testnet redeploy in docs/TESTNET.md §8.
+
 ### Review fixes of 2026-12-21, second review (SPEC_NOTES N-135)
 - **Pool withdrawals during a match (M-3).** A withdrawal requested while a club the pool holds exposure on
   is under its match lock is queued and settles once every lock started by then has ended, at that NAV, so

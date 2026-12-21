@@ -8,7 +8,8 @@ import { join } from "node:path";
 // reaches a command line unchecked (review L-31).
 
 const DIR = join(import.meta.dir, "..", "deploy", "cofer");
-// the boxes are in the private repo only; the published copy of this test skips
+// the boxes are in the private repo only: there every box is checked; the published copy checks the
+// same rules on sample lines kept in step with the boxes (below), so it never just skips
 const PRIVATE = existsSync(DIR);
 const boxes = PRIVATE ? readdirSync(DIR).filter((f) => f.endsWith(".sh")) : [];
 const read = (f: string) => readFileSync(join(DIR, f), "utf8");
@@ -45,21 +46,10 @@ function asBlockLines(src: string): Set<number> {
   return inside;
 }
 
-describe.skipIf(!PRIVATE)("server boxes: root never works on user-owned paths itself (L-21, L-30)", () => {
-  for (const f of boxes) {
-    test(f, () => {
-      const src = read(f);
-      const block = asBlockLines(src);
-      const bad = src
-        .split("\n")
-        .map((l, i) => ({ l, i }))
-        .filter(({ l, i }) => !block.has(i) && !/^\s*#/.test(l) && ROOT_FILE_OP.test(l) && !THROUGH_USER.test(l))
-        .filter(({ l }) => !Object.keys(ALLOWED).some((a) => l.trim() === a || l.trim().startsWith(a)))
-        .map(({ l, i }) => `${f}:${i + 1}: ${l.trim()}`);
-      expect(bad).toEqual([]);
-    });
-  }
+/** the rule as the box test applies it to one line outside a clubora-run block */
+const rootOnUserPath = (l: string) => !/^\s*#/.test(l) && ROOT_FILE_OP.test(l) && !THROUGH_USER.test(l) && !Object.keys(ALLOWED).some((a) => l.trim() === a || l.trim().startsWith(a));
 
+describe("the root-on-user-path rule itself (both repos)", () => {
   test("the rule catches the old lines (they would fail it)", () => {
     const old = [
       'umask 077; printf \'%s\' "$SBS" > "$H/.secrets/signer-b-secret"; unset SBS',
@@ -70,9 +60,35 @@ describe.skipIf(!PRIVATE)("server boxes: root never works on user-owned paths it
       'shred -u "$SBH/keystore.json" "$SBH/secret"',
       'cp "$SBH/keystore.json" "$SBH/keystore.json.addr" "$SBH/signer-b.js" "$SBH/secret" "$T/"',
     ];
-    for (const l of old) expect(ROOT_FILE_OP.test(l) && !THROUGH_USER.test(l)).toBe(true);
+    for (const l of old) expect(rootOnUserPath(l)).toBe(true);
     expect(USER_PATH.test(old[0]!)).toBe(true);
   });
+
+  test("the way the boxes do it now passes it", () => {
+    const now = [
+      'printf \'%s\' "$SBS" | as sh -c \'umask 077; cat > "$1"\' sh "$H/.secrets/signer-b-secret"',
+      'sudo -u "$U" cat "$H/env/testnet.chain.env"',
+      'sb shred -u "$SBH/keystore.json"',
+      'chmod 750 "$H"',
+      '# mv "$N/ship" "$H/ship" (a comment)',
+    ];
+    for (const l of now) expect(rootOnUserPath(l)).toBe(false);
+  });
+});
+
+describe.skipIf(!PRIVATE)("server boxes: root never works on user-owned paths itself (L-21, L-30)", () => {
+  for (const f of boxes) {
+    test(f, () => {
+      const src = read(f);
+      const block = asBlockLines(src);
+      const bad = src
+        .split("\n")
+        .map((l, i) => ({ l, i }))
+        .filter(({ l, i }) => !block.has(i) && rootOnUserPath(l))
+        .map(({ l, i }) => `${f}:${i + 1}: ${l.trim()}`);
+      expect(bad).toEqual([]);
+    });
+  }
 
   test("release install: the clubora user moves the bundle in, with mv -T", () => {
     const src = read("box-release-install.sh");
@@ -90,28 +106,47 @@ describe.skipIf(!PRIVATE)("server boxes: root never works on user-owned paths it
   });
 });
 
-/** runs the box's own check lines for ORACLE and RPC on the given values; returns the STOP text or "ok" */
-async function runChecks(file: string, oracle: string, rpc: string): Promise<string> {
-  const src = read(file);
-  const checks = src.split("\n").filter((l) => /^\s*\[\[ "\$(ORACLE|RPC)" =~/.test(l)).map((l) => l.trim());
+/** the two check patterns every box uses for signer B's oracle and RPC (kept in step by the test below) */
+const ORACLE_CHECK = '[[ "$ORACLE" =~ ^0x[0-9a-fA-F]{40}$ ]]';
+const RPC_CHECK = '[[ "$RPC" =~ ^https://[A-Za-z0-9.:/-]+$ ]]';
+const SAMPLE_CHECKS = [`${ORACLE_CHECK} || stop "oracle"`, `${RPC_CHECK} || stop "rpc"`];
+const boxChecks = (file: string) => read(file).split("\n").filter((l) => /^\s*\[\[ "\$(ORACLE|RPC)" =~/.test(l)).map((l) => l.trim());
+
+/** runs check lines for ORACLE and RPC on the given values; returns the STOP text or "ok" */
+async function runChecks(file: string | null, oracle: string, rpc: string): Promise<string> {
+  const checks = file ? boxChecks(file) : SAMPLE_CHECKS;
   expect(checks.length).toBe(2);
   const script = `stop() { echo "STOP: $*"; exit 1; }\nNET=x ENVD=x\nORACLE=$1 RPC=$2\n${checks.join("\n")}\necho ok\n`;
   const p = Bun.spawn(["bash", "-c", script, "bash", oracle, rpc], { stdout: "pipe", stderr: "pipe" });
   return (await new Response(p.stdout).text()).trim();
 }
 
-describe.skipIf(!PRIVATE)("signer B's oracle and RPC are checked and quoted (L-31)", () => {
-  const good = ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db", "https://rpc.example.org/v1/abc-1"] as const;
-  const attacks: [string, string][] = [
-    ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db' ; touch /tmp/pwned ; '", good[1]],
-    ["$(id)", good[1]],
-    [good[0], "https://rpc.example.org/'$(touch /tmp/pwned)'"],
-    [good[0], "https://rpc.example.org/ x; id"],
-    [good[0], "http://rpc.example.org"],
-    [good[0], "https://rpc.example.org/\nSIGNER_B_PORT=1"],
-  ];
+const good = ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db", "https://rpc.example.org/v1/abc-1"] as const;
+const attacks: [string, string][] = [
+  ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db' ; touch /tmp/pwned ; '", good[1]],
+  ["$(id)", good[1]],
+  [good[0], "https://rpc.example.org/'$(touch /tmp/pwned)'"],
+  [good[0], "https://rpc.example.org/ x; id"],
+  [good[0], "http://rpc.example.org"],
+  [good[0], "https://rpc.example.org/\nSIGNER_B_PORT=1"],
+];
 
+describe("signer B's oracle and RPC check patterns (both repos)", () => {
+  test("good values pass", async () => {
+    expect(await runChecks(null, good[0], good[1])).toBe("ok");
+  });
+  test("injected values stop", async () => {
+    for (const [o, r] of attacks) expect(await runChecks(null, o, r)).toStartWith("STOP:");
+  });
+});
+
+describe.skipIf(!PRIVATE)("signer B's oracle and RPC are checked and quoted (L-31)", () => {
   for (const f of ["up.sh", "move-signer-b.sh", "box-signer-b-testnet.sh"]) {
+    test(`${f}: uses the same two check patterns as the published test`, () => {
+      const c = boxChecks(f);
+      expect(c[0]).toStartWith(`${ORACLE_CHECK} || stop `);
+      expect(c[1]).toStartWith(`${RPC_CHECK} || stop `);
+    });
     test(`${f}: good values pass`, async () => {
       expect(await runChecks(f, good[0], good[1])).toBe("ok");
     });

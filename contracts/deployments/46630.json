@@ -2,21 +2,21 @@
   "chainId": 46630,
   "network": "test-only Orbit testnet (docs/TESTNET.md); not mainnet",
   "status": "testnet only; mainnet (Elysium 99901) not deployed",
-  "commit": "948845a",
-  "commitFull": "948845a1737320a3f3f41467c050928baa970b37",
+  "commit": "91c9672",
+  "commitFull": "91c967259a2dd9448a905edfa2745405460e1880",
   "sourceTag": "v0.4.0-testnet",
-  "sourceNote": "Tier 2 (ClubOracle, PerpEngine, LiquidityPool, timelock) built from commit 948845a with the pool fixes of the 2026-12-21 reviews (N-133, N-135); the test USDC and the $CLBR suite are from tag v0.4.0-testnet and the 2026-12-12 buyback redeploy (retired list)",
-  "deployedAt": "2026-12-21T15:49:55Z",
+  "sourceNote": "Tier 2 (ClubOracle, PerpEngine, LiquidityPool, timelock) built from commit 91c9672 with the pool fixes of the 2026-12-21 reviews (N-133, N-135, N-136); the test USDC and the $CLBR suite are from tag v0.4.0-testnet and the 2026-12-12 buyback redeploy (retired list)",
+  "deployedAt": "2026-12-21T19:16:10Z",
   "timelockDelaySeconds": 0,
   "minPostIntervalSeconds": 30,
   "minUnlockedGapSeconds": 60,
   "contracts": {
     "usdc": "0xf68756ec57e91d4811fed44d946e14c0e4071fb6",
-    "clubOracle": "0x285380b951d774e6479267efe726fa540fc89bc0",
-    "perpEngine": "0xff81bcb53ae89a3800e5b6d0eac21d05a7da171c",
-    "perpEngineImplementation": "0xa0a38f3be729a32b2a4ec5258b2db5a2e77cf5bf",
-    "liquidityPool": "0x3eb09bb8f7ceaef2a648d5565077172217aec25a",
-    "timelock": "0xbe2527dd97ce4a293aa22de32b6af6172ce522a4",
+    "clubOracle": "0x924510c1ff8cf344d5bce16db84fdad67d896deb",
+    "perpEngine": "0x69ac10626b73dd8f4e6bc7008360f0bde5b63bcd",
+    "perpEngineImplementation": "0x85b799f50b5a4107978c3625e399dc37f67aa0c0",
+    "liquidityPool": "0x7a118e92abc465ed2a2cd2285d216d3d4e0d02de",
+    "timelock": "0xb25ccb81a5f33ac4cd5fa45b205ae9da19f42e07",
     "clbrToken": "0x1120d9c06587d8ae7b1b68cbd06197db3e436abf",
     "clbrStaking": "0xec37cbe1972ecf808e9a6dc308d0773d05a8eb56",
     "buybackBurn": "0xe0c60b3f1b2a72b082f17dc8a88bd37cc04b8c47",
@@ -27,33 +27,33 @@
   "usdcIsTestToken": true,
   "blocks": {
     "tier2": [
-      167519643,
-      167519873
+      167564123,
+      167564307
     ],
     "clbrSuite": [
       163926199,
       163926306
     ],
-    "indexFrom": 167519643,
+    "indexFrom": 167564123,
     "buybackRedeploy": [
       164254907,
       164255110
     ]
   },
   "creationTxs": {
-    "clubOracle": "0x39ad9d0dbe465babc19927796529a3f70da6593e8dd27fd0be223f9491b11acf",
-    "perpEngine": "0x41451f9f42db16fe53e0c3ce7df7a36e1bdcc35e041aa2c56e3be51a4265897e",
-    "perpEngineImplementation": "0x37b2b5bc1e6a0d9737cd14cbe3d749923f7d2733e2ced620b47735a39d3543f7",
-    "timelock": "0xab38fc49b5e04be01bf8447cc0597c03e43c2a8813f464ec4d3abe359b0bbca2",
+    "clubOracle": "0xc64a55b520f89b17d5e117af4fd6dc1b68cbb84b7ebb213a3749f21ff934b779",
+    "perpEngine": "0x85849519d7314904fb5a5840a8aed73ac75b19cdfc69b8bc97d4a03dafa734d7",
+    "perpEngineImplementation": "0xf298b40f0e4cdd552658c1cb454d9cc7afd5233fc4519788cd3d1515ede751da",
+    "timelock": "0x9db4ae6bc278d5561ceeebd032b6a34ae7bd22500ddadf85e0d76e10e656c020",
     "clbrToken": "0xb81e13f8c44362615beee0712d83f5e0d0ceaaf343bbb5a5bf64bf680dccb3a6",
     "clbrStaking": "0x84fefeb036882618953faf935461fbee275a18c2d4711207a4bf62b2503a6cb3",
     "fanLeagues": "0x371142efd843ef0330ec32cf97e7539845082ceeddac674d48c6a1c1fa48d7ba",
     "buybackBurn": "0x9f40142654d15b8c3057875cc55c1b0f0b06fcc4ab69827394917c222738e512",
     "feeRouter": "0x0a3501f4fa7216c1e921c559a89cca0b54807c3dc072572c506482e1c310c195",
     "testSwapPool": "0x45df4e155911ed17e69c95fe4dd866ba536a90d51e01c1ac5cb99f8af5ad8dcc",
-    "liquidityPool": "0x8ca8b6b72ecb706ab28a7553db256525bc6efde59ce64910233022ab5efabc14",
-    "positionLock": "0x0512f00712018c83052725fa3a54388e23e0f601537880eaf3c1dd39b962a69f",
-    "testPositionNft": "0x23496b44262af316f9ccc5073ae08ba3ef5cb50e15d5709307c667d199bb0837"
+    "liquidityPool": "0x70cb1e8b5910162c8ecc5a57853b42574930f544b8ac0af7cb792eaac6024fc1",
+    "positionLock": "0x6f40830e78c61aff81010a50819c6f503f2a25cf04bb377be33de0baaa55521b",
+    "testPositionNft": "0x6d4bf27075177161c6d96b4f4d84236f368c3d7f8d825b9ae26376cc716336d3"
   },
   "marketsListed": 330,
   "markets": {
@@ -111,8 +111,8 @@
       "test:e2e-50"
     ]
   },
-  "ownerApprovedChanges": "SPEC_NOTES N-091 to N-111 (match locks, oracle post limits, second-key service, Low fixes, one sender per wallet, lock gap setting, locks fail closed, LP window held through the lock, staking owner = timelock); N-133 (deposits at the marked value, refused while a result is public but not priced) and N-134 (pool position lock); N-135 (withdrawals queue during a match lock, a 0.1% exposure floor, 15% maintenance margin)",
-  "timelockCalls": "setStaking and setParams (fee recipient = FeeRouter) scheduled and executed with scripts/timelock-wire.ts; 2026-12-12 setParams (fee recipient = the new FeeRouter, other parameters unchanged) scheduled and executed by contracts/script/DeployBuybackTestnet.s.sol (N-125); 2026-12-21, twice (the N-133 and the N-135 redeploys): engine.setStaking through the new timelock, CLBRStaking and PromotionVotes ownership moved from the old timelock to the new one (scripts/testnet-redeploy.ts wire)",
+  "ownerApprovedChanges": "SPEC_NOTES N-091 to N-111 (match locks, oracle post limits, second-key service, Low fixes, one sender per wallet, lock gap setting, locks fail closed, LP window held through the lock, staking owner = timelock); N-133 (deposits at the marked value, refused while a result is public but not priced) and N-134 (pool position lock); N-135 (withdrawals queue during a match lock, a 0.1% exposure floor, 15% maintenance margin); N-136 (a queued withdrawal is paid only when one made then would be paid at once)",
+  "timelockCalls": "setStaking and setParams (fee recipient = FeeRouter) scheduled and executed with scripts/timelock-wire.ts; 2026-12-12 setParams (fee recipient = the new FeeRouter, other parameters unchanged) scheduled and executed by contracts/script/DeployBuybackTestnet.s.sol (N-125); 2026-12-21, twice (the N-133 and the N-135 redeploys): engine.setStaking through the new timelock, CLBRStaking and PromotionVotes ownership moved from the old timelock to the new one (scripts/testnet-redeploy.ts wire); 2026-12-21: engine.setStaking through the new timelock, CLBRStaking and PromotionVotes ownership moved from the old timelock to the new one (scripts/testnet-redeploy.ts wire)",
   "sourceVerified": "Sourcify: 13 contracts, 13 exact and 0 bytecode matches (2026-12-21)",
   "check": "bun scripts/check-deploy.ts contracts/deployments/46630.json",
   "compiler": {
@@ -133,21 +133,21 @@
       "role": "PerpEngine owner (upgrades, markets, parameters)",
       "contract": "perpEngine",
       "read": "owner()",
-      "holder": "0xbe2527DD97ce4A293aA22dE32B6aF6172cE522a4",
+      "holder": "0xB25cCb81a5f33Ac4cD5fA45B205ae9dA19f42e07",
       "label": "TimelockController"
     },
     {
       "role": "CLBRStaking owner (fee tiers)",
       "contract": "clbrStaking",
       "read": "owner()",
-      "holder": "0xbe2527DD97ce4A293aA22dE32B6aF6172cE522a4",
+      "holder": "0xB25cCb81a5f33Ac4cD5fA45B205ae9dA19f42e07",
       "label": "TimelockController"
     },
     {
       "role": "PromotionVotes owner (opens votes)",
       "contract": "promotionVotes",
       "read": "owner()",
-      "holder": "0xbe2527DD97ce4A293aA22dE32B6aF6172cE522a4",
+      "holder": "0xB25cCb81a5f33Ac4cD5fA45B205ae9dA19f42e07",
       "label": "TimelockController"
     },
     {
@@ -203,7 +203,7 @@
       "role": "timelock admin",
       "contract": "timelock",
       "read": "hasRole(DEFAULT_ADMIN_ROLE)",
-      "holder": "0xbe2527DD97ce4A293aA22dE32B6aF6172cE522a4",
+      "holder": "0xB25cCb81a5f33Ac4cD5fA45B205ae9dA19f42e07",
       "label": "TimelockController"
     },
     {
@@ -235,14 +235,14 @@
       "why": "keeper and swap router were the proposer wallet (immutable); the 5% share could not be spent. 0.033 tUSDC stays in the old BuybackBurn."
     },
     "2026-12-21 Tier 2 redeploy (N-133)": {
-      "clubOracle": "0x5ca3cf94b50d27eeed90dab68c74ea03722d70db",
-      "perpEngine": "0x7fa818d0f24ecd18f21916e0046539d0ecd79571",
-      "perpEngineImplementation": "0x6628498e20b247e43c932a1415c0a2e9512df3fd",
-      "liquidityPool": "0x89fc30f1a9b07e59fc18181b29c7af2ef71ec67b",
-      "timelock": "0xd1e6a535b8d43b1b4935bb0b85bca8dc53196016",
+      "clubOracle": "0x285380b951d774e6479267efe726fa540fc89bc0",
+      "perpEngine": "0xff81bcb53ae89a3800e5b6d0eac21d05a7da171c",
+      "perpEngineImplementation": "0xa0a38f3be729a32b2a4ec5258b2db5a2e77cf5bf",
+      "liquidityPool": "0x3eb09bb8f7ceaef2a648d5565077172217aec25a",
+      "timelock": "0xbe2527dd97ce4a293aa22de32b6af6172ce522a4",
       "why": "LiquidityPool deposits priced at the marked value and refused while a result is public but not priced (review M-1, M-2); PerpEngine.setPool is one-shot, so Tier 2 was deployed again as a whole. Test USDC and the $CLBR suite kept.",
-      "sourceVerified": "Sourcify exact_match (2026-12-21) for every contract in the record: the new Tier 2 (ClubOracle, PerpEngine and its proxy, LiquidityPool, timelock), PositionLock and TestPositionNFT, built from this commit; the test USDC, CLBRToken, CLBRStaking, PromotionVotes and FanLeagues from tag v0.4.0-testnet; BuybackBurn, FeeRouter and the test swap pool from the 2026-12-12 redeploy (N-125). https://repo.sourcify.dev/46630/<address>",
-      "commit": "6e0dc10"
+      "sourceVerified": "Sourcify: 13 contracts, 13 exact and 0 bytecode matches (2026-12-21)",
+      "commit": "948845a"
     }
   },
   "testOnly": {
@@ -255,10 +255,10 @@
   ],
   "legacyNote": "the test USDC was built from DeployTier2.s.sol before N-130 changed that file; BuybackBurn here is the V2-router version with the test swap pool (N-125), while mainnet uses the Uniswap v4 version (N-131) and 46630 has no Uniswap",
   "positionLock": {
-    "address": "0x1bcf3e67c271fe422651ffec01d32e8eb9f19240",
-    "positionManager": "0x9acb4eb65c4a4fe8b3bbbc24758a17c2ae9e980b",
+    "address": "0x4f630ac232fece7cbc55483ae4d262c5ad39ddc5",
+    "positionManager": "0x7b8e4403d657358ffd57224d5c0c02357836f990",
     "positionId": "1",
-    "feeRecipient": "0xbe2527dd97ce4a293aa22de32b6af6172ce522a4",
+    "feeRecipient": "0xb25ccb81a5f33ac4cd5fa45b205ae9da19f42e07",
     "note": "test position NFT (TestPositionNFT, contracts/script/DemoPositionLock.s.sol): 46630 has no Uniswap; the real v4 position is shown on the mainnet fork rehearsal"
   }
 }
