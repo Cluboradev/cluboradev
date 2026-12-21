@@ -350,6 +350,12 @@ The full policy, scope and review notes are in [**SECURITY.md**](SECURITY.md).
 To report a problem, please use a private GitHub security advisory on this repository or the contact
 in [SECURITY.md](SECURITY.md). Please do not open a public issue for a security problem.
 
+## Audit
+
+Security 8.9/10 (9.2 before the cap for one open Medium). Internal pre-launch audit (repo-audit-grade),
+2026-12-21, commit 5f2d3e5. The Medium (M-4) was fixed afterwards in dd689b2; not re-audited since. Not an
+independent audit.
+
 ## Roadmap
 
 **V1: Elysium at launch**

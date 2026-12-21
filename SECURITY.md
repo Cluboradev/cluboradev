@@ -155,6 +155,12 @@ pattern.
 - **Oracle trust.** The oracle is trusted, not trustless. The limits above bound the damage from
   stolen keys but do not remove it.
 
+## Audit
+
+Security 8.9/10 (9.2 before the cap for one open Medium). Internal pre-launch audit (repo-audit-grade),
+2026-12-21, commit 5f2d3e5. The Medium (M-4) was fixed afterwards in dd689b2; not re-audited since. Not an
+independent audit.
+
 ## Static analysis (Slither triage, N-113)
 
 CI runs Slither on every push and fails on any Medium or High finding. Every detector is on. Each
