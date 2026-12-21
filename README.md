@@ -353,7 +353,7 @@ in [SECURITY.md](SECURITY.md). Please do not open a public issue for a security 
 ## Audit
 
 Security 8.9/10 (9.2 before the cap for one open Medium). Internal pre-launch audit (repo-audit-grade),
-2026-12-21, commit 5f2d3e5. The Medium (M-4) was fixed afterwards in dd689b2; not re-audited since. Not an
+2026-12-21, commit 5f2d3e5. The Medium (M-4) was fixed afterwards in dd689b2; no audit since then. Not an
 independent audit.
 
 ## Roadmap
