@@ -1,7 +1,7 @@
 import { Queue, Worker, type ConnectionOptions } from "bullmq";
 import { createPublicClient, createWalletClient, http, type Address, type LocalAccount } from "viem";
-import { toEventSelector, type AbiEvent, type Hex } from "viem";
-import { checkOracleSenders } from "../alerts/checks.ts";
+import { parseAbiItem, toEventSelector, type AbiEvent, type Hex } from "viem";
+import { checkOracleSenders, checkTimelockSchedules } from "../alerts/checks.ts";
 import { accountFor } from "../keys/keystore.ts";
 import { hip3On, loadConfig, type Config } from "../config/index.ts";
 import { connect, type Db } from "../db/client.ts";
@@ -442,10 +442,13 @@ export async function startWorker() {
   loop(async () => void (await alertSafe("results-missing", missingResults(rt.db).then((m) => checkMissingResults(alerts, m)))), 600_000, "results-watch");
   // every oracle write since the last pass: who sent it (N-132), once a minute
   const foreign: { tx: string; from: string; what: string; seenAt: number }[] = [];
+  const ORACLE_SENDERS_KEY = `alerts:oracle-senders:from:${rt.cfg.ELYSIUM_ORACLE.toLowerCase()}`;
   let oracleFrom: bigint | undefined;
   async function oracleSenders(now: number) {
     const head = await pub!.getBlockNumber();
-    const from = oracleFrom ?? head;
+    // the last block checked is kept in Redis, so writes while the worker was down are still checked (review I-15)
+    const saved = oracleFrom === undefined ? await rt.kv.get(ORACLE_SENDERS_KEY) : null;
+    const from = oracleFrom ?? (saved && /^\d+$/.test(saved) && BigInt(saved) <= head ? BigInt(saved) : head);
     const to = from + 4999n < head ? from + 4999n : head;
     const logs = await pub!.getLogs({ address: rt.cfg.ELYSIUM_ORACLE as Address, fromBlock: from, toBlock: to });
     const kinds: Record<string, string> = Object.fromEntries(["Posted", "Hold", "LockSet", "LockReleased"].map((n) => [toEventSelector(clubOracleAbi.find((x) => x.type === "event" && x.name === n) as AbiEvent), n === "Posted" ? "price post" : n === "Hold" ? "hold" : "lock"]));
@@ -456,9 +459,33 @@ export async function startWorker() {
       foreign.push({ tx, from: t.from, what: kinds[l.topics[0] ?? ""] ?? "write", seenAt: now });
     }
     oracleFrom = to + 1n;
+    await rt.kv.set(ORACLE_SENDERS_KEY, oracleFrom.toString());
     await checkOracleSenders(alerts, foreign, now);
   }
   if (pub && rt.cfg.ELYSIUM_ORACLE && pusherAccount) loop(async () => void (await alertSafe("oracle senders", oracleSenders(Date.now()))), 60_000, "oracle-senders");
+  // changes scheduled on the timelock (review L-27), once a minute; the alert is the public notice
+  const scheduled: { id: string; target: string; selector: string; readyAt: number; tx: string }[] = [];
+  let timelockFrom: bigint | undefined;
+  const callScheduled = parseAbiItem("event CallScheduled(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data, bytes32 predecessor, uint256 delay)");
+  async function timelockWatch() {
+    // from the deployment's first block after a restart, so a change scheduled while the worker was down
+    // is still shown; up to 20 chunks of 5,000 blocks a pass
+    const head = await pub!.getBlockNumber();
+    for (let i = 0; i < 20; i++) {
+      const from = timelockFrom ?? BigInt(process.env.ELYSIUM_FROM_BLOCK || head.toString());
+      if (from > head) break;
+      const to = from + 4999n < head ? from + 4999n : head;
+      const logs = await pub!.getLogs({ address: rt.cfg.TIMELOCK as Address, event: callScheduled, fromBlock: from, toBlock: to });
+      for (const l of logs) {
+        if (scheduled.some((s) => s.id === l.args.id && s.target === l.args.target)) continue;
+        const ts = Number((await pub!.getBlock({ blockNumber: l.blockNumber! })).timestamp);
+        scheduled.push({ id: l.args.id!, target: l.args.target!, selector: (l.args.data ?? "0x").slice(0, 10), readyAt: ts + Number(l.args.delay ?? 0n), tx: l.transactionHash! });
+      }
+      timelockFrom = to + 1n;
+    }
+    await checkTimelockSchedules(alerts, scheduled, Math.floor(Date.now() / 1000));
+  }
+  if (pub && rt.cfg.TIMELOCK) loop(async () => void (await alertSafe("timelock", timelockWatch())), 60_000, "timelock-watch");
   loop(async () => void (await alerts.flush()), 10_000, "alert-outbox");
   async function chainWatch() {
     const wallets = [["pusher", pusherAccount], ["window-keeper", keeperAccount], ["liquidator", liquidatorAccount]] as const;
@@ -490,7 +517,11 @@ export async function startWorker() {
   return { rt, w, q };
 }
 
-if (import.meta.main) await startWorker();
+if (import.meta.main) {
+  // one worker per chain, on its server only: refuses anywhere else before anything opens
+  (await import("./worker-host.ts")).assertWorkerHost();
+  await startWorker();
+}
 
 /** the FeeRouter address from the deployment record, if there is one */
 export function feeRouterFromRecord(chainId: number): string | undefined {

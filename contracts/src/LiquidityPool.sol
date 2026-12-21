@@ -10,6 +10,8 @@ import {ILiquidityPool} from "./interfaces/IClubora.sol";
 interface IEngineForPool {
     function traderClaim() external view returns (int256);
     function netExposure(bytes32 clubId) external view returns (int256);
+    function activeClubs() external view returns (bytes32[] memory);
+    function totalCollateral() external view returns (uint256);
 }
 
 interface IOracleResultId {
@@ -27,6 +29,10 @@ interface IOracleResultId {
 ///         moves more than one 15% step is fully priced before a queued request settles. A queued
 ///         request waits for every window open when it was made, on any club the pool is exposed to
 ///         (N-113), not just one of them.
+///         Deposits are priced at the marked value (cash, less what traders are owed or plus what
+///         they owe, up to the margin the engine holds), and refused while a result is known but not
+///         yet priced: a window open, or a match lock, on a club where the pool holds exposure
+///         (SPEC_NOTES N-133). Withdrawals stay as above and are never refused.
 contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -81,6 +87,7 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     error TooManyWindows();
     error SharePriceTooLow();
     error WindowOpen();
+    error MatchLocked();
     error Shares();
     error Done();
 
@@ -102,9 +109,26 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
         return uint256(claim) >= bal ? 0 : bal - uint256(claim);
     }
 
+    /// @notice The value new deposits are priced at (N-133): cash less what traders are owed, or plus
+    ///         what they owe (their unrealised losses, at most the margin the engine holds), so a deposit
+    ///         just before a loss is realised buys at the value that already counts it. Redemptions keep
+    ///         the cautious nav(), so a deposit and an immediate redemption never gain.
+    function depositNav() public view returns (uint256) {
+        uint256 bal = usdc.balanceOf(address(this));
+        int256 claim = engine.traderClaim();
+        if (claim >= 0) return uint256(claim) >= bal ? 0 : bal - uint256(claim);
+        uint256 due = uint256(-claim);
+        uint256 held = engine.totalCollateral();
+        return bal + (due < held ? due : held);
+    }
+
     /// @inheritdoc ILiquidityPool
+    /// @dev refused while a result window is open, or a match lock holds, on a club where the pool
+    ///      holds exposure: the result is then public but not yet in the price (N-133)
     function deposit(uint256 amount) external nonReentrant returns (uint256 shares) {
-        uint256 n = nav();
+        if (_blockingWindow()) revert WindowOpen();
+        if (_lockedExposure()) revert MatchLocked();
+        uint256 n = depositNav();
         if (totalShares > 0 && n * MIN_NAV_PER_SHARE_INV < totalShares) revert SharePriceTooLow();
         shares = Math.mulDiv(amount, totalShares + VIRTUAL_SHARES, n + VIRTUAL_ASSETS);
         // slither-disable-next-line incorrect-equality -- intended zero check, reviewed (SECURITY.md, Slither triage)
@@ -235,6 +259,16 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
             --budget;
         }
         pruneCursor = i;
+    }
+
+    /// @dev whether a club the pool holds exposure on is under its match lock (N-133). Bounded by the
+    ///      engine's active clubs (clubs with open positions), which traderClaim() already walks.
+    function _lockedExposure() internal view returns (bool) {
+        bytes32[] memory clubs = engine.activeClubs();
+        for (uint256 i; i < clubs.length; ++i) {
+            if (oracle.locked(clubs[i]) && engine.netExposure(clubs[i]) != 0) return true;
+        }
+        return false;
     }
 
     /// @dev whether a window is open on a club where the pool holds exposure; prunes closed windows

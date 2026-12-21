@@ -84,6 +84,26 @@ export function buildRecord(chainId: number, tier2: FullRun, token: FullRun, com
 }
 
 
+type RunWithLogs = { transactions: { transactionType: string; contractName?: string; contractAddress?: string }[]; receipts: { logs?: { address: string; topics: string[] }[] }[] };
+const TRANSFER = keccak256(toHex("Transfer(address,address,uint256)"));
+
+/**
+ * The PositionLock of a run and the position it holds (N-134): the lock's address from the run, the
+ * position id from the NFT Transfer to the lock in the run's receipts, the manager and fee recipient
+ * read from the lock itself. Undefined when the run made no PositionLock.
+ */
+export async function positionLockFromRun(pub: { readContract: (a: never) => Promise<unknown> }, run: RunWithLogs, note?: string) {
+  const t = run.transactions.find((x) => x.transactionType === "CREATE" && x.contractName === "PositionLock");
+  if (!t?.contractAddress) return undefined;
+  const lock = getAddress(t.contractAddress);
+  const lockAbi = parseAbi(["function positionManager() view returns (address)", "function feeRecipient() view returns (address)"]);
+  const positionManager = getAddress((await pub.readContract({ address: lock, abi: lockAbi, functionName: "positionManager" } as never)) as string);
+  const feeRecipient = getAddress((await pub.readContract({ address: lock, abi: lockAbi, functionName: "feeRecipient" } as never)) as string);
+  const log = run.receipts.flatMap((r) => r.logs ?? []).find((l) => getAddress(l.address) === positionManager && l.topics[0] === TRANSFER && l.topics.length === 4 && BigInt(l.topics[2]!) === BigInt(lock));
+  if (!log) throw new Error("no position NFT transfer to PositionLock in the run");
+  return { address: lock, positionManager, positionId: BigInt(log.topics[3]!).toString(), feeRecipient, ...(note ? { note } : {}) };
+}
+
 /** compiler settings of the build the deploy used, from a contract's metadata (N-111) */
 export function compilerSettings(outDir: string) {
   const m = JSON.parse(readFileSync(join(outDir, "ClubOracle.sol", "ClubOracle.json"), "utf8")).metadata as { compiler: { version: string }; settings: { optimizer: { enabled: boolean; runs: number }; evmVersion: string; viaIR?: boolean; remappings: string[] } };
@@ -177,7 +197,9 @@ if (import.meta.main) {
   const prev = existsSync(join(c, "deployments", `${chainId}.json`)) ? JSON.parse(readFileSync(join(c, "deployments", `${chainId}.json`), "utf8")) : undefined;
   // a Sourcify result written by scripts/verify-sourcify.ts for these same addresses is kept
   const verified = prev?.contracts?.clubOracle === base.contracts.clubOracle ? prev.sourceVerified : false;
-  const rec = { ...base, compiler: compilerSettings(join(c, "out")), roles, sourceVerified: verified };
+  // the pool position lock (N-134): from the launch run on mainnet; on a test chain the lock demo's entry is kept
+  const positionLock = mainnet ? await positionLockFromRun(pub as never, tier2 as never) : prev?.positionLock;
+  const rec = { ...base, compiler: compilerSettings(join(c, "out")), roles, sourceVerified: verified, ...(positionLock ? { positionLock } : {}) };
   const out = join(c, "deployments", `${chainId}.json`);
   if (existsSync(out)) writeFileSync(`${out}.prev`, readFileSync(out));
   writeFileSync(out, JSON.stringify(rec, null, 2) + "\n");

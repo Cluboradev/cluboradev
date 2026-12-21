@@ -87,6 +87,7 @@ export function buildOrder(req: OrderRequest, env: OrderEnv) {
     // B§7: ≤ 2x on Tier 2
     if (req.leverage > TIER2.maxLeverage) throw new OrderError(`Tier 2 leverage is at most ${TIER2.maxLeverage}x`);
     if (!env.elysium.engine || !env.elysium.usdc) throw new OrderError("Elysium contracts not configured");
+    if (!/^\d+$/.test(req.amount)) throw new OrderError("Tier 2 amount is in USDC base units: a whole number, no decimal point");
     const collateral = BigInt(req.amount);
     const lev1e2 = BigInt(Math.round(req.leverage * 100));
     return {

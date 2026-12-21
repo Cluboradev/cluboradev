@@ -134,6 +134,23 @@ export async function checkOracleSenders(al: Alerter, foreign: { tx: string; fro
   );
 }
 
+/**
+ * Changes scheduled on the timelock (review L-27). Only the owner wallet can schedule, and every change
+ * waits out the delay (48 hours on mainnet) before it can run, so this alert gives everyone that time to
+ * look. The owner's own changes raise it too: that is the point, the alert is the public notice. It stays
+ * open until the change's delay has passed.
+ */
+export async function checkTimelockSchedules(al: Alerter, scheduled: { id: string; target: string; selector: string; readyAt: number; tx: string }[], nowS: number) {
+  await syncPrefix(
+    al,
+    "timelock-scheduled-",
+    scheduled
+      .filter((s) => nowS < s.readyAt)
+      .map((s) => ({ name: `timelock-scheduled-${s.id.slice(2, 10)}`, level: "act" as const, what: `A change was scheduled on the timelock: call ${s.selector} on ${s.target} (tx ${s.tx}). It can run from ${new Date(s.readyAt * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC.`, who: "The owner confirms it was theirs. If not, the owner wallet is in use outside Clubora: the owner cancels it on the timelock now, and dev checks the wallet." })),
+    "its delay passed",
+  );
+}
+
 /** match locks near the 6-day cap: the lock ends on its own at the cap, result applied or not */
 export async function checkLocks(al: Alerter, locks: { clubId: string; start: number; end: number }[], nowS: number) {
   const near = locks.filter((l) => l.start > 0 && nowS >= l.start && nowS < l.end && l.start + LIMITS.lockCapS - nowS <= LIMITS.lockWarnLeftS);

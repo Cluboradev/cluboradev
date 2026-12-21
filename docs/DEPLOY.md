@@ -14,7 +14,7 @@ setup from the deployer in one run, and hands ownership to the 48-hour timelock 
 | 1 | `TimelockController`: exactly 48 hours (any other value is refused), administers itself |
 | 2 | `CLBRToken`, 1,000,000,000. The buckets (docs/TOKEN.md): community 35% and team 15% go into `VestingWallet` contracts (no admin); treasury 20%, launch distribution 10%; the V2 and growth reserve 10% goes to the timelock |
 | 3 | `CLBRStaking` (tiers 1,000 → 10%, 10,000 → 25%) and `PromotionVotes`, both owned by the timelock from birth; `BuybackBurn` (Universal Router, Permit2 and the v4 pool fixed); `FeeRouter` (80/10/5/5); `FanLeagues` |
-| 4 | The USDC/$CLBR **Uniswap v4 pool**, opened single-sided with the 10% liquidity bucket ($CLBR only, no USDC). The position NFT goes to the Clubora Liquidity wallet |
+| 4 | The USDC/$CLBR **Uniswap v4 pool**, opened single-sided with the 10% liquidity bucket ($CLBR only, no USDC). The position NFT is minted straight into **PositionLock**, which can never move it; its fees go to the treasury (N-134) |
 | 5 | `ClubOracle` with signer A and signer B; `PerpEngine` proxy (fee recipient = FeeRouter from initialize); `LiquidityPool` (window keeper, open to public deposits at once); `setPool`, all markets, `setStaking` |
 | 6 | `PerpEngine` ownership to the timelock. The script then reads back on chain that every wiring is in place, the timelock owns every owned contract, the buckets are right, and the deployer holds no role and no $CLBR. If anything is off, the run fails. |
 
@@ -45,7 +45,7 @@ in week 2. No key is ever in a file, an env var or chat.
 | **Clubora Community** | Rabby (owner) | Beneficiary of the community and ecosystem vesting (35%, 36 months) | `CLBR_COMMUNITY` |
 | **Clubora Team** | Rabby (owner) | Beneficiary of the team vesting (15%, 12-month cliff then 36 months) | `CLBR_TEAM` |
 | **Clubora Distribution** | Rabby (owner) | Holds the 10% launch distribution | `CLBR_DISTRIBUTION` |
-| **Clubora Liquidity** | Rabby (owner) | Owns the USDC/$CLBR v4 position NFT | `CLBR_LIQUIDITY` |
+| **Clubora Liquidity** | Rabby (owner) | Receives what the pool range did not take (about 0.1% of the bucket); the position itself is in PositionLock | `CLBR_LIQUIDITY` |
 | `clubora-mainnet-deployer` | fresh keystore on the Mac (`bun scripts/keystore-new.ts clubora-mainnet-deployer`), used once; not the testnet `clubora-deployer` | Runs the launch, then holds no role and no $CLBR (gas only) | the broadcasting account |
 | `clubora-signer-a` | server keystore, cofer-server | Oracle signer A (signs every price, hold and lock) | `ORACLE_SIGNER_A` |
 | `clubora-signer-b` | keystore of its own Linux user, **cofer-server in week 1** (N-132), its own machine from week 2 (N-093) | Oracle signer B, the second signature | `ORACLE_SIGNER_B` |
@@ -194,10 +194,14 @@ Steps:
 
 ClubOracle's signers are fixed at deployment (`immutable`). So the cleaner move keeps signer B's
 **address**: there is no on-chain change, no 48-hour wait, and the oracle and engine stay as they are.
-A new key would mean a new ClubOracle, with the engine's oracle changed through the timelock. On cofer-server, as root:
+A new key would mean a new ClubOracle, with the engine's oracle changed through the timelock. From the Mac (the box
+runs as root on cofer-server, from root's own folder):
 ```
-bash /srv/clubora/mainnet-current/deploy/cofer/move-signer-b.sh <user@new-host>
+cd ~/clubora && scp -q deploy/cofer/move-signer-b.sh cofer-server:/root/move-signer-b.sh && ssh -t cofer-server 'bash /root/move-signer-b.sh <user@new-host>'
 ```
+On the new machine, `<user>` runs signer B and only cofer-server's root reaches it, for the move (the box prints the
+key line; remove it after). The worker's user gets no login there: only a tunnel-only account, `clubora-tunnel`,
+whose key line allows nothing but the forward to signer B's port (the box prints the exact line).
 It refuses if the host is this server. It then:
 1. copies the encrypted keystore, the service bundle and the secret, and checks each fingerprint there;
 2. starts signer B there (type its password there);
@@ -229,7 +233,7 @@ Contracts: `ClubOracle` (two signer keys), `PerpEngine` (UUPS proxy, owner = 48-
 |---|---|
 | `ELYSIUM_TESTNET_RPC_URL` / `ELYSIUM_MAINNET_RPC_URL` | RPC endpoints |
 | `ORACLE_SIGNER_A`, `ORACLE_SIGNER_B` | addresses of the two oracle signer keys (B§7) |
-| `TIMELOCK_PROPOSER` | multisig that schedules upgrades and parameter changes |
+| `TIMELOCK_PROPOSER` | one owner wallet (the project owner) that schedules upgrades and parameter changes; also executor and canceller; every change waits 48 hours on mainnet |
 | `TIMELOCK_EXECUTOR` | executor (defaults to the proposer) |
 | `FEE_RECIPIENT` | FeeRouter (M6), or the treasury until FeeRouter is deployed |
 | `WINDOW_KEEPER` | backend address that opens live-result windows |

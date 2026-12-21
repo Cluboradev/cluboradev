@@ -152,6 +152,38 @@ contract EngineTest is Base {
         engine.liquidate(id);
     }
 
+    /// 2026-12-21 e2e on 46630 ("position 2 not liquidatable ... equity 0.00"): the rule itself holds, a position at
+    /// or below zero equity is always liquidatable; the e2e had read a position the worker's keeper had already
+    /// taken, which reads as gone (owner 0: not liquidatable, equity 0) and cannot be liquidated twice
+    function test_zero_or_negative_equity_is_liquidatable_and_a_taken_position_reads_as_gone() public {
+        uint256 id = openAs(alice, ARS, true, 1_000e6, 200); // collateral 998.4, notional 1,996.8: equity 0 near 50
+        post(ARS, 50e8);
+        assertLe(engine.equityOf(id), 1e6);
+        assertTrue(engine.isLiquidatable(id));
+        post(ARS, 40e8); // under water: equity < 0
+        assertLt(engine.equityOf(id), 0);
+        assertTrue(engine.isLiquidatable(id));
+        uint256 poolBefore = usdc.balanceOf(address(pool));
+        vm.prank(kpr);
+        engine.liquidate(id);
+        assertEq(usdc.balanceOf(kpr), 0); // nothing remaining: no bounty, the trader gets nothing
+        assertEq(usdc.balanceOf(address(pool)) - poolBefore, 998.4e6); // the whole collateral to the pool
+        // taken: reads as gone, and a second liquidation reverts
+        assertFalse(engine.isLiquidatable(id));
+        assertEq(engine.equityOf(id), 0);
+        vm.expectRevert(PerpEngine.Unknown.selector);
+        engine.liquidate(id);
+    }
+
+    /// fuzz: whatever the crash, a position at or below zero equity is liquidatable (both sides)
+    function testFuzz_non_positive_equity_always_liquidatable(uint256 dropPct, bool long, uint256 lev) public {
+        lev = bound(lev, 100, 200);
+        dropPct = bound(dropPct, 1, 99);
+        uint256 id = openAs(alice, ARS, long, 1_000e6, lev);
+        post(ARS, long ? 100e8 * (100 - dropPct) / 100 : 100e8 * (100 + dropPct * 3) / 100);
+        if (engine.equityOf(id) <= 0) assertTrue(engine.isLiquidatable(id));
+    }
+
     function test_not_liquidatable_reverts() public {
         uint256 id = openAs(alice, ARS, true, 1_000e6, 200);
         vm.expectRevert(PerpEngine.NotLiquidatable.selector);

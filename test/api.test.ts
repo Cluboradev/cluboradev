@@ -189,6 +189,16 @@ describe("geo-block at the API (N-119)", () => {
     const geo = await (await app.request("/trpc/app.geo", { headers: { "cf-ipcountry": "US" } })).json();
     expect(geo.result.data).toMatchObject({ enforcedAt: "api", country: "US", allowed: false });
   });
+  test("a Tier 2 amount with a decimal point is a clear 400, not a 500 (review L-22)", async () => {
+    const app = make({ data: {} as never, kv: new MemoryKV(), scales: new ScaleSchedule(() => []), geoBlocked: [], orderEnv: { isMainnet: false, hcAssetIndex: () => undefined, elysium: { chainId: 46630, engine: "0x" + "22".repeat(20), usdc: "0x" + "33".repeat(20) } } }).app;
+    const post = (amount: string) => app.request("/v1/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tier: 2, clubId: "fb:arsenal", side: "long", user: "0x" + "11".repeat(20), amount, leverage: 2 }) });
+    for (const amount of ["1.5", "1000000.0"]) {
+      const r = await post(amount);
+      expect(r.status).toBe(400);
+      expect(JSON.stringify(await r.json())).toContain("whole number");
+    }
+    expect(JSON.stringify(await (await post("1000000")).json())).not.toContain("whole number");
+  });
   test("with the edge header configured, an order without it did not come through the edge: refused (N-130)", async () => {
     const app = mk("cf-ipcountry");
     expect((await order(app)).status).toBe(451);

@@ -20,7 +20,7 @@ interface IPerpEngine {
 
 interface ILiquidityPool {
     // the counterparty to all Tier-2 positions
-    function deposit(uint256 usdc) external returns (uint256 shares);
+    function deposit(uint256 usdc) external returns (uint256 shares); // refused while a result is public but not yet priced (N-133)
     function requestWithdraw(uint256 shares) external; // processed immediately, except inside a live-result window with pool exposure (≤15 min)
     function nav() external view returns (uint256);
 }

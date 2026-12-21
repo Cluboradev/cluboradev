@@ -4,6 +4,13 @@ pragma solidity 0.8.28;
 import {DeployTier2} from "../script/DeployTier2.s.sol";
 import {DeployToken} from "../script/DeployToken.s.sol";
 import {DeployLaunch} from "../script/DeployLaunch.s.sol";
+import {TestnetUSDC} from "../script/DeployTier2.s.sol";
+import {CLBRToken} from "../src/CLBRToken.sol";
+import {CLBRStaking} from "../src/CLBRStaking.sol";
+import {BuybackBurn} from "../src/BuybackBurn.sol";
+import {FeeRouter} from "../src/FeeRouter.sol";
+import {PromotionVotes} from "../src/PromotionVotes.sol";
+import {FanLeagues} from "../src/FanLeagues.sol";
 import {PerpEngine} from "../src/PerpEngine.sol";
 import {TimelockController} from "@openzeppelin/contracts/governance/TimelockController.sol";
 import {Base} from "./Base.t.sol";
@@ -174,6 +181,12 @@ contract DeployScriptsTest is Base {
         vm.setEnv("CLBR_TEAM", vm.toString(makeAddr("team")));
         vm.setEnv("CLBR_DISTRIBUTION", vm.toString(makeAddr("distribution")));
         vm.setEnv("CLBR_LIQUIDITY", vm.toString(makeAddr("liquidity")));
+        // USDC and the Uniswap contracts are pinned to the Elysium ones (src/config/elysium-mainnet.ts)
+        string memory testUsdc = vm.envString("USDC_ADDRESS");
+        vm.expectRevert(bytes("USDC_ADDRESS is not Elysium USDC (src/config/elysium-mainnet.ts)"));
+        s.launch();
+        vm.etch(s.ELYSIUM_USDC(), hex"00");
+        vm.setEnv("USDC_ADDRESS", vm.toString(s.ELYSIUM_USDC()));
         address router = makeAddr("universalRouter");
         vm.setEnv("SWAP_ROUTER", vm.toString(router));
         vm.expectRevert(bytes("SWAP_ROUTER has no code"));
@@ -182,6 +195,16 @@ contract DeployScriptsTest is Base {
         vm.setEnv("PERMIT2", vm.toString(makeAddr("permit2")));
         vm.expectRevert(bytes("PERMIT2 has no code"));
         s.launch();
+        vm.etch(makeAddr("permit2"), hex"00");
+        vm.etch(makeAddr("poolManager"), hex"00");
+        vm.etch(makeAddr("positionManager"), hex"00");
+        vm.setEnv("POOL_MANAGER", vm.toString(makeAddr("poolManager")));
+        vm.setEnv("POSITION_MANAGER", vm.toString(makeAddr("positionManager")));
+        vm.expectRevert(bytes("Uniswap addresses are not the Elysium ones (src/config/elysium-mainnet.ts)"));
+        s.launch();
+        vm.setEnv("POOL_MANAGER", "");
+        vm.setEnv("POSITION_MANAGER", "");
+        vm.setEnv("PERMIT2", vm.toString(makeAddr("permit2-unset")));
         vm.setEnv("CONFIRM_MAINNET", "0");
         vm.expectRevert(bytes("set CONFIRM_MAINNET=99901"));
         s.launch();
@@ -196,6 +219,7 @@ contract DeployScriptsTest is Base {
         vm.chainId(99801);
         vm.setEnv("SWAP_ROUTER", "");
         vm.setEnv("PERMIT2", "");
+        vm.setEnv("USDC_ADDRESS", testUsdc);
 
         uint256 t0 = block.timestamp;
         DeployLaunch.Out memory o = s.launch();
@@ -248,5 +272,65 @@ contract DeployScriptsTest is Base {
         o.engine.setStaking(address(0));
         vm.setEnv("CONFIRM_MAINNET", "0");
         vm.setEnv("TIMELOCK_DELAY_SECONDS", "0");
+        _finishAStoppedLaunch(s);
+    }
+
+    /// @dev N-134 (audit L-15): a run that stopped after step 3 is finished by finishLaunch() from the
+    ///      stopped run's addresses, with the same handover checks
+    function _finishAStoppedLaunch(DeployLaunch s) internal {
+        vm.chainId(99801);
+        vm.setEnv("TIMELOCK_DELAY_SECONDS", "172800");
+        LaunchHarness h = new LaunchHarness();
+        DeployLaunch.Out memory p = h.stepsOneToThree();
+        vm.setEnv("RESUME_TIMELOCK", vm.toString(address(p.timelock)));
+        vm.setEnv("RESUME_CLBR", vm.toString(address(p.clbr)));
+        vm.setEnv("RESUME_COMMUNITY_VESTING", vm.toString(address(p.communityVesting)));
+        vm.setEnv("RESUME_TEAM_VESTING", vm.toString(address(p.teamVesting)));
+        vm.setEnv("RESUME_STAKING", vm.toString(address(p.staking)));
+        vm.setEnv("RESUME_BUYBACK", vm.toString(address(p.buyback)));
+        vm.setEnv("RESUME_FEE_ROUTER", vm.toString(address(p.feeRouter)));
+        vm.setEnv("RESUME_VOTES", vm.toString(address(p.votes)));
+        vm.setEnv("RESUME_LEAGUES", vm.toString(address(p.leagues)));
+        vm.setEnv("RESUME_USDC", vm.toString(p.usdc));
+        // a wrong address is refused before anything is sent
+        vm.setEnv("RESUME_STAKING", vm.toString(address(p.votes)));
+        vm.expectRevert();
+        s.finishLaunch();
+        vm.setEnv("RESUME_STAKING", vm.toString(address(p.staking)));
+        DeployLaunch.Out memory o = s.finishLaunch();
+        assertEq(address(o.clbr), address(p.clbr));
+        assertEq(o.engine.owner(), address(p.timelock));
+        assertEq(o.engine.feeRecipient(), address(p.feeRouter));
+        assertEq(address(o.engine.staking()), address(p.staking));
+        assertEq(o.clbr.balanceOf(makeAddr("liquidity")), 100_000_000e18);
+        // a second finish is refused: the deployer no longer holds the liquidity bucket
+        vm.expectRevert(bytes("the deployer does not hold exactly the liquidity bucket: the stopped run is not at step 4 (ask the dev)"));
+        s.finishLaunch();
+        vm.setEnv("TIMELOCK_DELAY_SECONDS", "0");
+    }
+}
+
+/// @dev runs only steps 1 to 3 of the launch, as a run that stopped at the pool step would leave it
+contract LaunchHarness is DeployLaunch {
+    function stepsOneToThree() external returns (Out memory o) {
+        Roles memory r = roles();
+        Uni memory u = uni();
+        CLBRStaking.Tier[] memory t = tiers();
+        vm.startBroadcast();
+        (, address deployer,) = vm.readCallers();
+        o.usdc = r.usdc == address(0) ? address(new TestnetUSDC()) : r.usdc;
+        address[] memory proposers = new address[](1);
+        proposers[0] = r.proposer;
+        address[] memory executors = new address[](1);
+        executors[0] = r.executor;
+        o.timelock = new TimelockController(timelockDelay(), proposers, executors, address(0));
+        o.clbr = new CLBRToken(deployer, SUPPLY);
+        _buckets(o, r);
+        o.staking = new CLBRStaking(address(o.clbr), o.usdc, address(o.timelock), t);
+        o.buyback = new BuybackBurn(o.usdc, address(o.clbr), _or(u.router), _or(u.permit2), r.buybackKeeper, u.fee, u.tickSpacing);
+        o.feeRouter = new FeeRouter(o.usdc, r.ops, r.treasury, address(o.staking), address(o.buyback));
+        o.votes = new PromotionVotes(address(o.staking), address(o.timelock));
+        o.leagues = new FanLeagues(address(o.staking));
+        vm.stopBroadcast();
     }
 }

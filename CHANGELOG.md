@@ -4,6 +4,43 @@ All notable changes to this project are documented here (Keep a Changelog format
 
 ## Unreleased
 
+### Review fixes of 2026-12-21 (SPEC_NOTES N-133, N-134)
+- **Liquidity pool deposits (N-133).** A deposit is priced at the pool's cash plus what traders owe it
+  (their unrealised losses, up to the margin held), so it cannot buy shares cheaply just before losing
+  positions are closed. Deposits are refused while a result window is open, and while a club the pool
+  holds exposure on is under its match lock. Two new invariants; testnet redeploy in docs/TESTNET.md §6.
+- **Pool position lock (N-134).** The launch mints the USDC/$CLBR v4 position into `PositionLock`, which can
+  never move it; its trading fees go to the treasury. The launch skips a pool set up first at a price no
+  dearer than planned, refuses before sending anything when it is dearer, runs with `--slow`, and can be
+  finished after a failed transaction (`finishLaunch`, `scripts/launch-resume.ts`). The mainnet USDC and
+  Uniswap addresses are pinned. The fork rehearsal runs in CI.
+- **Alerts.** `timelock-scheduled-<id>`: every change scheduled on the timelock. The oracle-senders alert
+  keeps its place across restarts.
+- **Server.** Clubora's Redis has a password. Testnet signer B runs as its own user, not root. Root never
+  runs, writes or installs a file from the clubora user's folders; every root box is sent to `/root` from
+  the Mac. The week-2 signer B move gives the worker's user a tunnel-only account, no login.
+- **Smaller fixes.** Match locks look back past the results catch-up (8 days); a Tier 2 amount with a
+  decimal point gets a clear 400; the staff kit goes out once (Box 13 step 7).
+- **Docs.** "One owner wallet (the project owner)" behind the 48-hour timelock, not a multisig; both
+  signers on cofer-server in week 1, signer B on its own machine from week 2; worst-case window gas.
+
+### V1 readiness (2026-12-12 to 2026-12-17, SPEC_NOTES N-116 to N-132)
+- **Web app (N-116 to N-118, N-120).** The handoff design on the live backend, a test wallet on the test
+  chain, flagships from the backend list.
+- **Geo-block at the API (N-119).** Orders from blocked countries answer 451.
+- **Pool withdrawals paid by the worker (N-121); the fee split sent (N-124).**
+- **Alerts to Telegram (N-122).** Errors and risks to Alert Test, the playbook's format.
+- **Tier 1 on Hyperliquid testnet (N-123); three sources per competition (N-128).**
+- **BuybackBurn on 46630 redeployed (N-125).** Its keeper and router were fixed to the wrong wallet.
+- **One index per deployment (N-126); results applied in order (N-127).**
+- **Two versions (N-129).** V1 on Elysium; V2 the HIP-3 flagship board.
+- **One-run launch (N-130).** `DeployLaunch.s.sol` deploys and hands over to the 48-hour timelock in one
+  run; changes after launch wait 48 hours.
+- **Token and liquidity (N-131).** 1,000,000,000 CLBR, vesting with no admin, a single-sided Uniswap v4 pool,
+  buyback through the Universal Router.
+- **Signers week 1 (N-132).** Both oracle signers on cofer-server as separate users; signer B moves to its
+  own machine in week 2.
+
 ### MIT license headers in the Solidity source (2026-12-20)
 - All 22 Solidity files (contracts, deploy scripts, tests) now carry `SPDX-License-Identifier: MIT`,
   matching the repository's MIT license. They carried `UNLICENSED` before.

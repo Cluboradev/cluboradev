@@ -25,11 +25,12 @@ export function readRun(contractsDir: string, script: string, chainId: number, b
 
 export const created = (run: Run | undefined, name: string) => run?.transactions.find((t) => t.transactionType === "CREATE" && t.contractName === name)?.contractAddress;
 
-export function deployedVars(chainId: number, tier2: Run, token: Run | undefined, wallets: Record<string, string | undefined>) {
+export function deployedVars(chainId: number, tier2: Run, token: Run | undefined, wallets: Record<string, string | undefined>, keptUsdc?: string) {
   const net = networkFor(chainId);
   if (net.mainnet) throw new Error("testnets only");
   const fromBlock = Math.min(...tier2.receipts.map((r) => Number(BigInt(r.blockNumber))));
-  const usdc = created(tier2, "TestnetUSDC");
+  // a Tier-2-only redeploy with USDC_ADDRESS set keeps the test USDC of the record (N-133 redeploy)
+  const usdc = created(tier2, "TestnetUSDC") ?? keptUsdc;
   const engine = created(tier2, "ERC1967Proxy");
   const services = {
     ELYSIUM_CHAIN_ID: String(chainId),
@@ -71,7 +72,9 @@ if (import.meta.main) {
   if (!tier2) throw new Error(`no Tier 2 deploy record for chain ${chainId} (contracts/broadcast/DeployTier2.s.sol/${chainId})`);
   const token = readRun(contractsDir, "DeployToken.s.sol", chainId);
   const addr = (n: string) => (existsSync(join(ROOT, ".wallets", `${n}.addr`)) ? readFileSync(join(ROOT, ".wallets", `${n}.addr`), "utf8").trim() : undefined);
-  const v = deployedVars(chainId, tier2, token, { proposer: addr("clubora-timelock-proposer") });
+  const recFile = join(contractsDir, "deployments", `${chainId}.json`);
+  const keptUsdc = existsSync(recFile) ? (JSON.parse(readFileSync(recFile, "utf8")).contracts?.usdc as string | undefined) : undefined;
+  const v = deployedVars(chainId, tier2, token, { proposer: addr("clubora-timelock-proposer") }, keptUsdc);
   write(`.env.${chainId}`, v.services);
   write(`contracts/.env.${chainId}`, v.contracts);
   for (const [k, x] of [...Object.entries(v.services), ...Object.entries(v.contracts)]) if (/ADDRESS|ORACLE|ENGINE|POOL|USDC|TIMELOCK|STAKING|LEAGUES/.test(k)) console.log(`${k.padEnd(20)} ${x ?? "(not deployed yet)"}`);

@@ -33,6 +33,7 @@ contract Handler is Test {
     uint256 public settled;
     uint256 public failedSettles;
     uint256 public opensWhileLocked;
+    uint256 public depositsWhileLocked;
 
     struct Config {
         MockUSDC usdc;
@@ -83,8 +84,13 @@ contract Handler is Test {
         address x = actors[a % actors.length];
         amt = bound(amt, 1e6, 500_000e6);
         _mint(x, amt);
+        bool lockedExposure;
+        for (uint256 i; i < 3; ++i) {
+            if (oracle.locked(clubs[i]) && engine.netExposure(clubs[i]) != 0) lockedExposure = true;
+        }
         vm.prank(x);
-        pool.deposit(amt);
+        pool.deposit(amt); // a refused deposit reverts the whole call, so nothing below runs
+        if (lockedExposure) depositsWhileLocked++;
     }
 
     function requestWithdraw(uint256 a, uint256 frac) external {
@@ -281,6 +287,44 @@ contract Tier2Invariants is StdInvariant, Base {
         uint256[] memory q = engine.pendingCloses();
         for (uint256 i; i < q.length; ++i) engine.settle(q[i]); // reverts → invariant failure
         assertEq(engine.pendingCloses().length, 0);
+        vm.revertToState(snap);
+    }
+
+    /// N-133: no deposit is accepted while a club the pool holds exposure on is under its match lock.
+    function invariant_no_deposits_while_locked_with_exposure() public view {
+        assertEq(h.depositsWhileLocked(), 0);
+    }
+
+    /// N-133 (LP fairness): a deposit followed in the same block by realising every loss that can be
+    /// realised (liquidations) and a full redemption never returns more than was deposited, so new
+    /// money cannot take value that existing LPs carried (the audit's M-1).
+    function invariant_no_same_block_deposit_gain() public {
+        uint256 snap = vm.snapshotState();
+        address jit = makeAddr("jit-invariant");
+        uint256 amt = 1_000_000e6;
+        usdc.mint(jit, amt);
+        vm.startPrank(jit);
+        usdc.approve(address(pool), amt);
+        try pool.deposit(amt) returns (uint256 s) {
+            vm.stopPrank();
+            uint256 bounties;
+            for (uint256 i; i < h.posCount(); ++i) {
+                uint256 id = h.posIds(i);
+                if (!engine.isLiquidatable(id)) continue;
+                uint256 b0 = usdc.balanceOf(jit);
+                vm.prank(jit);
+                engine.liquidate(id);
+                bounties += usdc.balanceOf(jit) - b0;
+            }
+            uint256 n = pool.requestCount();
+            vm.prank(jit);
+            pool.requestWithdraw(s);
+            if (pool.requestCount() == n) {
+                assertLe(usdc.balanceOf(jit), amt + bounties + 1, "same-block deposit gain");
+            }
+        } catch {
+            vm.stopPrank();
+        }
         vm.revertToState(snap);
     }
 

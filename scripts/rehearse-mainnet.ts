@@ -7,8 +7,12 @@
  * the clock:
  *   1. scripts/check-deploy.ts on the result (bytecode, proxy, every wiring, the 48-hour delay,
  *      signers, keeper, owners, every market);
+ *   0. someone initializes the pool first (its key follows from the deployer's nonce): at a dearer
+ *      price the launch refuses in its simulation and sends nothing; at a cheaper one it carries on
+ *      (N-134, review L-15); the launch runs with --slow, as the operator runs it;
  *   2. the deployer holds no role and no $CLBR; the buckets sit where N-131 puts them; the USDC/$CLBR
- *      v4 pool is open with the single-sided position owned by the liquidity wallet;
+ *      v4 pool is open with the single-sided position held for good by PositionLock, and collecting its
+ *      fees leaves the liquidity unchanged (N-134, review L-16);
  *   3. launch day works at once: both signers post prices, an LP deposits, a holder stakes, a staker
  *      creates a fan league, a trader opens and the fee lands in the FeeRouter, the FeeRouter splits
  *      the fees, and BuybackBurn buys $CLBR through the real Universal Router and burns it;
@@ -24,11 +28,11 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createPublicClient, createWalletClient, defineChain, http, parseAbi, getAddress, keccak256, toHex, encodeFunctionData, encodeAbiParameters, pad, formatEther, type Address, type Hex } from "viem";
+import { createPublicClient, createWalletClient, defineChain, http, parseAbi, getAddress, getContractAddress, zeroAddress, keccak256, toHex, encodeFunctionData, encodeAbiParameters, pad, formatEther, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { devKey } from "../test/helpers/dev-keys.ts";
-import { buildRecord, compilerSettings, readRoles } from "./deploy-record.ts";
-import { checkDeploy, loadArtifacts, viemReader } from "./check-deploy.ts";
+import { buildRecord, compilerSettings, readRoles, positionLockFromRun } from "./deploy-record.ts";
+import { checkDeploy, loadArtifacts, loadLockArtifact, viemReader } from "./check-deploy.ts";
 import { onchainClubId } from "../src/markets/catalog.ts";
 import { envLines } from "./clbr-pool-plan.ts";
 import { ELYSIUM_MAINNET } from "../src/config/elysium-mainnet.ts";
@@ -126,8 +130,32 @@ async function main() {
       STAKING_TIER_MIN: `${1_000n * 10n ** 18n},${10_000n * 10n ** 18n}`,
       STAKING_TIER_DISCOUNT_BPS: "1000,2500",
     };
+    const forgeCmd = ["forge", "script", "script/DeployLaunch.s.sol", "--tc", "DeployLaunch", "--rpc-url", FORK, "--unlocked", "--sender", who.deployer.address, "--broadcast", "--slow"];
+
+    // 0. someone initializes the USDC/$CLBR pool before launch (N-134, review L-15): the timelock is the
+    //    deployer's first creation and $CLBR its second, so the pool key is known in advance
+    const nonce0 = await pub.getTransactionCount({ address: who.deployer.address });
+    const clbrAt = getContractAddress({ from: who.deployer.address, nonce: BigInt(nonce0 + 1) });
+    const is0 = BigInt(clbrAt) < BigInt(U.usdc);
+    const planned = BigInt(poolEnv[`CLBR_POOL_START_SQRT_PRICE_X96_IF${is0 ? 0 : 1}`]!);
+    const key = { currency0: is0 ? clbrAt : U.usdc, currency1: is0 ? U.usdc : clbrAt, fee: Number(poolEnv.CLBR_POOL_FEE), tickSpacing: Number(poolEnv.CLBR_POOL_TICK_SPACING), hooks: zeroAddress } as const;
+    const initAbi = parseAbi(["function initialize((address currency0, address currency1, uint24 fee, int24 tickSpacing, address hooks) key, uint160 sqrtPriceX96) returns (int24)"]);
+    const attacker = acct(15);
+    const frontRun = async (sqrtPriceX96: bigint) => {
+      const hash = await createWalletClient({ account: attacker, chain, transport: http(FORK) }).sendTransaction({ to: U.poolManager, data: encodeFunctionData({ abi: initAbi, functionName: "initialize", args: [key, sqrtPriceX96] }) });
+      if ((await pub.waitForTransactionReceipt({ hash })).status !== "success") throw new Error("the front-run initialize failed");
+    };
+    const snap = (await rpc("evm_snapshot", [])) as string;
+    await frontRun(is0 ? planned * 2n : planned / 2n); // $CLBR dearer than planned
+    const refusedRun = Bun.spawnSync(forgeCmd, { cwd: C, env });
+    const refusedOut = refusedRun.stdout.toString() + refusedRun.stderr.toString();
+    const sentNothing = (await pub.getTransactionCount({ address: who.deployer.address })) === nonce0;
+    check(refusedRun.exitCode !== 0 && /dearer price/.test(refusedOut) && sentNothing, "the pool initialized first at a dearer price: the launch refuses in its simulation and sends nothing (L-15)");
+    await rpc("evm_revert", [snap]);
+    await frontRun(is0 ? planned / 2n : planned * 2n); // $CLBR cheaper than planned
+
     const started = Date.now();
-    const forge = Bun.spawnSync(["forge", "script", "script/DeployLaunch.s.sol", "--tc", "DeployLaunch", "--rpc-url", FORK, "--unlocked", "--sender", who.deployer.address, "--broadcast"], { cwd: C, env });
+    const forge = Bun.spawnSync(forgeCmd, { cwd: C, env });
     const out = forge.stdout.toString();
     if (forge.exitCode !== 0) {
       console.error(out.split("\n").slice(-30).join("\n"), forge.stderr.toString().split("\n").slice(-20).join("\n"));
@@ -140,6 +168,7 @@ async function main() {
     const last = await pub.getBlock({ blockNumber: blocks.reduce((a: bigint, b: bigint) => (b > a ? b : a)) });
     const failed = run.receipts.filter((r: { status: string }) => r.status !== "0x1").length;
     for (const r of run.receipts as { gasUsed: string }[]) addGas("deployer (clubora-deployer)", BigInt(r.gasUsed));
+    check(/initialize skipped/.test(out), "the pool initialized first at a cheaper price: the launch skips initialize and carries on (L-15)");
     check(failed === 0 && /handover checked/.test(out), `launch deploy: ${run.transactions.length} transactions, all succeeded, handover checked by the script (${Math.round((Date.now() - started) / 1000)} s wall time, ${Number(last.timestamp - first.timestamp)} s chain time)`);
 
     // 1. check-deploy on the result
@@ -148,11 +177,12 @@ async function main() {
     const record = buildRecord(MAINNET, run, run, commit, markets, DELAY, 600, 3600) as ReturnType<typeof buildRecord> & { roles?: unknown; compiler?: unknown };
     record.contracts.usdc = U.usdc;
     const roles = await readRoles(pub as never, record.contracts as Record<string, string>, who.proposer.address);
-    Object.assign(record, { roles, compiler: compilerSettings(join(C, "out")), network: "local fork of Elysium mainnet (rehearsal)", usdcIsTestToken: false });
+    Object.assign(record, { roles, compiler: compilerSettings(join(C, "out")), network: "local fork of Elysium mainnet (rehearsal)", usdcIsTestToken: false, positionLock: await positionLockFromRun(pub as never, run) });
     const lines = await checkDeploy({
       record: record as never,
       reader: viemReader(FORK),
       artifacts: loadArtifacts(join(C, "out")),
+      lockArtifact: loadLockArtifact(join(C, "out")),
       markets: markets.clubs,
       expected: { signerA: who.signerA.address, signerB: who.signerB.address, windowKeeper: who.windowKeeper.address, proposer: who.proposer.address },
       compiler: compilerSettings(join(C, "out")),
@@ -178,10 +208,17 @@ async function main() {
     const [community, team] = [created("VestingWallet", 0), created("VestingWallet", 1)];
     const buckets = { deployer: await bal(who.deployer.address), community: await bal(community), team: await bal(team), treasury: await bal(who.treasury.address), distribution: await bal(who.distribution.address), reserve: await bal(c.timelock!), pool: await bal(U.poolManager), liquidityRest: await bal(who.liquidity.address) };
     check(buckets.deployer === 0n && buckets.community === 350n * M && buckets.team === 150n * M && buckets.treasury === 200n * M && buckets.distribution === 100n * M && buckets.reserve === 100n * M, "buckets: community 350M and team 150M in vesting contracts, treasury 200M, launch distribution 100M, V2 and growth reserve 100M with the timelock, deployer 0");
-    check(buckets.pool + buckets.liquidityRest === 100n * M && buckets.pool > 99n * M, `the USDC/$CLBR v4 pool holds ${Number(buckets.pool / 10n ** 18n).toLocaleString("en-US")} $CLBR single-sided (no USDC); the rest went to the liquidity wallet`);
+    check(buckets.pool + buckets.liquidityRest === 100n * M && buckets.pool > 99n * M - 1n, `the USDC/$CLBR v4 pool holds ${Number(buckets.pool / 10n ** 18n).toLocaleString("en-US")} $CLBR single-sided (no USDC); the rest went to the liquidity wallet`);
     const posm = parseAbi(["function ownerOf(uint256) view returns (address)", "function nextTokenId() view returns (uint256)", "function getPositionLiquidity(uint256) view returns (uint128)"]);
     const posId = (await pub.readContract({ address: U.positionManager, abi: posm, functionName: "nextTokenId" })) - 1n;
-    check(getAddress(await pub.readContract({ address: U.positionManager, abi: posm, functionName: "ownerOf", args: [posId] })) === getAddress(who.liquidity.address) && (await pub.readContract({ address: U.positionManager, abi: posm, functionName: "getPositionLiquidity", args: [posId] })) > 0n, `the position (v4 NFT ${posId}) belongs to the liquidity wallet`);
+    const lockAt = created("PositionLock", 0) as Address;
+    const liq0 = await pub.readContract({ address: U.positionManager, abi: posm, functionName: "getPositionLiquidity", args: [posId] });
+    check(getAddress(await pub.readContract({ address: U.positionManager, abi: posm, functionName: "ownerOf", args: [posId] })) === getAddress(lockAt) && liq0 > 0n, `the position (v4 NFT ${posId}) is held by PositionLock, which has no way to move it (L-16)`);
+    const collect = await createWalletClient({ account: attacker, chain, transport: http(FORK) }).sendTransaction({ to: lockAt, data: encodeFunctionData({ abi: parseAbi(["function collectFees(uint256)"]), functionName: "collectFees", args: [posId] }) });
+    const collected = (await pub.waitForTransactionReceipt({ hash: collect })).status === "success";
+    const liq1 = await pub.readContract({ address: U.positionManager, abi: posm, functionName: "getPositionLiquidity", args: [posId] });
+    const stillLocked = getAddress(await pub.readContract({ address: U.positionManager, abi: posm, functionName: "ownerOf", args: [posId] })) === getAddress(lockAt);
+    check(collected && liq1 === liq0 && stillLocked, "anyone can collect the position's fees to the treasury; the liquidity and the owner stay the same");
 
     // 3. launch day, no clock moved
     const t0 = (await pub.getBlock()).timestamp;

@@ -139,6 +139,10 @@ const abi = parseAbi([
   "function MAX_TRACKED_WINDOWS() view returns (uint256)",
   "function MIN_NAV_PER_SHARE_INV() view returns (uint256)",
   "function trackedWindows() view returns (uint256)",
+  "function depositNav() view returns (uint256)",
+  "function nav() view returns (uint256)",
+  "function positionManager() view returns (address)",
+  "function ownerOf(uint256) view returns (address)",
   "function markets(bytes32) view returns (bool listed, bytes32 sport, uint256, uint256, uint256, uint256, int256, int256, int256, uint64)",
 ]);
 
@@ -149,8 +153,19 @@ export interface Reader {
   read(a: Address, fn: string, args?: unknown[]): Promise<unknown>;
 }
 
+/** the pool position lock (N-134): on mainnet the real Uniswap v4 position, on 46630 a test position NFT */
+export interface PositionLockRecord {
+  address: Address;
+  positionManager: Address;
+  positionId: string;
+  feeRecipient: Address;
+  note?: string;
+}
+
 export interface CheckInput {
   record: DeployRecord;
+  /** PositionLock's deployed code from contracts/out (needed when the record has a positionLock) */
+  lockArtifact?: Artifact;
   reader: Reader;
   artifacts: Record<keyof DeployRecord["contracts"], Artifact>;
   markets: string[];
@@ -309,6 +324,20 @@ export async function checkDeploy(i: CheckInput): Promise<Line[]> {
   const floor = await attempt(async () => (await r.read(c.liquidityPool, "MIN_NAV_PER_SHARE_INV")) as bigint);
   add(floor === 1_000_000_000_000n, "LP deposit floor", typeof floor === "bigint" ? `deposits refused below 1/${floor} USDC unit per share` : `not readable (deployed before N-115?): ${floor.message.split("\n")[0]}`);
 
+  // deposits priced at the marked value and refused while a result is public but not priced (N-133)
+  const dn = await attempt(async () => [(await r.read(c.liquidityPool, "depositNav")) as bigint, (await r.read(c.liquidityPool, "nav")) as bigint]);
+  add(Array.isArray(dn) && dn[0]! >= dn[1]!, "LP deposits at the marked value", Array.isArray(dn) ? `depositNav ${dn[0]} >= nav ${dn[1]} (N-133)` : `not readable (deployed before N-133?): ${dn.message.split("\n")[0]}`);
+
+  // the pool position held for good by PositionLock (N-134)
+  const lock = (i.record as { positionLock?: PositionLockRecord }).positionLock;
+  if (lock) {
+    const live = await r.code(lock.address);
+    add(!!i.lockArtifact && codeMatch(live, i.lockArtifact) !== "differs" && !!live && live !== "0x", "code positionLock", `${lock.address} vs out/PositionLock.sol/PositionLock.json`);
+    const owner = await attempt(() => r.read(lock.positionManager, "ownerOf", [BigInt(lock.positionId)]));
+    add(eq(owner, lock.address), "pool position held by PositionLock", `position ${lock.positionId} on ${lock.positionManager}: owner ${owner instanceof Error ? owner.message.split("\n")[0] : owner}${lock.note ? ` (${lock.note})` : ""}`);
+    add(eq(await attempt(() => r.read(lock.address, "positionManager")), lock.positionManager) && eq(await attempt(() => r.read(lock.address, "feeRecipient")), lock.feeRecipient), "PositionLock wiring", `fees to ${lock.feeRecipient}`);
+  }
+
   // markets (test chains also list the e2e test market)
   let listed = 0;
   const unlisted: string[] = [];
@@ -328,6 +357,14 @@ export function loadArtifacts(outDir: string): Record<keyof DeployRecord["contra
     res[k] = { object: j.deployedBytecode.object, immutableReferences: j.deployedBytecode.immutableReferences ?? {} };
   }
   return res;
+}
+
+/** PositionLock's deployed code, when the build has it (N-134) */
+export function loadLockArtifact(outDir: string): Artifact | undefined {
+  const f = join(outDir, "PositionLock.sol", "PositionLock.json");
+  if (!existsSync(f)) return undefined;
+  const j = JSON.parse(readFileSync(f, "utf8"));
+  return { object: j.deployedBytecode.object, immutableReferences: j.deployedBytecode.immutableReferences ?? {} };
 }
 
 export function viemReader(rpc: string): Reader {
@@ -366,6 +403,7 @@ if (import.meta.main) {
     record,
     reader: viemReader(rpc),
     artifacts,
+    lockArtifact: loadLockArtifact(join(root, "contracts", "out")),
     markets: [...JSON.parse(readFileSync(join(root, "contracts", "script", "markets.json"), "utf8")).clubs, ...(networkFor(record.chainId).mainnet ? [] : (record.markets?.testOnly ?? [LEGACY_TEST_MARKET]))],
     expected: { signerA: addr("clubora-signer-a"), signerB: addr("clubora-signer-b"), windowKeeper: addr("clubora-window-keeper"), proposer: addr("clubora-timelock-proposer") },
     compiler: compilerSettings(join(root, "contracts", "out")),

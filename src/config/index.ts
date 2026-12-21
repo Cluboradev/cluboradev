@@ -19,6 +19,8 @@ const Env = z.object({
   ELYSIUM_ENGINE: z.string().default(""),
   ELYSIUM_POOL: z.string().default(""),
   ELYSIUM_USDC: z.string().default(""),
+  // the timelock that owns the contracts: a scheduled change raises an alert (review L-27)
+  TIMELOCK: z.string().default(""),
   // HyperCore (Tier 1)
   HL_API_URL: z.string().default("https://api.hyperliquid-testnet.xyz"),
   HL_DEX: z.string().default(""),

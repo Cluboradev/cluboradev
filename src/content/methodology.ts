@@ -24,7 +24,7 @@ export interface Methodology {
 /** The spec's honest limits (B§12, Overview) plus those of this build (SPEC_NOTES N-091 to N-100). */
 export const HONEST_LIMITS: string[] = [
   "Internal review only, not independently audited. The contracts and services have had an internal review, not an audit by an independent firm.",
-  "The oracle is trusted, not trustless. Every price post, HOLD and match lock needs two signatures from keys kept on separate machines. Public result logs and ratings anyone can recompute make it transparent, not cryptographically proven. If both keys were taken, the contract still limits each club to one post per 10 minutes, each at most 15% from the last.",
+  "The oracle is trusted, not trustless. Every price post, HOLD and match lock needs two signatures from two separate keys. In the first week after launch both keys run on one server, as two separate users; from the second week the second key runs on its own machine. Public result logs and ratings anyone can recompute make it transparent, not cryptographically proven. If both keys were taken, the contract still limits each club to one post per 10 minutes, each at most 15% from the last.",
   "Match locks follow the published kick-off times. A match moved at short notice, or a result not applied within 6 days of the lock starting, can leave a gap: the lock lapses and opens resume at the last posted price.",
   "Tier 1 (the HIP-3 order book) stays open during a match, with the price frozen until full time, as the spec says. Only Tier 2 stops new positions during the match lock.",
   "Pool risk. Liquidity providers are the counterparty on Tier 2. A season where favourites keep winning can cost the pool. Exposure caps bound this but do not remove it.",

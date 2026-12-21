@@ -3,7 +3,7 @@
  * contracts/deployments/<chain>.json (`sourceVerified`). Reads only public data and sends only source
  * code and addresses to Sourcify; no key is used.
  *   bun scripts/verify-sourcify.ts 99901        mainnet: the DeployLaunch run
- *   bun scripts/verify-sourcify.ts 46630        a test chain: the DeployTier2 and DeployToken runs
+ *   bun scripts/verify-sourcify.ts 46630        a test chain: the DeployTier2 and DeployToken runs, and DemoPositionLock if run
  * Run from the repo root after `forge build` of the same commit as the deploy. Each contract is sent with
  * `forge verify-contract --verifier sourcify`, then read back from Sourcify's API: "exact_match" (also the
  * metadata) or "match" (the bytecode) passes. Prints one line per contract and exits 1 if any did not match.
@@ -41,6 +41,9 @@ if (import.meta.main) {
   if (!chainId) throw new Error("usage: bun scripts/verify-sourcify.ts <chain id>");
   const runs = (chainId === 99901 ? ["DeployLaunch.s.sol"] : ["DeployTier2.s.sol", "DeployToken.s.sol"]).map((f) => readRun(C, f, chainId) as Run | undefined);
   if (runs.some((r) => !r)) throw new Error(`no broadcast record for chain ${chainId}`);
+  // test chains: the position lock demo (N-134), when it was run
+  const demo = chainId === 99901 ? undefined : readRun(C, "DemoPositionLock.s.sol", chainId);
+  if (demo) runs.push(demo as Run);
   const list = createdContracts(runs as Run[]);
   const results: Record<string, string> = {};
   for (const { name, address } of list) {

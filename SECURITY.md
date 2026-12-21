@@ -20,9 +20,16 @@ to every report.
 ## Roles and limits
 
 - **Oracle signers.** Every price post, HOLD and match lock needs two signatures. Signer A is a
-  keystore in the worker. Signer B is its own service on a separate machine with its own keystore,
-  reached over an SSH tunnel with an authenticated request. It checks each request against the
-  chain before signing. Each key is held on one machine only.
+  keystore in the worker. Signer B is its own service with its own keystore and password, reached
+  with an authenticated request; it checks each request against the chain before signing.
+  - **Week 1 of V1: both signers run on cofer-server** (owner decision N-132), as two separate
+    Linux users that cannot read each other's keystore. Only the worker's user may connect to
+    signer B's port. One machine is a weaker split than two: whoever takes that machine over
+    as root holds both keys.
+  - **From week 2, signer B runs on its own machine** (`move-signer-b.sh`, same address, no
+    on-chain change). The worker's user then reaches it only through a tunnel-only SSH account
+    that allows no login.
+  - On the test chain 46630, signer B runs on cofer-server as its own user as well.
 - **On-chain limits** apply whoever signs. ClubOracle refuses a post more than 15% from the club's
   last price, or within its post interval of the last post for that club. So on mainnet even both
   keys together move a club at most 15% per 10 minutes.
@@ -35,10 +42,14 @@ to every report.
 - **Timelock.** The PerpEngine owner is a TimelockController; only the timelock proposer can
   schedule a change. The delay is **48 hours on mainnet**, enforced by the deploy script. On the
   test chain (46630) it is **0 seconds**, so changes can be tried quickly.
+- **Owner wallet.** On mainnet the timelock's proposer, executor and canceller is **one owner
+  wallet (the project owner)**, an ordinary wallet, not a multisig (N-130). Every change it schedules
+  is public on chain at once (`CallScheduled`) and waits the 48 hours; the `timelock-scheduled` alert
+  tells the team the minute it is scheduled, so there are two days to react before it can run. On the test chains the proposer is a
+  keystore.
 - **Post interval.** ClubOracle's minimum time between posts for one club is set at deployment:
   **exactly 10 minutes on mainnet**, enforced by the deploy script, and **30 seconds on the test
-  chains** (46630, 99801), so test runs finish in minutes. The test chain has no
-  multisig wallet contracts, so its proposer is a keystore; on mainnet it will be a multisig.
+  chains** (46630, 99801), so test runs finish in minutes.
 - **Lock gap.** ClubOracle's least time between the end of one match lock and the start of the
   next for a club is also set at deployment: **exactly 1 hour on mainnet**, enforced by the deploy
   script and checked by check-deploy, and **60 seconds on the test chains**, so a test run never
@@ -53,11 +64,22 @@ to every report.
   `openWindow` prunes up to 8 closed ones, anyone can call `prune(n)`, and a 129th window is
   refused until some close (`TooManyWindows`; the keeper then sends `prune`). So a withdrawal never
   scans more than 128 windows, however long the pool sits idle: about 0.19M gas after 3,000 idle
-  windows and under 2M in the worst case (128 windows held open), against a 32M per-transaction
-  cap (N-114, `test/WindowBounds.t.sol`). If signer B is down for days, locks are not released and
+  windows. The worst case is 128 windows held open on 128 different clubs: `requestWithdraw` about
+  3.18M gas, `processWithdraw` about 5.23M and `prune(128)` about 1.90M, all under a sixth of the 32M
+  per-transaction cap (N-114, `test/WindowBounds.t.sol`). If signer B is down for days, locks are not released and
   windows stay open: at about 28 a day the list fills in about 4.6 days, after which new windows
   are refused (and a withdrawal request does not wait for them) until locks are released; part of
   the outage cost below.
+- **Deposits at the marked value (N-133).** A deposit is priced at the pool's cash plus what
+  traders currently owe it (their unrealised losses, up to the margin the engine holds), not at the
+  lower settled value, so a deposit cannot buy shares cheaply just before losing positions are closed.
+  Deposits are also refused while a result window is open, and while a club the pool holds exposure
+  on is under its match lock (the result may already be public but not yet priced). Withdrawals
+  keep their own rules. Each test that bought shares before a known price move now ends with no gain
+  (`test/DepositPricing.t.sol`, two invariants in `test/Invariants.t.sol`).
+- **Pool position lock (N-134).** The launch mints the USDC/$CLBR Uniswap v4 position straight
+  into `PositionLock`, which has no owner and no way to move the position or take liquidity out; its
+  only call sends the position's trading fees to the treasury.
 - **Deposit floor (N-115).** LiquidityPool refuses deposits once a share is worth less than 1e-12
   USDC units (a millionth of the first deposit's price): the pool's cash is then almost all owed to
   traders, so a deposit would only back their claims and take over the pool's shares, and share
@@ -79,7 +101,10 @@ to every report.
   `internal error` (the server log keeps the detail), whatever NODE_ENV is set to (N-114).
 - **Buy-and-burn keeper.** It can only trigger a swap of USDC for $CLBR through the router fixed at
   deployment, to the contract itself: at most 10% of the balance, once an hour, with a minimum
-  output. Everything bought is burned.
+  output. Everything bought is burned. The keeper (queued update 08) takes the minimum output not
+  from the pool price of the moment: never above the owner's maximum price, never more than 3% above
+  its own 30-minute record of the pool price, and never below the simulated buy less 1%. The swap's
+  deadline is the block's own time; the minimum output is what bounds the price.
 - **Liquidation and settling** queued closes are open to anyone; the keeper service is one caller.
 
 ## $CLBR

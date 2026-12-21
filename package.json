@@ -2,6 +2,8 @@
   "name": "clubora",
   "type": "module",
   "private": true,
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [],
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",

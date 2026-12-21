@@ -77,6 +77,29 @@ describe.skipIf(!have)("e2e script on a local 46630 chain", () => {
     expect(used.filter((r) => !r.pass)).toEqual([]);
   }, 240_000);
 
+  test("the worker's keeper liquidating first (between a post and the next read) still passes both liquidation steps", async () => {
+    // reproduces 2026-12-21 on 46630: the server worker's keeper took the position right after a price post; the
+    // step then read a deleted position (isLiquidatable false, equity 0) and failed "not liquidatable ... equity 0.00"
+    const { createWalletClient, parseAbi } = await import("viem");
+    const { perpEngineAbi } = await import("../src/chain/abi.ts");
+    const other = createWalletClient({ account: signerA!, transport: http(RPC) });
+    let tookIt = 0;
+    const workerKeeper = async () => {
+      const n = (await pub.readContract({ address: addrs.engine, abi: parseAbi(["function nextPosId() view returns (uint256)"]), functionName: "nextPosId" })) as bigint;
+      for (let id = 1n; id < n; id++) {
+        if (!(await pub.readContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [id] }))) continue;
+        await pub.waitForTransactionReceipt({ hash: await other.writeContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "liquidate", args: [id], chain: null }) });
+        tookIt++;
+      }
+    };
+    const logs: string[] = [];
+    const res = await runE2E(deps(logs, { afterCrashPost: workerKeeper }));
+    expect(tookIt).toBeGreaterThan(0);
+    expect(res.filter((r) => !r.pass)).toEqual([]);
+    expect(logs.find((l) => l.includes("liquidating price"))).toContain("a keeper already took it");
+    expect(logs.find((l) => l.includes("keeper liquidation"))).toContain(`liquidated by ${signerA!.address}`);
+  }, 240_000);
+
   test("oracle client: 30 live posts in one pass go out back to back and all land; the next pass reads nothing", async () => {
     const { ElysiumOracleClient } = await import("../src/oracle/elysium.ts");
     const { onchainClubId } = await import("../src/markets/catalog.ts");

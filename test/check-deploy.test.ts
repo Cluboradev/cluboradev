@@ -52,6 +52,8 @@ function chain(over: { code?: Partial<Record<string, Hex>>; wire?: Record<string
       if (fn === "STAKE_LOCK") return over.stakeLock ?? 604_800n;
       if (fn === "MAX_TRACKED_WINDOWS") return 128n;
       if (fn === "MIN_NAV_PER_SHARE_INV") return 1_000_000_000_000n;
+      if (fn === "depositNav") return 1_000_000n;
+      if (fn === "nav") return 1_000_000n;
       if (fn === "trackedWindows") return 3n;
       return wires[`${addr}.${fn}`];
     },

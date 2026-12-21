@@ -1,0 +1,47 @@
+# The mainnet launch rehearsal (scripts/rehearse-mainnet.ts): forks Elysium mainnet 99901 locally with
+# anvil and runs the real launch deploy, launch day and the 48-hour check on the fork. Nothing is sent
+# to the real chain; every role is a public development account. Runs on changes to the launch path,
+# weekly (the live Uniswap and USDC contracts it uses can change), and by hand.
+# Every action is pinned to a full commit SHA (the tag is in the comment); read-only token; no persisted credentials.
+name: rehearsal
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contracts/src/**"
+      - "contracts/script/**"
+      - "scripts/rehearse-mainnet.ts"
+      - "scripts/check-deploy.ts"
+      - "scripts/deploy-record.ts"
+      - "scripts/clbr-pool-plan.ts"
+      - "src/config/elysium-mainnet.ts"
+      - ".github/workflows/rehearsal.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mainnet-fork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.8.7
+      - name: Foundry dependencies (pinned tags)
+        working-directory: contracts
+        run: sh install-deps.sh
+      - name: Install (frozen lockfile)
+        run: bun install --frozen-lockfile
+      - name: Build
+        working-directory: contracts
+        run: forge build
+      - name: Rehearse the mainnet launch on a local fork
+        run: bun scripts/rehearse-mainnet.ts

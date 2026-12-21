@@ -30,6 +30,9 @@ export const LOCK = {
   /** how far ahead a lock is set before kickoff (it holds no trade until it begins) */
   lookaheadS: 6 * 86_400,
   maxS: 6 * 86_400,
+  /** how far back fixtures are loaded: past the results catch-up's reach (CATCHUP.maxDays, 7 days),
+   *  so a result applied late still gets its club locked until the price has converged (review L-17) */
+  lookbackS: 8 * 86_400,
   gapS: 3600,
   extendS: 2 * 3600,
   extendWhenLeftS: 30 * 60,
@@ -225,10 +228,10 @@ export async function runLockPass(d: {
   return { done, failed };
 }
 
-/** fixtures of the given clubs from 6 days back to the lookahead, with whether each result is applied */
+/** fixtures of the given clubs from LOCK.lookbackS (8 days) back to the lookahead, with whether each result is applied */
 export async function loadLockFixtures(db: Db, clubs: string[], now = new Date()): Promise<LockFixture[]> {
   if (!clubs.length) return [];
-  const from = new Date(now.getTime() - LOCK.maxS * 1000);
+  const from = new Date(now.getTime() - LOCK.lookbackS * 1000);
   const to = new Date(now.getTime() + LOCK.lookaheadS * 1000);
   const rows = await db
     .select({ id: fixtures.id, sport: fixtures.sport, home: fixtures.home, away: fixtures.away, startTs: fixtures.startTs, status: fixtures.status })

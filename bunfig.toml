@@ -1,2 +1,6 @@
+[install]
+# a new package version is installed only once it has been public for 3 days (playbook 02 §4)
+minimumReleaseAge = 259200
+
 [test]
 root = "test"

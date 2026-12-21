@@ -3,7 +3,7 @@ import { MemoryKV } from "../src/infra/kv.ts";
 import { Alerter, alerterFromEnv, OUTBOX_KEY, POSTS_PER_MINUTE, REPEAT_ACT_MS, RPC_QUIET_MS } from "../src/alerts/alerter.ts";
 import { alertMessage, clearedMessage, hideAddresses } from "../src/alerts/format.ts";
 import { redact, TelegramClient } from "../src/alerts/telegram.ts";
-import { ApiErrors, checkMissingResults, checkGas, checkKeeper, checkLocks, checkLoops, checkOracleSenders, checkPosts, checkSignerB, checkWorkerBeat, LIMITS, RpcWatch } from "../src/alerts/checks.ts";
+import { ApiErrors, checkMissingResults, checkGas, checkKeeper, checkLocks, checkLoops, checkOracleSenders, checkPosts, checkTimelockSchedules, checkSignerB, checkWorkerBeat, LIMITS, RpcWatch } from "../src/alerts/checks.ts";
 import { setEnv } from "../scripts/alert-setup.ts";
 
 const CHAIN = 46630;
@@ -216,6 +216,18 @@ describe("alerts: checks", () => {
     expect(open["oracle-post-unusual-abababab"]!.level).toBe("act");
     expect(open["oracle-post-unusual-abababab"]!.alert.what).toContain("not by Clubora's pusher");
     await checkOracleSenders(t.al, [{ tx, from: `0x${"99".repeat(20)}`, what: "price post", seenAt: 1_000 }], 1_000 + 24 * 3600_000);
+    expect(await t.al.open()).toEqual({});
+  });
+
+  test("a change scheduled on the timelock is 🔴 and stays open until its delay has passed (review L-27)", async () => {
+    const t = setup();
+    const s = { id: `0x${"cd".repeat(32)}`, target: `0x${"22".repeat(20)}`, selector: "0x3659cfe6", readyAt: 1_000 + 172_800, tx: `0x${"ef".repeat(32)}` };
+    await checkTimelockSchedules(t.al, [s], 1_000);
+    const open = await t.al.open();
+    expect(Object.keys(open)).toEqual(["timelock-scheduled-cdcdcdcd"]);
+    expect(open["timelock-scheduled-cdcdcdcd"]!.level).toBe("act");
+    expect(open["timelock-scheduled-cdcdcdcd"]!.alert.what).toContain("0x3659cfe6");
+    await checkTimelockSchedules(t.al, [s], 1_000 + 172_800);
     expect(await t.al.open()).toEqual({});
   });
 

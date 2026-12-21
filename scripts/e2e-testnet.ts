@@ -72,6 +72,8 @@ export interface E2EDeps {
   advance?: (s: number) => Promise<void>;
   log?: (s: string) => void;
   params?: Partial<typeof E2E>;
+  /** tests only: runs after each price post of the liquidating step (stands in for the worker's own keeper) */
+  afterCrashPost?: () => Promise<void>;
 }
 
 export interface StepResult {
@@ -327,24 +329,38 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
       throw new Error(`position ${pos.queued} not settled within ${P.keeperWaitMs / 1000} s`);
     });
 
-  // 8. 15% steps, one interval apart, until the other long is liquidatable
+  // 8. 15% steps, one interval apart, until the other long is liquidatable. The worker's own keeper
+  // (DRY_RUN=0 on the server) may liquidate it between a post and the next read: the position is then
+  // gone (isLiquidatable false, equityOf 0), so a Liquidated event for it counts as liquidatable and taken
+  // (2026-12-21: the server's keeper took position 2 first and the step reported "equity 0.00")
+  const liquidatedEv = async () => {
+    const logs = await pub.getContractEvents({ address: d.engine, abi: perpEngineAbi, eventName: "Liquidated", args: { posId: pos.liquidated }, fromBlock });
+    return logs[0] as { args: { keeper: Address; remaining: bigint; bounty: bigint } } | undefined;
+  };
   const crashedOk = await step("liquidating price", async () => {
     let px = resultPx;
+    let refused = false;
     for (let i = 0; i < P.maxCrashSteps; i++) {
       if (await pub.readContract({ address: d.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [pos.liquidated] })) break;
+      if (await liquidatedEv()) break;
       if (i === 0) {
         await waitInterval();
         const [cur] = await priceOf();
         const e = await simulatePost((cur * 84n) / 100n, (await lastRid()) + 1n);
         if (e !== "MoveTooLarge") throw new Error(`a 16% step gave "${e || "no revert"}", not MoveTooLarge`);
         log("  a 16% step is refused (MoveTooLarge)");
+        refused = true;
       }
       px = await postPx(px * 0.85);
       log(`  posted ${px}`);
+      await d.afterCrashPost?.();
     }
+    const how = refused ? `stepped ${resultPx} → ${px} in 15% steps ${INTERVAL_S} s apart; a 16% step refused (MoveTooLarge)` : `liquidatable at the result price ${resultPx} (no step needed)`;
+    const taken = await liquidatedEv();
+    if (taken) return `${how}; position ${pos.liquidated} became liquidatable and a keeper already took it (remaining ${fmt(taken.args.remaining)} tUSDC)`;
     const eq = await equityOf(pos.liquidated);
     if (!(await pub.readContract({ address: d.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [pos.liquidated] }))) throw new Error(`position ${pos.liquidated} not liquidatable at ${px} (equity ${fmt(eq)})`);
-    return `stepped ${resultPx} → ${px} in 15% steps ${INTERVAL_S} s apart; a 16% step refused (MoveTooLarge); position ${pos.liquidated} equity ${fmt(eq)} tUSDC, liquidatable`;
+    return `${how}; position ${pos.liquidated} equity ${fmt(eq)} tUSDC, liquidatable`;
   });
 
   // 9. the liquidator keeper takes it (the script's own keeper pass, or the worker's)
@@ -353,8 +369,7 @@ export async function runE2E(d: E2EDeps): Promise<StepResult[]> {
       const idx = new ElysiumIndexer(new MemoryKV(), pub, d.engine, fromBlock);
       const until = Date.now() + P.keeperWaitMs;
       while (Date.now() < until) {
-        const logs = await pub.getContractEvents({ address: d.engine, abi: perpEngineAbi, eventName: "Liquidated", args: { posId: pos.liquidated }, fromBlock });
-        const ev = logs[0] as { args: { keeper: Address; remaining: bigint; bounty: bigint } } | undefined;
+        const ev = await liquidatedEv();
         if (ev) return `position ${pos.liquidated} liquidated by ${getAddress(ev.args.keeper) === getAddress(liq.address) ? "clubora-liquidator" : ev.args.keeper}: remaining ${fmt(ev.args.remaining)}, bounty ${fmt(ev.args.bounty)} tUSDC`;
         await idx.sync();
         const r = await liquidationPass({ indexer: idx, publicClient: pub, sender: liqSender, engine: d.engine, dryRun: false });

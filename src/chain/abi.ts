@@ -66,6 +66,8 @@ export const perpEngineAbi = parseAbi([
 export const liquidityPoolAbi = parseAbi([
   "event ProfitPaid(address indexed to, uint256 owed, uint256 paid)",
   "error WindowOpen()",
+  "error MatchLocked()",
+  "error SharePriceTooLow()",
   "error BadWindow()",
   "error NotKeeper()",
   "error TooManyWindows()",

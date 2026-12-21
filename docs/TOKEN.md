@@ -30,7 +30,7 @@ returned to stakers as a USDC rebate. **Not an investment, no promised return.**
 | Treasury | 20% | 200,000,000 | at launch | the owner's **Clubora Treasury** wallet (Rabby) |
 | Team | 15% | 150,000,000 | 12-month cliff, then linear over 36 months | a `VestingWallet` for the owner's **Clubora Team** wallet |
 | Launch distribution | 10% | 100,000,000 | at launch | the owner's **Clubora Distribution** wallet (Rabby) |
-| Liquidity | 10% | 100,000,000 | at launch, in the USDC/$CLBR pool | a Uniswap v4 position owned by the **Clubora Liquidity** wallet |
+| Liquidity | 10% | 100,000,000 | at launch, in the USDC/$CLBR pool | a Uniswap v4 position held for good by **PositionLock** (N-134) |
 | V2 and growth reserve | 10% | 100,000,000 | locked until used | the 48-hour **TimelockController**: any use is a scheduled, public proposal |
 
 Vesting is by contract: OpenZeppelin `VestingWallet` (a month = 365.25 / 12 days). There is no admin
@@ -46,9 +46,16 @@ up into the range and the pool fills with USDC.
 - The plan: `bun scripts/clbr-pool-plan.ts [--start 0.001] [--upper 100]` prints the `CLBR_POOL_*` values.
 - Default start: 0.001 USDC per CLBR, range up to 0.1. The owner may change the start and the upper
   multiple before launch.
-- The position NFT belongs to the Clubora Liquidity wallet.
-- Rehearsed on the fork: the pool held 99,900,000 CLBR at the start. The rest of the bucket (planning
-  margin) went to the liquidity wallet.
+- **The position is locked for good** (N-134). The launch mints it straight into `PositionLock`
+  ([`contracts/src/PositionLock.sol`](../contracts/src/PositionLock.sol)), which has no owner, no admin
+  and no way to move the position or take liquidity out. Its only call collects the trading fees
+  the position collected, and those always go to the treasury.
+- Rehearsed on the fork: the pool held 99,900,000 CLBR at the start, the position sat in PositionLock,
+  and collecting its fees left the liquidity unchanged. The rest of the bucket (planning margin, about
+  100,000 CLBR) went to the Clubora Liquidity wallet.
+- If someone sets up the pool before launch (its key can be worked out in advance), the launch carries
+  on when the price they set is no dearer than planned, and refuses before sending anything when it is
+  dearer (then a different fee tier is used; docs/LAUNCH-DAY.md Box 6b).
 
 ## Buyback and burn on Uniswap v4 (N-131)
 
@@ -61,7 +68,11 @@ The limits are the same as before:
 - the 5% share;
 - at most 10% of the USDC it holds per buy;
 - at most one buy an hour;
-- a minimum output on every buy. The keeper quotes by simulating the buy and allows 1% slippage.
+- a minimum output on every buy, not taken from the pool price of the moment (review L-23): the highest
+  of the owner's maximum price (`BUYBACK_MAX_PRICE_USDC`), 3% above the keeper's own 30-minute record of
+  the pool price, and the buy simulated now less 1%. Above either price limit the keeper waits; with no
+  maximum price set it does not buy. The swap's deadline is the block's own time, so the minimum output
+  is what bounds the price.
 
 The keeper picks only the amount and the minimum. The contract builds the swap, so the output always
 comes back to it and is burned.
@@ -76,7 +87,8 @@ The test chain 46630 has no Uniswap. Its BuybackBurn is the earlier V2-router ve
 
 `src/config/elysium-mainnet.ts`: USDC `0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65`, Universal Router,
 Permit2, v4 PoolManager, v4 PositionManager `0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518`. These were
-read from the chain on 2026-12-17, and the launch refuses any of them without code. **The owner
-confirms the USDC address** (the 6-decimal "USDC" most Elysium v4 pools pair with) before launch.
+read from the chain on 2026-12-17. The USDC address was confirmed by the owner (N-132): 6 decimals, the
+USDC most Elysium v4 pools pair with. On 99901 the launch script refuses any USDC, Universal Router,
+Permit2, PoolManager or PositionManager other than these, and any of them without code (N-134).
 
 Clubora is not affiliated with any club, league, team, player, tour or governing body.
