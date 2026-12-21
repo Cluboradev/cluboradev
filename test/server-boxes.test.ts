@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The server boxes run as root. Root never reads, writes, moves, removes or changes the owner of a path in
@@ -8,7 +8,9 @@ import { join } from "node:path";
 // reaches a command line unchecked (review L-31).
 
 const DIR = join(import.meta.dir, "..", "deploy", "cofer");
-const boxes = readdirSync(DIR).filter((f) => f.endsWith(".sh"));
+// the boxes are in the private repo only; the published copy of this test skips
+const PRIVATE = existsSync(DIR);
+const boxes = PRIVATE ? readdirSync(DIR).filter((f) => f.endsWith(".sh")) : [];
 const read = (f: string) => readFileSync(join(DIR, f), "utf8");
 
 /** user-owned folders, by the variable names the boxes use for them */
@@ -43,7 +45,7 @@ function asBlockLines(src: string): Set<number> {
   return inside;
 }
 
-describe("server boxes: root never works on user-owned paths itself (L-21, L-30)", () => {
+describe.skipIf(!PRIVATE)("server boxes: root never works on user-owned paths itself (L-21, L-30)", () => {
   for (const f of boxes) {
     test(f, () => {
       const src = read(f);
@@ -98,7 +100,7 @@ async function runChecks(file: string, oracle: string, rpc: string): Promise<str
   return (await new Response(p.stdout).text()).trim();
 }
 
-describe("signer B's oracle and RPC are checked and quoted (L-31)", () => {
+describe.skipIf(!PRIVATE)("signer B's oracle and RPC are checked and quoted (L-31)", () => {
   const good = ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db", "https://rpc.example.org/v1/abc-1"] as const;
   const attacks: [string, string][] = [
     ["0x5ca3cf94b50d27eeed90dab68c74ea03722d70db' ; touch /tmp/pwned ; '", good[1]],
@@ -130,7 +132,7 @@ describe("signer B's oracle and RPC are checked and quoted (L-31)", () => {
   });
 });
 
-describe("box S1 runs again for a new oracle after the old copy is shredded", () => {
+describe.skipIf(!PRIVATE)("box S1 runs again for a new oracle after the old copy is shredded", () => {
   test("the old copy in /root/clubora-signer is needed only for a new user", () => {
     const src = read("box-signer-b-testnet.sh");
     expect(src).toContain('[ $HAVE_OLD = 1 ] || stop "no signer B keystore, address and secret in $OLD"');
