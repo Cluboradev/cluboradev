@@ -238,7 +238,7 @@ Contracts: `ClubOracle` (two signer keys), `PerpEngine` (UUPS proxy, owner = 48-
 | `FEE_RECIPIENT` | FeeRouter (M6), or the treasury until FeeRouter is deployed |
 | `WINDOW_KEEPER` | backend address that opens live-result windows |
 | `USDC_ADDRESS` | USDC on Elysium (required on mainnet; on testnet a test token is deployed if empty) |
-| `MAINTENANCE_BPS`, `MAX_FUNDING_PER_DAY_1E18` | optional (defaults 1000 = 10%, 1e15 = 0.1%/day; N-039, N-040) |
+| `MAINTENANCE_BPS`, `MAX_FUNDING_PER_DAY_1E18` | optional (defaults 1500 = 15%, at least 1500, and 1e15 = 0.1%/day; N-039, N-040, N-135) |
 
 ### One-time: import the deployer key (hidden prompt)
 

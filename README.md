@@ -223,8 +223,9 @@ part of this repository.
 
 All contracts are in [`contracts/src`](contracts/src) and are built and tested with Foundry. The
 addresses below are the live testnet deployment on chain **46630** (a test-only chain with a test
-USDC). Tier 2 (oracle, engine, pool, timelock) was redeployed on 2026-12-21 from commit `6e0dc10` with the
-pool deposit fix (N-133); the token suite is from tag `v0.4.0-testnet`, and BuybackBurn and FeeRouter from the
+USDC). Tier 2 (oracle, engine, pool, timelock) was redeployed on 2026-12-21 from commit `948845a` with the
+pool fixes of that day (N-133, N-135: deposits at the marked value, withdrawals queued during a match lock,
+15% maintenance margin); the token suite is from tag `v0.4.0-testnet`, and BuybackBurn and FeeRouter from the
 2026-12-12 redeploy (N-125). Every contract is verified on Sourcify with an exact match.
 The full record is [`contracts/deployments/46630.json`](contracts/deployments/46630.json).
 
@@ -237,11 +238,11 @@ The full record is [`contracts/deployments/46630.json`](contracts/deployments/46
 
 | Contract | What it does | Testnet address (46630) |
 | --- | --- | --- |
-| `ClubOracle` | Stores each club's Form Price, holds and match locks; needs two signatures and enforces the 15% move limit and the post interval | [`0x5ca3…70db`](https://repo.sourcify.dev/46630/0x5ca3cf94b50d27eeed90dab68c74ea03722d70db) |
-| `PerpEngine` (proxy) | Opens, closes and liquidates leveraged positions (up to 2x), queues closes during locks; owned by the timelock | [`0x7fa8…9571`](https://repo.sourcify.dev/46630/0x7fa818d0f24ecd18f21916e0046539d0ecd79571) |
-| `PerpEngine` (implementation) | The logic behind the proxy; upgrades go through the timelock | [`0x6628…f3fd`](https://repo.sourcify.dev/46630/0x6628498e20b247e43c932a1415c0a2e9512df3fd) |
-| `LiquidityPool` | Holds the USDC that backs every trade; LP shares, result windows and queued withdrawals | [`0x89fc…c67b`](https://repo.sourcify.dev/46630/0x89fc30f1a9b07e59fc18181b29c7af2ef71ec67b) |
-| `TimelockController` | Owns the engine, staking and votes; every change is a scheduled, public proposal (48 hours on mainnet) | [`0xd1e6…6016`](https://repo.sourcify.dev/46630/0xd1e6a535b8d43b1b4935bb0b85bca8dc53196016) |
+| `ClubOracle` | Stores each club's Form Price, holds and match locks; needs two signatures and enforces the 15% move limit and the post interval | [`0x2853…9bc0`](https://repo.sourcify.dev/46630/0x285380b951d774e6479267efe726fa540fc89bc0) |
+| `PerpEngine` (proxy) | Opens, closes and liquidates leveraged positions (up to 2x), queues closes during locks; owned by the timelock | [`0xff81…171c`](https://repo.sourcify.dev/46630/0xff81bcb53ae89a3800e5b6d0eac21d05a7da171c) |
+| `PerpEngine` (implementation) | The logic behind the proxy; upgrades go through the timelock | [`0xa0a3…f5bf`](https://repo.sourcify.dev/46630/0xa0a38f3be729a32b2a4ec5258b2db5a2e77cf5bf) |
+| `LiquidityPool` | Holds the USDC that backs every trade; LP shares, result windows and queued withdrawals | [`0x3eb0…c25a`](https://repo.sourcify.dev/46630/0x3eb09bb8f7ceaef2a648d5565077172217aec25a) |
+| `TimelockController` | Owns the engine, staking and votes; every change is a scheduled, public proposal (48 hours on mainnet) | [`0xbe25…22a4`](https://repo.sourcify.dev/46630/0xbe2527dd97ce4a293aa22de32b6af6172ce522a4) |
 | `CLBRToken` | The $CLBR token: fixed supply, no mint function, holders can burn | [`0x1120…6abf`](https://repo.sourcify.dev/46630/0x1120d9c06587d8ae7b1b68cbd06197db3e436abf) |
 | `CLBRStaking` | Staking for fee tiers and the USDC staker rebate; 7-day lock after each stake | [`0xec37…eb56`](https://repo.sourcify.dev/46630/0xec37cbe1972ecf808e9a6dc308d0773d05a8eb56) |
 | `FeeRouter` | Splits trading fees 80 / 10 / 5 / 5 once a day | [`0xa565…3966`](https://repo.sourcify.dev/46630/0xa56523eb958f9f90a91a4e640fdfe0186bbd3966) |
@@ -249,7 +250,7 @@ The full record is [`contracts/deployments/46630.json`](contracts/deployments/46
 | `PromotionVotes` | Each month, stakers vote on moving the top market by 30-day volume up to the flagship board (V2) | [`0x3ef2…f8d4`](https://repo.sourcify.dev/46630/0x3ef2f6e95453424e394b1a0389bdd960ae88f8d4) |
 | `FanLeagues` | Private leagues among stakers, joined by a signed invite, ranked by season PnL | [`0x0bcf…08c`](https://repo.sourcify.dev/46630/0x0bcf94702ba7b09a5c98e52beab163a5a948b08c) |
 | `USDC` (test token) | The test USDC used on 46630 only | [`0xf687…1fb6`](https://repo.sourcify.dev/46630/0xf68756ec57e91d4811fed44d946e14c0e4071fb6) |
-| `PositionLock` | Holds a pool position for good (no owner, no way out); on mainnet the USDC/$CLBR Uniswap v4 position, here a test position NFT, as 46630 has no Uniswap | [`0xa345…283b`](https://repo.sourcify.dev/46630/0xa34518cbbc5be7a91a72162e1e8f234ad26d283b) |
+| `PositionLock` | Holds a pool position for good (no owner, no way out); on mainnet the USDC/$CLBR Uniswap v4 position, here a test position NFT, as 46630 has no Uniswap | [`0x1bcf…9240`](https://repo.sourcify.dev/46630/0x1bcf3e67c271fe422651ffec01d32e8eb9f19240) |
 
 To compare what is live with your own build (read-only, no key). It checks that the executable code
 is identical, and accepts the metadata difference from the tag named in the record:

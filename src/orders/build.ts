@@ -1,4 +1,4 @@
-import { encodeFunctionData, type Address, type Hex } from "viem";
+import { encodeFunctionData, maxUint256, type Address, type Hex } from "viem";
 import { HIP3, TIER2 } from "../spec/params.ts";
 import { perpEngineAbi, erc20Abi } from "../chain/abi.ts";
 import { onchainClubId } from "../markets/catalog.ts";
@@ -64,14 +64,22 @@ export function tier1Size(amount: string, szDecimals: number): string {
 
 export const feePercent = (tenthsBps: number) => `${+(tenthsBps / 1000).toFixed(4)}%`;
 
+/** a whole number of base units that fits a uint256 (a larger one would make the encoder throw: review L-22) */
+function uint256Of(v: string | undefined, what: string): bigint {
+  if (!v || !/^\d+$/.test(v)) throw new OrderError(what);
+  const n = BigInt(v);
+  if (n > maxUint256) throw new OrderError(`${what} (too large)`);
+  return n;
+}
+
 export function buildOrder(req: OrderRequest, env: OrderEnv) {
   if (req.tier === 2 && req.action === "close") {
     if (!env.elysium.engine) throw new OrderError("Elysium contracts not configured");
-    if (!req.posId || !/^\d+$/.test(req.posId)) throw new OrderError("posId required to close");
+    const posId = uint256Of(req.posId, "posId required to close");
     return {
       tier: 2 as const,
       chainId: env.elysium.chainId,
-      transactions: [{ to: env.elysium.engine, data: encodeFunctionData({ abi: perpEngineAbi, functionName: "close", args: [BigInt(req.posId)] }) as Hex, value: "0", note: "close position" }],
+      transactions: [{ to: env.elysium.engine, data: encodeFunctionData({ abi: perpEngineAbi, functionName: "close", args: [posId] }) as Hex, value: "0", note: "close position" }],
     };
   }
   if (req.tier === 1 && req.action === "withdraw") {
@@ -87,8 +95,7 @@ export function buildOrder(req: OrderRequest, env: OrderEnv) {
     // B§7: ≤ 2x on Tier 2
     if (req.leverage > TIER2.maxLeverage) throw new OrderError(`Tier 2 leverage is at most ${TIER2.maxLeverage}x`);
     if (!env.elysium.engine || !env.elysium.usdc) throw new OrderError("Elysium contracts not configured");
-    if (!/^\d+$/.test(req.amount)) throw new OrderError("Tier 2 amount is in USDC base units: a whole number, no decimal point");
-    const collateral = BigInt(req.amount);
+    const collateral = uint256Of(req.amount, "Tier 2 amount is in USDC base units: a whole number, no decimal point");
     const lev1e2 = BigInt(Math.round(req.leverage * 100));
     return {
       tier: 2 as const,

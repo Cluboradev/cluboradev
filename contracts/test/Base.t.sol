@@ -50,7 +50,7 @@ abstract contract Base is Test {
         usdc = new MockUSDC();
         oracle = new ClubOracle(signerA, signerB, 10 minutes, 1 hours); // the mainnet values (N-105, N-109)
         PerpEngine impl = new PerpEngine();
-        engine = PerpEngine(address(new ERC1967Proxy(address(impl), abi.encodeCall(PerpEngine.initialize, (address(usdc), address(oracle), fees, address(this), 1_000, 1e15)))));
+        engine = PerpEngine(address(new ERC1967Proxy(address(impl), abi.encodeCall(PerpEngine.initialize, (address(usdc), address(oracle), fees, address(this), 1_500, 1e15)))));
         pool = new LiquidityPool(address(usdc), address(engine), address(oracle), keeper);
         engine.setPool(address(pool));
         bytes32[] memory ids = new bytes32[](3);

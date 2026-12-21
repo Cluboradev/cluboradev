@@ -80,9 +80,9 @@ export const liquidityPoolAbi = parseAbi([
   "function windowClosed(uint256 id) view returns (bool)",
   "function withdrawReady(uint256 requestId) view returns (bool)",
   "function requestCount() view returns (uint256)",
-  "function requests(uint256) view returns (address owner, uint256 shares, uint256 windowId, bool done)",
+  "function requests(uint256) view returns (address owner, uint256 shares, uint256 windowCount, bool done, uint64 madeAt)",
   "function nav() view returns (uint256)",
-  "event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowId)",
+  "event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowCount)",
   "event Deposit(address indexed lp, uint256 usdc, uint256 shares)",
   "event Withdraw(address indexed lp, uint256 shares, uint256 usdc)",
 ]);

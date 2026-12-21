@@ -136,8 +136,12 @@ contract DepositPricingTest is Base {
         lockClub(ARS, uint64(block.timestamp), uint64(block.timestamp + 6 days));
         uint256 s = pool.sharesOf(honest);
         vm.prank(honest);
-        pool.requestWithdraw(s);
+        pool.requestWithdraw(s); // never refused: queued during the lock (N-135)
         assertEq(pool.sharesOf(honest), 0);
+        assertEq(pool.requestCount(), 1);
+        post(ARS, 100e8);
+        releaseClub(ARS);
+        pool.processWithdraw(0);
         assertGt(usdc.balanceOf(honest), 0);
     }
 

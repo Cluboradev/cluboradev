@@ -4,9 +4,9 @@ import type { KV } from "../infra/kv.ts";
 import type { TxSender } from "../chain/sender.ts";
 
 /**
- * Withdrawal keeper (L-13, N-113): a pool withdrawal requested while a live-result window holds
- * exposure is queued on chain (WithdrawQueued). Once every window open at the request has closed,
- * anyone may call processWithdraw; this pass does it, so a queued withdrawal pays out without the
+ * Withdrawal keeper (L-13, N-113, N-135): a pool withdrawal requested while a live-result window or
+ * a match lock holds exposure is queued on chain (WithdrawQueued). Once every window open and every
+ * lock started at the request has ended, anyone may call processWithdraw; this pass does it, so a queued withdrawal pays out without the
  * LP coming back. Every pass (with the window keeper, every 10 s) checks the requests from the
  * first one not yet done, sends processWithdraw for each one that is ready and waits for its
  * receipt. A refused or reverted send is retried on the next pass. The first request not yet done is
@@ -37,7 +37,7 @@ export async function withdrawPass(d: {
   const ready: bigint[] = [];
   let firstOpen = -1;
   for (let i = cursor; i < Math.min(count, cursor + WITHDRAW_SCAN_PER_PASS); i++) {
-    const [, , , done] = await read<readonly [Address, bigint, bigint, boolean]>("requests", [BigInt(i)]);
+    const [, , , done] = await read<readonly [Address, bigint, bigint, boolean, bigint]>("requests", [BigInt(i)]);
     if (done) continue;
     if (firstOpen < 0) firstOpen = i;
     if (await read<boolean>("withdrawReady", [BigInt(i)])) ready.push(BigInt(i));

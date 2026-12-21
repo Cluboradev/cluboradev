@@ -99,7 +99,9 @@ contract DeployTier2 is Script {
         address executor = vm.envOr("TIMELOCK_EXECUTOR", proposer);
         address feeRecipient = vm.envAddress("FEE_RECIPIENT");
         address windowKeeper = vm.envAddress("WINDOW_KEEPER");
-        uint256 maintenanceBps = vm.envOr("MAINTENANCE_BPS", uint256(1_000));
+        // at least the oracle's 15% move per post, or the pool refuses deposits (N-135)
+        uint256 maintenanceBps = vm.envOr("MAINTENANCE_BPS", uint256(1_500));
+        require(maintenanceBps >= 1_500, "MAINTENANCE_BPS must be at least 1500 (N-135)");
         uint256 maxFundingPerDay = vm.envOr("MAX_FUNDING_PER_DAY_1E18", uint256(1e15));
         address usdc = vm.envOr("USDC_ADDRESS", address(0));
         require(usdc != address(0) || block.chainid != MAINNET, "USDC_ADDRESS required on mainnet");
@@ -151,5 +153,6 @@ contract DeployTier2 is Script {
         console.log("oracle min post interval seconds", oracle.MIN_POST_INTERVAL());
         console.log("oracle min unlocked gap seconds", oracle.MIN_UNLOCKED_GAP());
         console.log("markets listed", ids.length + (listsTestMarket() ? TEST_MARKETS : 0));
+        console.log("maintenance bps", engine.maintenanceBps());
     }
 }

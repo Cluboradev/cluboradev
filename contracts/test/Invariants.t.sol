@@ -34,6 +34,7 @@ contract Handler is Test {
     uint256 public failedSettles;
     uint256 public opensWhileLocked;
     uint256 public depositsWhileLocked;
+    uint256 public redeemedWhileLocked;
 
     struct Config {
         MockUSDC usdc;
@@ -45,7 +46,10 @@ contract Handler is Test {
         address keeper;
         bytes32[3] clubs;
         uint64[3] rids;
+        bool promptKeepers; // keepers liquidate before every post and after time passes (N-135)
     }
+
+    bool promptKeepers;
 
     constructor(Config memory cfg) {
         usdc = cfg.usdc;
@@ -55,6 +59,7 @@ contract Handler is Test {
         keyA = cfg.keyA;
         keyB = cfg.keyB;
         keeper = cfg.keeper;
+        promptKeepers = cfg.promptKeepers;
         clubs = cfg.clubs;
         for (uint256 i; i < 3; ++i) rid[cfg.clubs[i]] = cfg.rids[i];
         for (uint256 i; i < 5; ++i) {
@@ -84,13 +89,21 @@ contract Handler is Test {
         address x = actors[a % actors.length];
         amt = bound(amt, 1e6, 500_000e6);
         _mint(x, amt);
-        bool lockedExposure;
-        for (uint256 i; i < 3; ++i) {
-            if (oracle.locked(clubs[i]) && engine.netExposure(clubs[i]) != 0) lockedExposure = true;
-        }
+        bool lockedExposure = _lockedAboveFloor();
         vm.prank(x);
         pool.deposit(amt); // a refused deposit reverts the whole call, so nothing below runs
         if (lockedExposure) depositsWhileLocked++;
+    }
+
+    /// whether the pool's exposure on locked clubs is at least the pool's floor (N-135)
+    function _lockedAboveFloor() internal view returns (bool) {
+        uint256 sum;
+        for (uint256 i; i < 3; ++i) {
+            if (!oracle.locked(clubs[i])) continue;
+            int256 e = engine.netExposure(clubs[i]);
+            sum += e < 0 ? uint256(-e) : uint256(e);
+        }
+        return sum > 0 && sum * 10_000 >= usdc.balanceOf(address(pool)) * pool.EXPOSURE_FLOOR_BPS();
     }
 
     function requestWithdraw(uint256 a, uint256 frac) external {
@@ -98,20 +111,20 @@ contract Handler is Test {
         uint256 s = pool.sharesOf(x) * bound(frac, 1, 100) / 100;
         if (s == 0) return;
         uint256 n = pool.requestCount();
+        bool lockedExposure = _lockedAboveFloor();
         vm.prank(x);
         pool.requestWithdraw(s);
         if (pool.requestCount() > n) queued++;
+        else if (lockedExposure) redeemedWhileLocked++;
     }
 
     function processWithdraw(uint256 r) external {
         uint256 n = pool.requestCount();
         if (n == 0) return;
         r = r % n;
-        (,,, bool done) = pool.requests(r);
+        (,,, bool done,) = pool.requests(r);
         if (done) return;
-        uint256 wid;
-        (,, wid,) = pool.requests(r);
-        if (!pool.windowClosed(wid)) return;
+        if (!pool.withdrawReady(r)) return;
         pool.processWithdraw(r);
     }
 
@@ -194,6 +207,7 @@ contract Handler is Test {
     /// @dev oracle moves are bounded by the ±15% per-push clamp (B§5), at most one post per club
     ///      per 10 minutes (N-092): time moves forward as needed
     function post(uint256 c, uint256 moveBps, bool up) external {
+        _keepers();
         bytes32 club = clubs[c % 3];
         (uint256 px, uint64 at,) = oracle.priceOf(club);
         if (block.timestamp < uint256(at) + 10 minutes) vm.warp(uint256(at) + 10 minutes);
@@ -231,6 +245,20 @@ contract Handler is Test {
 
     function warp(uint256 secs) external {
         vm.warp(block.timestamp + bound(secs, 1, 2 days));
+        _keepers();
+    }
+
+    /// @dev with promptKeepers, every liquidatable position is liquidated (the worker's keeper runs every minute)
+    function _keepers() internal {
+        if (!promptKeepers) return;
+        for (uint256 i; i < posIds.length; ++i) {
+            if (!engine.isLiquidatable(posIds[i])) continue;
+            try engine.liquidate(posIds[i]) {
+                liquidated++;
+            } catch {
+                failedLiquidations++;
+            }
+        }
     }
 }
 
@@ -243,7 +271,7 @@ contract Tier2Invariants is StdInvariant, Base {
 
     function setUp() public override {
         super.setUp();
-        h = new Handler(Handler.Config(usdc, oracle, engine, pool, KEY_A, KEY_B, keeper, [ARS, LIV, LAL], [rid[ARS], rid[LIV], rid[LAL]]));
+        h = new Handler(Handler.Config(usdc, oracle, engine, pool, KEY_A, KEY_B, keeper, [ARS, LIV, LAL], [rid[ARS], rid[LIV], rid[LAL]], false));
         targetContract(address(h));
     }
 
@@ -293,6 +321,12 @@ contract Tier2Invariants is StdInvariant, Base {
     /// N-133: no deposit is accepted while a club the pool holds exposure on is under its match lock.
     function invariant_no_deposits_while_locked_with_exposure() public view {
         assertEq(h.depositsWhileLocked(), 0);
+    }
+
+    /// N-135 (audit 08ed7af M-3): no withdrawal is paid at once while a club the pool holds exposure
+    /// on is under its match lock; it is queued and settles after the lock.
+    function invariant_no_immediate_redemption_while_locked_with_exposure() public view {
+        assertEq(h.redeemedWhileLocked(), 0);
     }
 
     /// N-133 (LP fairness): a deposit followed in the same block by realising every loss that can be
@@ -356,7 +390,7 @@ contract Tier2Invariants is StdInvariant, Base {
         assertLe(t, block.timestamp + 6 days + 15 minutes);
         vm.warp(t);
         for (uint256 r; r < pool.requestCount(); ++r) {
-            (,,, bool done) = pool.requests(r);
+            (,,, bool done,) = pool.requests(r);
             if (!done) pool.processWithdraw(r);
         }
         for (uint256 i; i < h.actorCount(); ++i) {
@@ -366,6 +400,64 @@ contract Tier2Invariants is StdInvariant, Base {
             vm.prank(x);
             pool.requestWithdraw(s); // immediate: every window has ended
             assertEq(pool.sharesOf(x), 0);
+        }
+        vm.revertToState(snap);
+    }
+}
+
+/// N-135 (review of 08ed7af, L-29): with the maintenance margin at the oracle's 15% move per post and keepers
+/// that liquidate between posts, no position is ever past zero equity, so what the marked value counts as owed
+/// by traders is always collectable, and a deposit never pays for bad debt.
+contract Tier2PromptKeeperInvariants is StdInvariant, Base {
+    Handler h;
+
+    function setUp() public override {
+        super.setUp();
+        h = new Handler(Handler.Config(usdc, oracle, engine, pool, KEY_A, KEY_B, keeper, [ARS, LIV, LAL], [rid[ARS], rid[LIV], rid[LAL]], true));
+        targetContract(address(h));
+    }
+
+    function invariant_no_bad_debt() public view {
+        for (uint256 i; i < h.posCount(); ++i) {
+            uint256 id = h.posIds(i);
+            (address owner,,,,,,) = engine.positions(id);
+            if (owner == address(0)) continue;
+            assertGe(engine.equityOf(id), -2, "a position past zero equity");
+        }
+    }
+
+    /// a deposit, then every loss realised (liquidations) and every open position closed at the same price,
+    /// then a full redemption: the depositor gets back what it paid, less at most 1 USDC of rounding and the
+    /// funding counted at deposit
+    function invariant_depositor_never_pays_for_bad_debt() public {
+        uint256 snap = vm.snapshotState();
+        address dep = makeAddr("depositor-invariant");
+        uint256 amt = 1_000_000e6;
+        usdc.mint(dep, amt);
+        vm.startPrank(dep);
+        usdc.approve(address(pool), amt);
+        try pool.deposit(amt) returns (uint256 s) {
+            vm.stopPrank();
+            bool all = true;
+            for (uint256 i; i < h.posCount(); ++i) {
+                uint256 id = h.posIds(i);
+                (address owner, bytes32 club,,,,,) = engine.positions(id);
+                if (owner == address(0)) continue;
+                if (engine.isLiquidatable(id)) {
+                    engine.liquidate(id);
+                } else if (!oracle.locked(club) && !engine.closeQueued(id)) {
+                    vm.prank(owner);
+                    engine.close(id);
+                } else {
+                    all = false; // a close during a lock only queues: not every loss is realised now
+                }
+            }
+            uint256 n = pool.requestCount();
+            vm.prank(dep);
+            pool.requestWithdraw(s);
+            if (all && pool.requestCount() == n) assertGe(usdc.balanceOf(dep) + 1e6, amt, "the depositor paid for value that was not there");
+        } catch {
+            vm.stopPrank();
         }
         vm.revertToState(snap);
     }

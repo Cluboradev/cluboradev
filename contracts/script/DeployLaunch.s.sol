@@ -143,7 +143,9 @@ contract DeployLaunch is DeployTier2 {
         r.team = vm.envAddress("CLBR_TEAM");
         r.distribution = vm.envAddress("CLBR_DISTRIBUTION");
         r.liquidity = vm.envAddress("CLBR_LIQUIDITY");
-        r.maintenanceBps = vm.envOr("MAINTENANCE_BPS", uint256(1_000));
+        // at least the oracle's 15% move per post, or the pool refuses deposits (N-135)
+        r.maintenanceBps = vm.envOr("MAINTENANCE_BPS", uint256(1_500));
+        require(r.maintenanceBps >= 1_500, "MAINTENANCE_BPS must be at least 1500 (N-135)");
         r.maxFundingPerDay = vm.envOr("MAX_FUNDING_PER_DAY_1E18", uint256(1e15));
         if (block.chainid == MAINNET) {
             require(r.usdc != address(0) && r.usdc.code.length > 0, "USDC_ADDRESS required on mainnet");

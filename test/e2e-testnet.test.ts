@@ -100,6 +100,26 @@ describe.skipIf(!have)("e2e script on a local 46630 chain", () => {
     expect(logs.find((l) => l.includes("keeper liquidation"))).toContain(`liquidated by ${signerA!.address}`);
   }, 240_000);
 
+  test("the worker's keeper liquidating after the step saw the position liquidatable, before its last reads, still passes", async () => {
+    // reproduces the second 2026-12-21 failure on 46630 (release 240390955170-testnet): the loop saw position 2
+    // liquidatable, the server's keeper (0x0945…fdBB) took it, then the step read equity 0 and failed
+    const { createWalletClient } = await import("viem");
+    const { perpEngineAbi } = await import("../src/chain/abi.ts");
+    const other = createWalletClient({ account: signerB!, transport: http(RPC) });
+    let tookIt = 0;
+    const lateKeeper = async (id: bigint) => {
+      if (!(await pub.readContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "isLiquidatable", args: [id] }))) return;
+      await pub.waitForTransactionReceipt({ hash: await other.writeContract({ address: addrs.engine, abi: perpEngineAbi, functionName: "liquidate", args: [id], chain: null }) });
+      tookIt++;
+    };
+    const logs: string[] = [];
+    const res = await runE2E(deps(logs, { beforeLiquidationRead: lateKeeper }));
+    expect(tookIt).toBe(1);
+    expect(res.filter((r) => !r.pass)).toEqual([]);
+    expect(logs.find((l) => l.includes("liquidating price"))).toContain(`a keeper already took it (${signerB!.address}`);
+    expect(logs.find((l) => l.includes("keeper liquidation"))).toContain(`liquidated by ${signerB!.address}`);
+  }, 240_000);
+
   test("oracle client: 30 live posts in one pass go out back to back and all land; the next pass reads nothing", async () => {
     const { ElysiumOracleClient } = await import("../src/oracle/elysium.ts");
     const { onchainClubId } = await import("../src/markets/catalog.ts");

@@ -345,7 +345,7 @@ contract EngineLockTest is Base {
         releaseClub(ARS);
         uint256 navAfter = pool.nav();
         uint256 sharesBefore = pool.totalShares();
-        (, uint256 shares,,) = pool.requests(r);
+        (, uint256 shares,,,) = pool.requests(r);
         pool.processWithdraw(r);
         // settled at the fully priced NAV
         assertApproxEqAbs(usdc.balanceOf(lpA), shares * navAfter / sharesBefore, 2);
@@ -381,7 +381,7 @@ contract EngineLockTest is Base {
         assertTrue(pool.withdrawReady(r));
         uint256 navAfter = pool.nav();
         uint256 total = pool.totalShares();
-        (, uint256 shares,,) = pool.requests(r);
+        (, uint256 shares,,,) = pool.requests(r);
         pool.processWithdraw(r);
         assertApproxEqAbs(usdc.balanceOf(lpA), shares * navAfter / total, 2); // fully priced
     }
@@ -403,8 +403,15 @@ contract EngineLockTest is Base {
         assertTrue(oracle.locked(ARS));
         assertTrue(pool.windowClosed(w));
         vm.prank(lpA);
-        pool.requestWithdraw(1e6); // no window from this match yet: paid at once
-        assertEq(pool.requestCount(), 0);
+        pool.requestWithdraw(1e6); // no window from this match yet, but the lock queues it (N-135)
+        uint256 r = pool.requestCount() - 1;
+        assertFalse(pool.withdrawReady(r));
+        // the old window never holds it: once this match is priced and released it settles
+        post(ARS, 95e8);
+        releaseClub(ARS);
+        assertTrue(pool.windowClosed(w));
+        assertTrue(pool.withdrawReady(r));
+        pool.processWithdraw(r);
     }
 
     /// N-111 (audit 2026-12-11 M-1): a lock set to its 6-day cap holds through a worker outage; no

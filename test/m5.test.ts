@@ -133,7 +133,7 @@ describe.skipIf(!reachable)("14-day soak monitor", () => {
     // hc pushes: 100 → clamp path to 130 every 3 s
     const path = [100, 115, 130, 130];
     for (let i = 0; i < path.length; i++) await db.insert(pushes).values({ ts: new Date(at(11).getTime() + i * 3000), venue: "hc", clubId: "fb:arsenal", px: String(path[i]), status: "sent" });
-  });
+  }, 30_000); // dropping the schema and running every migration can take more than the 5 s default
   afterAll(async () => sql.end());
 
   test("clean run passes both day-14 criteria", async () => {

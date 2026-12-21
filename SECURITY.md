@@ -77,6 +77,20 @@ to every report.
   on is under its match lock (the result may already be public but not yet priced). Withdrawals
   keep their own rules. Each test that bought shares before a known price move now ends with no gain
   (`test/DepositPricing.t.sol`, two invariants in `test/Invariants.t.sol`).
+- **Withdrawals during a match lock (N-135).** A withdrawal requested while a club the pool holds
+  exposure on is under its match lock is queued, like one made in a result window, and settles once
+  every lock that had started by then has ended (at most 6 days), at the NAV then. The score is
+  public during the match, so leaving at minute 85 at the pre-result NAV would push the loss onto the
+  LPs who stay. Locked exposure under **0.1% of the pool's cash** holds neither deposits nor
+  withdrawals, so a dust position cannot block the pool (`test/LockedExposure.t.sol`, an invariant).
+- **No bad debt in the deposit price (N-135).** A position past zero equity can repay only its margin,
+  so the marked value counts what traders owe as collectable only because no position can be past zero:
+  the maintenance margin is **15%**, the oracle's largest move per post, so one post cannot take a
+  position that was not liquidatable below zero equity, and keepers liquidate between posts. The pool
+  refuses deposits while maintenance is set under 15% (`MaintenanceBelowMove`), and refuses a first
+  deposit into a pool whose cash is all owed to traders (`test/DepositBadDebt.t.sol`; with keepers
+  acting between posts, two invariants: no position past zero equity, and a depositor gets back what it
+  paid once every loss is realised).
 - **Pool position lock (N-134).** The launch mints the USDC/$CLBR Uniswap v4 position straight
   into `PositionLock`, which has no owner and no way to move the position or take liquidity out; its
   only call sends the position's trading fees to the treasury.
@@ -128,7 +142,7 @@ pattern.
   cooldown would let an LP leave between two closely spaced results, which is what the window
   prevents. The keeper key is a separate wallet.
 - **Outage cost (N-111).** If the worker is down after kick-off, the club stays locked until it is
-  back (at most 6 days): no new positions on it and its LP withdrawals queue. Closes queue and
+  back (at most 6 days): no new positions on it and its LP withdrawals queue (N-135). Closes queue and
   liquidations keep working. This is the price of failing closed.
 - **Oracle trust.** The oracle is trusted, not trustless. The limits above bound the damage from
   stolen keys but do not remove it.
@@ -138,17 +152,17 @@ pattern.
 CI runs Slither on every push and fails on any Medium or High finding. Every detector is on. Each
 finding reviewed and judged not a defect is marked at its exact statement with
 `// slither-disable-next-line <detector> -- <reason>`, so a new finding of the same type anywhere
-else still fails the build (checked with a probe contract). The marked statements (28):
+else still fails the build (checked with a probe contract). The marked statements (30):
 
 | Contract, function | Detector | Why it is not a defect |
 |---|---|---|
 | PerpEngine `openingFee` (2), `open` (2), `_liquidatable` (2), `_pendingFunding` (3) | divide-before-multiply | rounding of at most a few base units (micro-USDC, or a 1e18-scaled rate); covered by the fuzz tests (unchanged price round trip, long/short symmetry, fee bound) |
-| FeeRouter `distribute` (`total == 0`), LiquidityPool `deposit` (`shares == 0`) | incorrect-equality | intended zero checks, not a balance an attacker can steer to equality |
+| FeeRouter `distribute` (`total == 0`), LiquidityPool `deposit` (`shares == 0`, and `n == 0` for a pool whose cash is all owed, N-135) | incorrect-equality | intended zero checks, not a balance an attacker can steer to equality |
 | BuybackBurn `buyAndBurn` (the swap) | reentrancy-balance | the amount bought is the balance difference around the Permit2 approvals and the Universal Router swap (N-131); the router and Permit2 are fixed at deployment, the function is keeper-only and `nonReentrant` |
 | PerpEngine `open`, `_close`, `liquidate`, `fundingIndex`, `equityOf`, `isLiquidatable`, `netExposure`, `traderClaim`, `_sportNet` (`priceOf`) | unused-return | the price's update time is not needed: prices change only on results, and the match lock covers the time a price is stale |
 | ClubOracle `_check` (2), FanLeagues `join` (`tryRecover`) | unused-return | the third value (the error argument) is not needed; the error code is checked |
 | CLBRStaking `_checkpoint` (`history.push`) | unused-return | the returned previous and new values are not needed |
-| LiquidityPool `windowClosed` (`lockOf`) | unused-return | only the lock's start is needed |
+| LiquidityPool `windowClosed`, `_lockedExposure` (`lockOf`) | unused-return | only the lock's start is needed |
 
 test/slither-triage.test.ts keeps this list and the marks in the contracts in step.
 

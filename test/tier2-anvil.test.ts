@@ -153,7 +153,7 @@ describe.skipIf(!haveTools)("Tier 2 on a local Elysium-id chain", () => {
     expect(await idx.volume30d(onchainClubId(club), new Date(Number((await pub.getBlock()).timestamp) * 1000))).toBeCloseTo(1_996.8, 6); // the chain's day (its clock runs ahead here) // (1,000 − 1.6 fee) × 2x
     void start;
 
-    // price falls 48% in four 15% steps, 10 minutes apart (N-092) → liquidatable at 10% maintenance
+    // price falls 48% in four 15% steps, 10 minutes apart (N-092) → liquidatable at 15% maintenance
     const client = new ElysiumOracleClient({ chainId: 99801, oracle: addr.oracle!, signerA, signerB, wallet: wallet(deployer), publicClient: pub as never, dryRun: false, now: blockTime });
     for (const px of [127.5, 108.375, 92.12, 78.3]) {
       await advance(601);

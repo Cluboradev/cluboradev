@@ -475,7 +475,7 @@ export class DeskReader {
     const [res, opened, queuedReqs, board] = await Promise.all([
       client.multicall({ contracts: calls as never, allowFailure: false, multicallAddress: MULTICALL3 }) as Promise<bigint[]>,
       this.logs({ address: addr.engine, event: parseAbiItem("event Opened(uint256 indexed posId, address indexed owner, bytes32 indexed clubId, bool long, uint256 collateral, uint256 size, uint256 notional, uint256 fee)"), args: { owner: w }, fromBlock }),
-      this.logs({ address: addr.pool, event: parseAbiItem("event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowId)"), args: { lp: w }, fromBlock }),
+      this.logs({ address: addr.pool, event: parseAbiItem("event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowCount)"), args: { lp: w }, fromBlock }),
       this.lastBoard ?? this.board(),
     ]);
     const [usdcBal, shares, nav, totalShares] = res as [bigint, bigint, bigint, bigint];
@@ -572,7 +572,7 @@ export class DeskReader {
   private async historyLogs(w: Address) {
     const { addr, fromBlock } = this.d;
     const q: Promise<{ kind: string; logs: IndexedLog[] }>[] = [
-      this.logs({ address: addr.pool, events: [parseAbiItem("event Deposit(address indexed lp, uint256 usdc, uint256 shares)"), parseAbiItem("event Withdraw(address indexed lp, uint256 shares, uint256 usdc)"), parseAbiItem("event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowId)")], args: { lp: w } as never, fromBlock }).then((logs) => ({ kind: "pool", logs: logs as never })),
+      this.logs({ address: addr.pool, events: [parseAbiItem("event Deposit(address indexed lp, uint256 usdc, uint256 shares)"), parseAbiItem("event Withdraw(address indexed lp, uint256 shares, uint256 usdc)"), parseAbiItem("event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowCount)")], args: { lp: w } as never, fromBlock }).then((logs) => ({ kind: "pool", logs: logs as never })),
     ];
     if (addr.staking) q.push(this.logs({ address: addr.staking, events: [stakingAbi[8], stakingAbi[9], stakingAbi[10]] as never, args: { user: w } as never, fromBlock }).then((logs) => ({ kind: "staking", logs: logs as never })));
     if (addr.votes) q.push(this.logs({ address: addr.votes, event: votesAbi[3] as never, args: { voter: w } as never, fromBlock }).then((logs) => ({ kind: "votes", logs: logs as never })));
@@ -604,7 +604,7 @@ export class DeskReader {
     for (const e of poolEvents as unknown as { eventName: string; args: { usdc?: bigint; shares?: bigint }; blockNumber: bigint; transactionHash: Hex }[]) {
       const type = e.eventName === "Deposit" ? "Pool deposit" : e.eventName === "Withdraw" ? "Pool withdrawal" : "Withdrawal requested";
       const amount = e.eventName === "Deposit" ? -usd(e.args.usdc!) : e.eventName === "Withdraw" ? usd(e.args.usdc!) : 0;
-      items.push({ id: `${e.transactionHash}:${e.eventName}`, time: await timeOf(e.blockNumber), type, amount, detail: e.eventName === "WithdrawQueued" ? "Settles after the live result window" : "Liquidity pool", tx: e.transactionHash });
+      items.push({ id: `${e.transactionHash}:${e.eventName}`, time: await timeOf(e.blockNumber), type, amount, detail: e.eventName === "WithdrawQueued" ? "Settles after the match and its result window" : "Liquidity pool", tx: e.transactionHash });
     }
     {
       const st = of("staking");

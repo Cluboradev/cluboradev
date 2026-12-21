@@ -4,6 +4,23 @@ All notable changes to this project are documented here (Keep a Changelog format
 
 ## Unreleased
 
+### Review fixes of 2026-12-21, second review (SPEC_NOTES N-135)
+- **Pool withdrawals during a match (M-3).** A withdrawal requested while a club the pool holds exposure on
+  is under its match lock is queued and settles once every lock started by then has ended, at that NAV, so
+  an LP who sees the score at minute 85 can no longer leave before the result is priced.
+- **Dust cannot block the pool (L-28).** Locked exposure under 0.1% of the pool's cash holds neither
+  deposits nor withdrawals.
+- **Bad debt never priced into deposits (L-29).** The maintenance margin is 15% (was 10%), the oracle's
+  largest move per post, so one post cannot take a position that was not liquidatable past zero equity; the
+  pool refuses deposits if it is ever set lower, and refuses a first deposit into a pool whose cash is all
+  owed to traders. Testnet redeploy in docs/TESTNET.md §7.
+- **Server.** Root never reads, writes, moves or removes a file in the clubora or signer B users' folders
+  itself, including the release install and `ship.sh` (L-21, L-30); signer B's oracle and RPC are checked
+  and quoted before they reach its command (L-31).
+- **Smaller fixes.** A Tier 2 amount or position id above 2^256 - 1 gets a clear 400 (L-22); the record,
+  Sourcify and env scripts read a launch resumed with `finishLaunch` (L-32); `clubora-release test N`
+  writes a local preview and posts nowhere (L-26).
+
 ### Review fixes of 2026-12-21 (SPEC_NOTES N-133, N-134)
 - **Liquidity pool deposits (N-133).** A deposit is priced at the pool's cash plus what traders owe it
   (their unrealised losses, up to the margin held), so it cannot buy shares cheaply just before losing

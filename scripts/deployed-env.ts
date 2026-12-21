@@ -16,11 +16,23 @@ import { upsertEnv } from "./wallets-env.ts";
 
 const ROOT = join(import.meta.dir, "..");
 
-export type Run = { transactions: { transactionType: string; contractName?: string; contractAddress?: string }[]; receipts: { blockNumber: string }[] };
+export type Run = { transactions: { transactionType: string; contractName?: string; contractAddress?: string }[]; receipts: { blockNumber: string }[]; timestamp?: number };
 
+/**
+ * Forge's broadcast record of a script on a chain. A launch resumed with `--sig finishLaunch()` (LAUNCH-DAY
+ * Box 6b) is written by Forge to finishLaunch-latest.json, while run-latest.json keeps the stopped run: when
+ * the resume is the later of the two, both are read as one run, the resume's contracts first (they are the
+ * live ones when a name was deployed twice; review L-32).
+ */
 export function readRun(contractsDir: string, script: string, chainId: number, broadcastDir = join(contractsDir, "broadcast")): Run | undefined {
-  const p = join(broadcastDir, script, String(chainId), "run-latest.json");
-  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as Run) : undefined;
+  const dir = join(broadcastDir, script, String(chainId));
+  const load = (f: string) => (existsSync(join(dir, f)) ? (JSON.parse(readFileSync(join(dir, f), "utf8")) as Run) : undefined);
+  const run = load("run-latest.json");
+  const resume = load("finishLaunch-latest.json");
+  if (!resume) return run;
+  if (!run) return resume;
+  if ((resume.timestamp ?? 0) < (run.timestamp ?? 0)) return run; // an older resume, before a fresh launch run
+  return { ...run, transactions: [...resume.transactions, ...run.transactions], receipts: [...resume.receipts, ...run.receipts], timestamp: resume.timestamp };
 }
 
 export const created = (run: Run | undefined, name: string) => run?.transactions.find((t) => t.transactionType === "CREATE" && t.contractName === name)?.contractAddress;

@@ -12,12 +12,14 @@ interface IEngineForPool {
     function netExposure(bytes32 clubId) external view returns (int256);
     function activeClubs() external view returns (bytes32[] memory);
     function totalCollateral() external view returns (uint256);
+    function maintenanceBps() external view returns (uint256);
 }
 
 interface IOracleResultId {
     function lastResultId(bytes32 clubId) external view returns (uint64);
     function locked(bytes32 clubId) external view returns (bool);
     function lockOf(bytes32 clubId) external view returns (uint64 start, uint64 end, uint64 nonce, uint64 lastEnd);
+    function MAX_MOVE_PCT() external view returns (uint256);
 }
 
 /// @title LiquidityPool (B§7): the counterparty to all Tier-2 positions. Non-upgradeable.
@@ -32,7 +34,13 @@ interface IOracleResultId {
 ///         Deposits are priced at the marked value (cash, less what traders are owed or plus what
 ///         they owe, up to the margin the engine holds), and refused while a result is known but not
 ///         yet priced: a window open, or a match lock, on a club where the pool holds exposure
-///         (SPEC_NOTES N-133). Withdrawals stay as above and are never refused.
+///         (SPEC_NOTES N-133). They are refused while the engine's maintenance margin is under the
+///         oracle's largest move per post: only then can one post not take a position that was not
+///         liquidatable past zero equity, so what traders owe is collectable when a deposit counts it
+///         (N-135). A withdrawal requested during such a match lock is queued too, and settles once every lock
+///         that had started by then has ended, at that NAV (N-135). Withdrawals are never refused.
+///         Locked or freshly priced exposure counts only when it adds up to at least 0.1% of the
+///         pool's cash, so a dust position cannot hold deposits or withdrawals (N-135).
 contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -48,6 +56,11 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     ///         the first deposit's price): the pool's cash is then (almost) all owed to traders, so a
     ///         deposit would only back their claims, and share counts would grow without bound (N-115)
     uint256 public constant MIN_NAV_PER_SHARE_INV = 1e12;
+    /// @notice locked or freshly priced exposure holds deposits and withdrawals only from this share of
+    ///         the pool's cash (in bps): below it, a depositor could gain at most a negligible amount from
+    ///         a result not yet priced, and a dust position cannot block everyone (N-135)
+    uint256 public constant EXPOSURE_FLOOR_BPS = 10;
+    uint256 internal constant BPS = 10_000;
 
     IERC20 public immutable usdc;
     IEngineForPool public immutable engine;
@@ -70,14 +83,15 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     struct Request {
         address owner;
         uint256 shares;
-        uint256 windowId; // the last window when the request was made: it waits for every window up to it (N-113)
+        uint256 windowCount; // windows made before the request: it waits for every one of them still open (N-113)
         bool done;
+        uint64 madeAt; // it also waits for every match lock (on an exposed club) that had started by then (N-135)
     }
     Request[] public requests;
 
     event Deposit(address indexed lp, uint256 usdc, uint256 shares);
     event Withdraw(address indexed lp, uint256 shares, uint256 usdc);
-    event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowId);
+    event WithdrawQueued(uint256 indexed requestId, address indexed lp, uint256 shares, uint256 windowCount);
     event WindowOpened(uint256 indexed windowId, bytes32 indexed clubId, uint64 endsAt);
     event ProfitPaid(address indexed to, uint256 owed, uint256 paid);
 
@@ -88,6 +102,7 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     error SharePriceTooLow();
     error WindowOpen();
     error MatchLocked();
+    error MaintenanceBelowMove();
     error Shares();
     error Done();
 
@@ -124,12 +139,19 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
 
     /// @inheritdoc ILiquidityPool
     /// @dev refused while a result window is open, or a match lock holds, on a club where the pool
-    ///      holds exposure: the result is then public but not yet in the price (N-133)
+    ///      holds exposure: the result is then public but not yet in the price (N-133). Locked
+    ///      exposure under EXPOSURE_FLOOR_BPS of the pool's cash does not refuse it (N-135). Refused
+    ///      while maintenanceBps is under MAX_MOVE_PCT: a post could then leave bad debt open, which the
+    ///      marked value would count as collectable (N-135).
     function deposit(uint256 amount) external nonReentrant returns (uint256 shares) {
         if (_blockingWindow()) revert WindowOpen();
-        if (_lockedExposure()) revert MatchLocked();
+        if (_material(_lockedExposure(type(uint64).max))) revert MatchLocked();
+        if (engine.maintenanceBps() < oracle.MAX_MOVE_PCT() * 100) revert MaintenanceBelowMove();
         uint256 n = depositNav();
         if (totalShares > 0 && n * MIN_NAV_PER_SHARE_INV < totalShares) revert SharePriceTooLow();
+        // no shares left and traders owed all the cash or more: a deposit would only pay their claims (N-135)
+        // slither-disable-next-line incorrect-equality -- intended zero check, reviewed (SECURITY.md, Slither triage)
+        if (n == 0 && engine.traderClaim() > 0) revert SharePriceTooLow();
         shares = Math.mulDiv(amount, totalShares + VIRTUAL_SHARES, n + VIRTUAL_ASSETS);
         // slither-disable-next-line incorrect-equality -- intended zero check, reviewed (SECURITY.md, Slither triage)
         if (shares == 0) revert Shares();
@@ -140,21 +162,27 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     }
 
     /// @inheritdoc ILiquidityPool
+    /// @dev queued while a result window is open on an exposed club (N-113), or a match lock holds on
+    ///      one: the result may be public at minute 85 before any window opens (N-135)
     function requestWithdraw(uint256 shares) external nonReentrant {
         if (shares == 0 || sharesOf[msg.sender] < shares) revert Shares();
-        if (!_blockingWindow()) {
-            _redeem(msg.sender, shares, false);
-            return;
+        bool window = _blockingWindow();
+        if (!window) {
+            if (!_material(_lockedExposure(type(uint64).max))) {
+                _redeem(msg.sender, shares, false);
+                return;
+            }
         }
-        uint256 wid = windows.length - 1; // waits for every window open now (N-113)
+        // waits for every window made before now (N-113) and every lock started by now (N-135)
         sharesOf[msg.sender] -= shares;
         escrowedShares += shares;
-        requests.push(Request(msg.sender, shares, wid, false));
-        emit WithdrawQueued(requests.length - 1, msg.sender, shares, wid);
+        requests.push(Request(msg.sender, shares, windows.length, false, uint64(block.timestamp)));
+        emit WithdrawQueued(requests.length - 1, msg.sender, shares, windows.length);
     }
 
-    /// @notice Settles a queued request once every window open when it was made has closed (on the
-    ///         clubs where the pool still holds exposure). Callable by anyone.
+    /// @notice Settles a queued request once every window open when it was made has closed, and every
+    ///         match lock that had started by then has ended (on the clubs where the pool still holds
+    ///         exposure). Callable by anyone.
     function processWithdraw(uint256 requestId) external nonReentrant {
         Request storage r = requests[requestId];
         if (r.done) revert Done();
@@ -192,15 +220,17 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
     }
 
     /// @notice Whether a queued request can settle: no window up to its last window is still open
-    ///         on a club where the pool holds exposure (N-113).
+    ///         on a club where the pool holds exposure (N-113), and no match lock that had started when
+    ///         it was made still holds on such clubs (above the exposure floor; N-135). A lock lasts at
+    ///         most 6 days, so a request never waits longer than that for its locks.
     function withdrawReady(uint256 requestId) public view returns (bool) {
         Request memory r = requests[requestId];
         for (uint256 i; i < openWindows.length; ++i) {
             uint256 id = openWindows[i];
-            if (id > r.windowId || windowClosed(id)) continue;
+            if (id >= r.windowCount || windowClosed(id)) continue;
             if (engine.netExposure(windows[id].clubId) != 0) return false;
         }
-        return true;
+        return !_material(_lockedExposure(r.madeAt));
     }
 
     /// @notice Removes closed windows from the tracked list, checking at most `maxChecks` entries
@@ -261,14 +291,27 @@ contract LiquidityPool is ILiquidityPool, ReentrancyGuard {
         pruneCursor = i;
     }
 
-    /// @dev whether a club the pool holds exposure on is under its match lock (N-133). Bounded by the
-    ///      engine's active clubs (clubs with open positions), which traderClaim() already walks.
-    function _lockedExposure() internal view returns (bool) {
+    /// @dev the pool's exposure (absolute USDC value) on clubs under a match lock that started at or
+    ///      before `lockedSince` (N-133, N-135). Bounded by the engine's active clubs (clubs with open
+    ///      positions), which traderClaim() already walks.
+    function _lockedExposure(uint64 lockedSince) internal view returns (uint256 sum) {
         bytes32[] memory clubs = engine.activeClubs();
         for (uint256 i; i < clubs.length; ++i) {
-            if (oracle.locked(clubs[i]) && engine.netExposure(clubs[i]) != 0) return true;
+            bytes32 c = clubs[i];
+            if (!oracle.locked(c)) continue;
+            // slither-disable-next-line unused-return -- unneeded return values, reviewed (SECURITY.md, Slither triage)
+            (uint64 start,,,) = oracle.lockOf(c);
+            if (start > lockedSince) continue;
+            int256 e = engine.netExposure(c);
+            sum += e < 0 ? uint256(-e) : uint256(e);
         }
-        return false;
+    }
+
+    /// @dev whether an exposure sum is enough to hold deposits or withdrawals: at least
+    ///      EXPOSURE_FLOOR_BPS of the pool's cash, and never for zero (N-135)
+    function _material(uint256 sum) internal view returns (bool) {
+        if (sum == 0) return false;
+        return sum * BPS >= usdc.balanceOf(address(this)) * EXPOSURE_FLOOR_BPS;
     }
 
     /// @dev whether a window is open on a club where the pool holds exposure; prunes closed windows
